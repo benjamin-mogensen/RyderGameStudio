@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press kit — Tradecrest</title>
+<meta name="description" content="Press kit for Tradecrest: fact sheet, iPhone and iPad screenshots, a gameplay clip and the app icon, all free to download for editorial coverage.">
+<meta name="theme-color" content="#08202A">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/press.html">
+<link rel="alternate" hreflang="es" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/press-es.html">
+<link rel="alternate" hreflang="x-default" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/press.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tradecrest">
+<meta property="og:title" content="Press kit — Tradecrest">
+<meta property="og:description" content="Fact sheet, iPhone and iPad screenshots, a gameplay clip and the app icon for Tradecrest, a calm trading tycoon for iPhone, iPad and Mac.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/press.html">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/press-media/iphone-01-map.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="644">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    color-scheme: dark;
+
+    --bg-top: #103845;
+    --bg-mid: #0D2F3B;
+    --bg-bottom: #08202A;
+
+    --parchment: #F3E4C4;
+    --parchment-hi: #FAF0DA;
+    --ink: #2B2116;
+
+    --gold: #E6B325;
+    --brass-hi: #F4D77A;
+    --brass-lo: #B8862B;
+
+    --body-ink: rgba(243, 228, 196, 0.88);
+    --muted: rgba(243, 228, 196, 0.72);
+    --muted-dim: rgba(243, 228, 196, 0.60);
+
+    --rule: rgba(230, 179, 37, 0.17);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--bg-bottom); }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--body-ink);
+    font: 400 1.0625rem/1.75 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(115% 70% at 50% -12%, rgba(63, 169, 184, 0.10), transparent 62%),
+      radial-gradient(85% 60% at 104% 18%, rgba(30, 91, 120, 0.22), transparent 68%),
+      radial-gradient(120% 90% at 50% 110%, rgba(4, 18, 24, 0.55), transparent 62%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bottom) 100%);
+  }
+
+  ::selection { background: rgba(230, 179, 37, 0.30); color: var(--parchment-hi); }
+
+  a { color: var(--brass-hi); text-decoration: none; }
+  a:hover { color: var(--gold); }
+
+  p a, li a, td a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(230, 179, 37, 0.45);
+  }
+  p a:hover, li a:hover, td a:hover { text-decoration-color: var(--gold); }
+
+  :focus-visible {
+    outline: 2px solid var(--brass-hi);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--parchment);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
+  }
+  .skip:focus { left: 0; top: 0; }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ---- Masthead (identical to the landing page) ---- */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(8, 32, 42, 0.72);
+    border-bottom: 1px solid var(--rule);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.32rem;
+    letter-spacing: 0.004em;
+    color: var(--parchment);
+  }
+  .brand:hover { color: var(--parchment-hi); }
+
+  .brand-mark {
+    width: 9px;
+    height: 9px;
+    flex: none;
+    transform: rotate(45deg);
+    background: linear-gradient(140deg, var(--brass-hi), var(--gold) 48%, var(--brass-lo));
+    box-shadow: 0 0 0 1px rgba(244, 215, 122, 0.22), 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(243, 228, 196, 0.78);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--parchment-hi); border-bottom-color: rgba(230, 179, 37, 0.6); }
+  .topnav a[aria-current="page"] { color: var(--parchment-hi); border-bottom-color: var(--gold); }
+
+  .topnav .store-link {
+    padding: 0.5rem 1.05rem;
+    border: 1px solid rgba(230, 179, 37, 0.5);
+    border-radius: 999px;
+    color: var(--parchment);
+    letter-spacing: 0.04em;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .topnav .store-link:hover {
+    background: rgba(230, 179, 37, 0.12);
+    border-color: rgba(244, 215, 122, 0.85);
+    color: var(--parchment-hi);
+  }
+
+  /* ---- The document sheet ---- */
+  .doc { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+
+  .panel {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: clamp(1.6rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    background: linear-gradient(168deg, rgba(18, 54, 66, 0.66), rgba(8, 32, 42, 0.72));
+    box-shadow:
+      inset 0 1px 0 rgba(243, 228, 196, 0.05),
+      0 40px 80px -44px rgba(0, 0, 0, 0.95);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(230, 179, 37, 0.15), var(--gold));
+  }
+
+  .panel h1 {
+    margin: 0 0 1.1rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.014em;
+    color: var(--parchment-hi);
+  }
+
+  .panel h2 {
+    margin: 2.6rem 0 0.7rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.16rem, 2.4vw, 1.4rem);
+    line-height: 1.3;
+    letter-spacing: -0.006em;
+    color: var(--parchment);
+  }
+
+  .panel h3 {
+    margin: 1.8rem 0 0.6rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.9vw, 1.14rem);
+    line-height: 1.3;
+    color: var(--parchment);
+  }
+
+  .panel p { margin: 0 0 1.05rem; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel strong { color: var(--parchment-hi); font-weight: 600; }
+  .panel em { color: var(--parchment-hi); font-style: italic; }
+  .panel ul { margin: 0 0 1.05rem; padding-left: 1.25rem; }
+  .panel li + li { margin-top: 0.35rem; }
+
+  .lede { max-width: 44rem; font-size: clamp(1rem, 1.35vw, 1.075rem); color: var(--body-ink); }
+  .prose { max-width: 44rem; }
+  .muted { color: var(--muted); font-size: 0.92rem; }
+  .fine { color: var(--muted-dim); font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+
+  /* ---- The fact table ---- */
+  .facts {
+    width: 100%;
+    max-width: 52rem;
+    margin: 0.9rem 0 0;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+
+  .facts th, .facts td {
+    padding: 0.72rem 0.9rem 0.72rem 0;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts tr:last-child th, .facts tr:last-child td { border-bottom: 1px solid var(--rule); }
+
+  .facts th {
+    width: 12rem;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(243, 228, 196, 0.66);
+    padding-top: 0.95rem;
+  }
+
+  .facts td { color: var(--body-ink); }
+  .facts td strong { color: var(--parchment-hi); }
+
+  /* ---- Screenshot sets ---- */
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: clamp(1.25rem, 2.6vw, 2rem);
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shot { margin: 0; }
+
+  .shot a {
+    display: block;
+    padding: clamp(4px, 0.5vw, 7px);
+    border-radius: 12px;
+    border: 1px solid rgba(230, 179, 37, 0.22);
+    background: rgba(243, 228, 196, 0.045);
+    box-shadow: 0 22px 44px -30px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(243, 228, 196, 0.06);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .shot a:hover { border-color: rgba(244, 215, 122, 0.55); background: rgba(243, 228, 196, 0.08); }
+  .shot a:focus-visible { outline-offset: 4px; }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 7px;
+    background: #0B2531;
+  }
+
+  .shot figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.845rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .shot .no {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.15rem;
+  }
+
+  .shot .title { color: var(--parchment); font-weight: 600; }
+
+  /* ---- Clip ---- */
+  .clip { margin: 1.2rem 0 0; max-width: 50rem; }
+
+  .clip video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(230, 179, 37, 0.22);
+    background: #061A21;
+  }
+
+  .clip figcaption { margin-top: 0.7rem; font-size: 0.845rem; line-height: 1.55; color: var(--muted); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.78rem 1.3rem;
+    border-radius: 10px;
+    border: 1px solid rgba(43, 33, 22, 0.55);
+    background: linear-gradient(180deg, #F8E4A0 0%, var(--brass-hi) 22%, var(--gold) 62%, #C9961F 100%);
+    color: #241B10;
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(74, 52, 12, 0.35),
+      0 2px 3px rgba(0, 0, 0, 0.35),
+      0 14px 28px -12px rgba(0, 0, 0, 0.7);
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+  .btn:hover {
+    color: #241B10;
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+  .btn:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 3px; }
+  .btn:active { transform: translateY(0); filter: brightness(0.98); }
+
+  .action { margin: 1.1rem 0 0; }
+
+  /* ---- App icon ---- */
+  .icon-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 0.9rem; }
+
+  .icon-row img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    box-shadow: 0 10px 22px -8px rgba(43, 33, 22, 0.65), 0 0 0 1px rgba(230, 179, 37, 0.25);
+  }
+
+  .icon-row p { margin: 0; }
+
+  /* ---- Links list ---- */
+  .links { margin: 0.9rem 0 0; padding: 0; list-style: none; max-width: 44rem; }
+  .links li { padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+  .links li:last-child { border-bottom: 1px solid var(--rule); }
+  .links a { overflow-wrap: anywhere; }
+  .links .label { display: inline-block; min-width: 10rem; color: var(--parchment); font-weight: 600; }
+
+  /* ---- Footer (identical to the landing page) ---- */
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 25rem; }
+  .foot-brand .brand { font-size: 1.15rem; }
+  .foot-brand .fine { margin-top: 0.7rem; line-height: 1.6; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.4rem; }
+
+  .foot-nav a {
+    color: rgba(243, 228, 196, 0.8);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--parchment-hi); border-bottom-color: rgba(230, 179, 37, 0.55); }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  @media (max-width: 720px) {
+    .facts, .facts tbody, .facts tr, .facts th, .facts td { display: block; }
+    .facts th {
+      width: auto;
+      padding: 0.85rem 0 0.1rem;
+      border-top: 0;
+    }
+    .facts td { padding: 0 0 0.8rem; border-top: 0; }
+    .facts tr { border-top: 1px solid var(--rule); padding: 0.35rem 0 0.55rem; }
+    .facts tr:last-child { border-bottom: 1px solid var(--rule); }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 1rem; }
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .topnav { gap: 0.9rem; }
+    .topnav a { font-size: 0.78rem; letter-spacing: 0.05em; }
+    .topnav .store-link { padding: 0.42rem 0.85rem; }
+    .panel { border-radius: 16px; }
+    .links .label { display: block; min-width: 0; }
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .topnav { gap: 0.7rem; }
+    .topnav a { font-size: 0.74rem; }
+    .brand { font-size: 1.18rem; }
+    .icon-row img { width: 76px; height: 76px; border-radius: 18px; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Tradecrest
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="press.html" aria-current="page">Press</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="press-es.html" hreflang="es" lang="es">Español</a>
+      <a class="store-link" href="https://apps.apple.com/app/id6832769112">App Store</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <article class="panel">
+    <p class="eyebrow">Press kit</p>
+    <h1>Press kit &mdash; Tradecrest</h1>
+
+    <p class="lede">Start in debt on an illustrated sea. Choose the Verdant Sea's twelve cities or Longwater's thirty,
+    buy cargo where it is cheap and sell it where it is dear, and give each truck and ship a repeating
+    loop with its own orders. Six commodities, six vehicles, four rival houses, and a campaign of twenty
+    objectives and fourteen trade milestones on one pannable tree. One purchase, no ads, no in-app
+    purchases, no account, fully playable offline.</p>
+    <p class="fine">Updated December 2026. Every file below is free to download from this page.</p>
+
+    <h2 id="about">About the game</h2>
+    <div class="prose">
+      <p>Tradecrest is a calm, real-time commodity-trading tycoon for iPhone, iPad and Mac, made by
+      Benjamin Mogensen, an independent developer &mdash; one person responsible for design, code and art
+      direction. It is built with SwiftUI and Swift, with no third-party SDK, no analytics and no
+      tracking; optional Game Center is Apple's own service and the app's only network activity, and
+      only after the player signs in. Saves stay on the device: an automatic working save plus named
+      manual slots.</p>
+      <p>The game is landscape only on every device, and ships in English (UK) and Spanish (es-MX), in
+      the game and on the store page. It offers VoiceOver labels and actions, Dynamic Type, Reduce Motion
+      and 44&nbsp;pt touch targets. There is no live service, no season and no event calendar.</p>
+    </div>
+
+    <h2 id="facts">Fact sheet</h2>
+    <table class="facts">
+      <caption class="sr-only">Tradecrest facts</caption>
+      <tbody>
+        <tr>
+          <th scope="row">Developer / publisher</th>
+          <td>Benjamin Mogensen, independent</td>
+        </tr>
+        <tr>
+          <th scope="row">App Store name</th>
+          <td><strong>Tradecrest: Sea Trade Tycoon</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Platforms</th>
+          <td>iPhone, iPad and Apple silicon Macs (it runs as the iPad app)</td>
+        </tr>
+        <tr>
+          <th scope="row">Requirements</th>
+          <td>iOS 17.0 or later; macOS 14.0 or later on a Mac with an M-series chip</td>
+        </tr>
+        <tr>
+          <th scope="row">Price</th>
+          <td>$1.99 in the United States, one-time; local prices follow the App Store listing. No
+          in-app purchases, no ads, no subscription</td>
+        </tr>
+        <tr>
+          <th scope="row">First released</th>
+          <td>1.0, 27 November 2026</td>
+        </tr>
+        <tr>
+          <th scope="row">Current release</th>
+          <td>2.0, December 2026 &mdash; the two-world release (see below)</td>
+        </tr>
+        <tr>
+          <th scope="row">Languages</th>
+          <td>English (UK) and Spanish (es-MX), in the game and on the store page</td>
+        </tr>
+        <tr>
+          <th scope="row">Age rating</th>
+          <td>4+</td>
+        </tr>
+        <tr>
+          <th scope="row">Storefronts</th>
+          <td>144. <strong>Not currently offered in the EU/EEA, China mainland or Vietnam</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">App Store ID</th>
+          <td>6832769112</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="whats-new">What's new in 2.0</h2>
+    <div class="prose">
+      <p>Two worlds to trade across. New Game now asks which map to play: the Verdant Sea &mdash; twelve
+      cities on four islands, the recommended first game &mdash; or Longwater, a larger world of thirty
+      cities across eight landmasses, from northern ice to southern dunes. Longer voyages, with the same
+      campaign, rivals and 34 achievements on either map.</p>
+      <p>Ships follow sea lanes. On both maps a vessel now sails the water route between ports, and its
+      voyage time and fuel follow that route. On the Verdant Sea some crossings are longer than the
+      straight line they used to take, so give an older sea route a look before relying on its old margin.
+      A ship already at sea finishes its trip on its scheduled arrival.</p>
+      <p>Saves and leaderboards. Your existing games load as they are: the save format is unchanged and a
+      career keeps its Verdant Sea. Game Center adds two leaderboards for Longwater &mdash; net worth and
+      days to world leader &mdash; alongside the two for the Verdant Sea; the 34 achievements are shared,
+      so one earned on either map counts. Game Center stays optional, and the game remains fully playable
+      offline with no account.</p>
+    </div>
+
+    <h2 id="screenshots">Screenshots</h2>
+    <p class="muted">Eight frames per device, 1400&nbsp;px wide, downscaled from the same captures the App
+    Store page uses. Select any frame to open it at full size.</p>
+
+    <h3 id="screenshots-iphone">iPhone</h3>
+    <ul class="shots">
+      <li>
+        <figure class="shot">
+          <a href="press-media/iphone-01-map.jpg">
+            <img src="press-media/iphone-01-map.jpg" width="1400" height="644" loading="lazy" decoding="async"
+                 alt="Tradecrest on iPhone: the illustrated Verdant Sea with Greenfield marked as the home city, a yellow trade route looping between Greenfield, Ironfell and Stonecross, a vehicle on the road between two of them, and cash, debt, date and stage in the top bar.">
+            <span class="sr-only">Open the full-size iPhone screenshot.</span>
+          </a>
+          <figcaption><span class="no">01</span><span class="title">The Verdant Sea.</span>
+            Twelve cities on four islands: eight ports and four inland towns, joined by fixed roads and sea
+            lanes.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/iphone-02-route-panel.jpg">
+            <img src="press-media/iphone-02-route-panel.jpg" width="1400" height="644" loading="lazy" decoding="async"
+                 alt="The route panel for the Tutorial loop on iPhone: Status reads 1 vehicle and 1 in transit; recent route results cover up to 24 game hours, with sales margin $3,892, fuel $64 and $3,828 after fuel across 20 sales; an edit (pencil) button and Open in Routes sit above the stops list.">
+            <span class="sr-only">Open the full-size iPhone screenshot.</span>
+          </a>
+          <figcaption><span class="no">02</span><span class="title">A route and its returns.</span>
+            A repeating trade loop and its last 24 game hours of margin and fuel, so a bad route is
+            visible before it is expensive.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/iphone-03-progression-tree.jpg">
+            <img src="press-media/iphone-03-progression-tree.jpg" width="1400" height="644" loading="lazy" decoding="async"
+                 alt="The progression tree on iPhone: a stage rail from I to V with the third stage open, the First Voyages and Coastal Trade stage heads with their progress, and brass achievement nodes joined by prerequisite lines.">
+            <span class="sr-only">Open the full-size iPhone screenshot.</span>
+          </a>
+          <figcaption><span class="no">03</span><span class="title">The campaign tree.</span>
+            Twenty objectives and fourteen trade milestones as thirty-four achievements across five
+            stages, with the stage pill showing where you are.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/iphone-04-price-history.jpg">
+            <img src="press-media/iphone-04-price-history.jpg" width="1400" height="644" loading="lazy" decoding="async"
+                 alt="The 72-hour price chart on iPhone: a solid buy line, a dashed sell line and the city's normal price plotted across three days, with the price outlook band below.">
+            <span class="sr-only">Open the full-size iPhone screenshot.</span>
+          </a>
+          <figcaption><span class="no">04</span><span class="title">Seventy-two hours of price.</span>
+            Buy, sell and the city's normal price for one commodity, one tap from the market row.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/iphone-05-map-city.jpg">
+            <img src="press-media/iphone-05-map-city.jpg" width="1400" height="644" loading="lazy" decoding="async"
+                 alt="A city card over the map on iPhone: Greenfield, an inland home city, marked as the home city by its blue flag and gold-rimmed name pill, listing stone at $6 with stock 1,832, the price outlook Cheap and a past-day line, and wood at $4 with stock 1,212.">
+            <span class="sr-only">Open the full-size iPhone screenshot.</span>
+          </a>
+          <figcaption><span class="no">05</span><span class="title">Buy low, sell high.</span>
+            A city card: what it makes, what it needs, and what it will pay or charge today.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/iphone-06-market.jpg">
+            <img src="press-media/iphone-06-market.jpg" width="1400" height="644" loading="lazy" decoding="async"
+                 alt="The Market panel on iPhone with All commodities selected: Electronics buys at Caelum Bay for $26 (Very cheap) and sells at Coral Point for $119 (Pricey), a $92 margin with a past-day line from $92 to $103; Fabric buys at Porto Vela for $11 (Normal) and sells at Saltmere for $35 (Pricey), a $24 margin.">
+            <span class="sr-only">Open the full-size iPhone screenshot.</span>
+          </a>
+          <figcaption><span class="no">06</span><span class="title">Six markets, six cycles.</span>
+            Every commodity carries its own supply, demand and price cycle, so no two cities move in
+            step.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/iphone-07-fleet.jpg">
+            <img src="press-media/iphone-07-fleet.jpg" width="1400" height="644" loading="lazy" decoding="async"
+                 alt="The Fleet panel on iPhone: a Dealership on the left lists a Hauler truck with capacity 20, speed 120 and a $5,000 price; Owned vehicles on the right shows a Hauler arriving in 7 min, In transit with 20 cargo, and Sell and edit (pencil) buttons.">
+            <span class="sr-only">Open the full-size iPhone screenshot.</span>
+          </a>
+          <figcaption><span class="no">07</span><span class="title">The fleet.</span>
+            Six vehicles, from a light hauler to a bulk carrier, each with capacity, speed and running
+            costs.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/iphone-08-rivals.jpg">
+            <img src="press-media/iphone-08-rivals.jpg" width="1400" height="644" loading="lazy" decoding="async"
+                 alt="The Rivals list on iPhone: the player's company, Verdant Trading Co., first at $243,498 with its standing crest and the standing Shipping Line, then Aurora Freight Co. and Vanguard Shipping with their character portraits, ranks and $32,500 net worth, each with a Show activity on map switch.">
+            <span class="sr-only">Open the full-size iPhone screenshot.</span>
+          </a>
+          <figcaption><span class="no">08</span><span class="title">Rivals who notice you.</span>
+            Four rival houses trade the same markets, expand onto loops of their own, and comment when
+            you share a lane or pass them.</figcaption>
+        </figure>
+      </li>
+    </ul>
+
+    <h3 id="screenshots-ipad">iPad</h3>
+    <ul class="shots">
+      <li>
+        <figure class="shot">
+          <a href="press-media/ipad-01-map.jpg">
+            <img src="press-media/ipad-01-map.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="Tradecrest on iPad: the whole illustrated Verdant Sea with its city names, a yellow trade route between Greenfield, Ironfell and Stonecross, and cash, debt, net worth, date and stage in the top bar.">
+            <span class="sr-only">Open the full-size iPad screenshot.</span>
+          </a>
+          <figcaption><span class="no">01</span><span class="title">The Verdant Sea.</span>
+            Twelve cities on four islands: eight ports and four inland towns, joined by fixed roads and sea
+            lanes.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/ipad-02-route-panel.jpg">
+            <img src="press-media/ipad-02-route-panel.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="The route panel for the Tutorial loop on iPad: Status reads 1 vehicle and 1 in transit; recent route results cover up to 24 game hours, with sales margin $3,892, fuel $64 and $3,828 after fuel across 20 sales; an edit (pencil) button and Open in Routes sit above a stops list of Greenfield, Stonecross and Ironfell.">
+            <span class="sr-only">Open the full-size iPad screenshot.</span>
+          </a>
+          <figcaption><span class="no">02</span><span class="title">A route and its returns.</span>
+            A repeating trade loop and its last 24 game hours of margin and fuel, so a bad route is
+            visible before it is expensive.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/ipad-03-progression-tree.jpg">
+            <img src="press-media/ipad-03-progression-tree.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="The progression tree on iPad: a stage rail from I to V with the third stage open, the First Voyages and Coastal Trade stage heads with their progress, and brass achievement nodes joined by prerequisite lines.">
+            <span class="sr-only">Open the full-size iPad screenshot.</span>
+          </a>
+          <figcaption><span class="no">03</span><span class="title">The campaign tree.</span>
+            Twenty objectives and fourteen trade milestones as thirty-four achievements across five
+            stages, with the stage pill showing where you are.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/ipad-04-price-history.jpg">
+            <img src="press-media/ipad-04-price-history.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="The 72-hour price chart on iPad: a solid buy line, a dashed sell line and the city's normal price plotted across three days, with the price outlook band below.">
+            <span class="sr-only">Open the full-size iPad screenshot.</span>
+          </a>
+          <figcaption><span class="no">04</span><span class="title">Seventy-two hours of price.</span>
+            Buy, sell and the city's normal price for one commodity, one tap from the market row.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/ipad-05-map-city.jpg">
+            <img src="press-media/ipad-05-map-city.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="A city card over the map on iPad: Greenfield, an inland home city, marked as the home city by its blue flag and gold-rimmed name pill, listing stone at $6, wood at $4, wheat at $5 and fabric at $35 with stock, price outlook and past-day lines, and a Logistics card noting no idle vehicle here.">
+            <span class="sr-only">Open the full-size iPad screenshot.</span>
+          </a>
+          <figcaption><span class="no">05</span><span class="title">Buy low, sell high.</span>
+            A city card: what it makes, what it needs, and what it will pay or charge today.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/ipad-06-market.jpg">
+            <img src="press-media/ipad-06-market.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="The Market panel on iPad with All commodities selected: all six commodities, Electronics, Fabric, Coffee, Wheat, Wood and Stone, each with the cheapest city to buy in, the best city to sell in, its price band and a past-day margin line.">
+            <span class="sr-only">Open the full-size iPad screenshot.</span>
+          </a>
+          <figcaption><span class="no">06</span><span class="title">Six markets, six cycles.</span>
+            Every commodity carries its own supply, demand and price cycle, so no two cities move in
+            step.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/ipad-07-fleet.jpg">
+            <img src="press-media/ipad-07-fleet.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="The Fleet panel on iPad: a Dealership lists all six vehicles from the Hauler at $5,000 to the Bulk Carrier at $100,000 with capacity, speed and price, locked ones naming their objective; Owned vehicles shows the Hauler in transit with 20 cargo and Sell and edit (pencil) buttons.">
+            <span class="sr-only">Open the full-size iPad screenshot.</span>
+          </a>
+          <figcaption><span class="no">07</span><span class="title">The fleet.</span>
+            Six vehicles, from a light hauler to a bulk carrier, each with capacity, speed and running
+            costs.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="shot">
+          <a href="press-media/ipad-08-rivals.jpg">
+            <img src="press-media/ipad-08-rivals.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="The Rivals list on iPad: the player's company, Verdant Trading Co., first at $243,498 with its standing crest and the standing Shipping Line, then four rival houses, Aurora Freight Co., Vanguard Shipping, Meridian Trading Co. and Zenith Maritime, with their character portraits, ranks, net worth and a Show activity on map switch.">
+            <span class="sr-only">Open the full-size iPad screenshot.</span>
+          </a>
+          <figcaption><span class="no">08</span><span class="title">Rivals who notice you.</span>
+            Four rival houses trade the same markets, expand onto loops of their own, and comment when
+            you share a lane or pass them.</figcaption>
+        </figure>
+      </li>
+    </ul>
+
+    <h2 id="clip">Gameplay clip</h2>
+    <figure class="clip">
+      <video controls playsinline preload="none" width="1280" height="634"
+             poster="press-media/gameplay-poster.jpg"
+             aria-label="Gameplay clip: one continuous session through Tradecrest">
+        <p>Your browser cannot play the clip. <a href="press-media/gameplay.mp4">Download the MP4</a>.</p>
+      </video>
+      <figcaption>One continuous session with no cuts: Continue into a demo company, the Welcome Back
+      summary, the campaign tree, the Market and Rivals panels, a city card opened from the map, and the
+      route editor.</figcaption>
+    </figure>
+    <p class="action"><a class="btn" href="press-media/gameplay.mp4" download>Download the gameplay clip (MP4)</a></p>
+
+    <h2 id="icon">App icon</h2>
+    <div class="icon-row">
+      <img src="press-media/app-icon.png" width="96" height="96" loading="lazy" decoding="async"
+           alt="The Tradecrest app icon: a brass compass star over a ship's bow.">
+      <p><a href="press-media/app-icon.png" download>Download the app icon (256&nbsp;&times;&nbsp;256 PNG)</a></p>
+    </div>
+
+    <h2 id="links">Links</h2>
+    <ul class="links">
+      <li><span class="label">App Store listing</span>
+        <a href="https://apps.apple.com/app/id6832769112">apps.apple.com/app/id6832769112</a></li>
+      <li><span class="label">Support</span> <a href="support.html">Support page</a></li>
+      <li><span class="label">Privacy</span> <a href="privacy.html">Privacy policy</a></li>
+      <li><span class="label">Press contact</span>
+        <a href="mailto:support@rydergamestudio.com">support@rydergamestudio.com</a></li>
+    </ul>
+
+    <h2 id="usage">Assets and usage</h2>
+    <div class="prose">
+      <p>The illustrated world, city art, character portraits and icon are the game's own, and the
+      in-game Credits list every source and tool.</p>
+      <p>Screenshots, the app icon and the clip are supplied for editorial coverage of the game. Please
+      credit Tradecrest and Benjamin Mogensen, and don't composite a frame into something it doesn't
+      show or present it as a different build. <strong>Tradecrest and the Tradecrest wordmark are
+      trademarks of Benjamin Mogensen. &copy; 2026 Benjamin Mogensen.</strong></p>
+      <p><strong>No promo codes are issued on this page.</strong> Review codes go to named journalists
+      individually, one per person; ask at the press contact above.</p>
+      <p>The clip's music is “Calm Currents” by HoliznaCC0, released CC0 1.0 and credited in the game,
+      so it needs no further clearance to publish alongside footage of it. The clip is recorded from
+      the current release in an iPhone simulator.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Tradecrest
+      </a>
+      <p class="fine">A calm, real-time commodity trading tycoon for iPhone, iPad and Mac. On a Mac it
+      plays the iPad edition.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="press.html">Press</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="press-es.html" hreflang="es" lang="es">Español</a>
+        <a href="https://apps.apple.com/app/id6832769112">App Store</a>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

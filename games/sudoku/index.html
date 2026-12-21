@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku – No Ads!</title>
+<meta name="description" content="A calm, complete Sudoku game for iPhone and iPad. 20,000 checked puzzles, five difficulties, hints that teach, a daily puzzle at every level with a 30-day archive, and statistics — no ads, no accounts, no tracking.">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #23364A;
+    --ink-soft: #4E6379;
+    --paper: #F6F2E9;
+    --card: #FFFDF8;
+    --blue: #7896AD;
+    --link: #3D5A73;
+    --ochre: #D9B66F;
+    --rule: rgba(35, 54, 74, .14);
+    --shadow: rgba(35, 54, 74, .16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #EDF1F5;
+      --ink-soft: #AFBDCB;
+      --paper: #16212C;
+      --card: #1E2C3A;
+      --blue: #7896AD;
+      --link: #A8C3D8;
+      --ochre: #D9B66F;
+      --rule: rgba(237, 241, 245, .14);
+      --shadow: rgba(0, 0, 0, .45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; text-align: center; }
+  .icon {
+    width: 112px; height: 112px; border-radius: 25px;
+    box-shadow: 0 10px 24px var(--shadow);
+    display: inline-block; vertical-align: middle;
+  }
+  h1 { font-size: 2.1rem; line-height: 1.15; margin: 1.25rem 0 .5rem; letter-spacing: -.02em; }
+  .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 36rem; margin: 0 auto; }
+  .promise {
+    display: inline-block; margin-top: 1.5rem; padding: .55rem 1.1rem;
+    border-radius: 999px; border: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--blue) 22%, transparent);
+    font-size: .95rem; font-weight: 600; letter-spacing: .01em;
+  }
+  .shots {
+    display: flex; gap: 1rem; justify-content: center; align-items: flex-start;
+    margin: 2.75rem 0 0; flex-wrap: nowrap; overflow-x: auto;
+    padding-bottom: .75rem; scroll-snap-type: x mandatory;
+  }
+  .shots img {
+    width: min(30%, 240px); min-width: 150px; height: auto; border-radius: 22px;
+    box-shadow: 0 12px 30px var(--shadow); scroll-snap-align: center;
+    background: var(--card);
+  }
+  .cta { margin: 2.25rem auto 0; }
+  .store {
+    display: inline-block; padding: .8rem 1.65rem; border-radius: 999px;
+    background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none;
+    box-shadow: 0 10px 24px var(--shadow);
+  }
+  .store:hover, .store:focus-visible { background: var(--link); color: var(--paper); }
+  .links { margin-top: 2.5rem; display: flex; gap: 1.75rem; justify-content: center; flex-wrap: wrap; }
+  a { color: var(--link); }
+  .links a {
+    font-weight: 600; text-decoration: none;
+    border-bottom: 2px solid color-mix(in srgb, var(--ochre) 70%, transparent);
+    padding-bottom: 1px;
+  }
+  .links a:hover, .links a:focus-visible { border-bottom-color: var(--ochre); }
+  :focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  footer { margin-top: 3.5rem; font-size: .9rem; color: var(--ink-soft); }
+  @media (max-width: 480px) {
+    .wrap { padding-top: 2.5rem; }
+    .shots { justify-content: flex-start; }
+    .shots img { width: 62%; }
+    .promise { font-size: .9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="icon" src="images/icon.png" alt="Sudoku – No Ads! app icon" width="112" height="112">
+    <h1>Sudoku – No Ads!</h1>
+    <p class="lede">A calm, complete Sudoku game for iPhone and iPad. 20,000 checked puzzles,
+    five difficulties, hints that explain the next step, a daily puzzle at every level with a
+    30-day archive, and clear statistics — nothing between you and the grid.</p>
+    <p class="promise">No ads · No accounts · No tracking · One purchase · Play offline</p>
+
+    <div class="shots" aria-label="Screenshots from the game">
+      <img src="images/01-game.png" alt="A puzzle in progress with a selected cell, matching digits, pencil marks and the Notes, Hint, Erase, Undo and Redo toolbar" loading="lazy" width="900" height="1957">
+      <img src="images/02-home.png" alt="The home screen with the five difficulty tiers, a Start button and today's daily puzzle card with a level menu, Play daily and Daily archive, and today's completion status" loading="lazy" width="900" height="1957">
+      <img src="images/04-statistics.png" alt="Statistics screen showing puzzle-bank progress out of 20,000, current and best streaks, a 12-week activity grid and daily puzzles by level" loading="lazy" width="900" height="1957">
+    </div>
+
+    <p class="cta"><a class="store" href="https://apps.apple.com/app/id6842625247">Get Sudoku – No Ads! on the App Store</a></p>
+
+    <nav class="links" aria-label="Site">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+
+    <footer>© 2026 Benjamin Mogensen</footer>
+  </main>
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

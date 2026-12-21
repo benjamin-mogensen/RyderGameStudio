@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codebreaker – No Ads!</title>
+<meta name="description" content="A colourful code-breaking logic puzzle for iPhone and iPad. Ten boards free, one unlock for the rest. No ads, no tracking, no account — and it plays offline.">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #10172b;
+    --ink-soft: #5b6784;
+    --paper: #f4f7ff;
+    --card: #ffffff;
+    --slate: #e7ecf9;
+    --coral: #d94a6a;
+    --aqua: #12867b;
+    --gold: #b07c12;
+    --violet: #6b52d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f4f7ff;
+      --ink-soft: #aab7ce;
+      --paper: #10172b;
+      --card: #1b2742;
+      --slate: #243653;
+      --coral: #ff6b6b;
+      --aqua: #35d6c5;
+      --gold: #ffc857;
+      --violet: #9b8cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; text-align: center; }
+  .icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 10px 24px rgba(16,23,43,.22); }
+  h1 { font-size: 2.1rem; line-height: 1.15; margin: 1.25rem 0 .5rem; letter-spacing: -.02em; }
+  .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 34rem; margin: 0 auto; }
+  .pegs { display: flex; gap: .5rem; justify-content: center; margin: 1.5rem 0 0; }
+  .peg { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 -2px 4px rgba(0,0,0,.18); }
+  .promise {
+    display: inline-block; margin-top: 1.25rem; padding: .5rem 1rem;
+    border-radius: 999px; background: color-mix(in srgb, var(--aqua) 18%, transparent);
+    font-size: .95rem; font-weight: 600; letter-spacing: .01em;
+  }
+  .shots {
+    display: flex; gap: 1rem; justify-content: center; margin: 2.75rem auto 0;
+    max-width: 100%; overflow-x: auto; padding: 0 0 .75rem;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .shots img {
+    flex: 0 0 auto; width: 30%; max-width: 240px; height: auto; border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(16,23,43,.2); scroll-snap-align: center;
+  }
+  .facts {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin: 2.5rem auto 0; max-width: 46rem;
+  }
+  .fact {
+    flex: 1 1 12rem; text-align: left; padding: 1rem 1.15rem; border-radius: 16px;
+    background: var(--card); box-shadow: 0 1px 3px rgba(16,23,43,.08);
+  }
+  .fact h2 { font-size: .95rem; margin: 0 0 .35rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+  .fact p { margin: 0; font-size: .95rem; }
+  .links { margin-top: 2.75rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  a { color: var(--aqua); }
+  .links a { font-weight: 600; text-decoration: none; border-bottom: 2px solid color-mix(in srgb, var(--aqua) 40%, transparent); }
+  footer { margin-top: 3.5rem; font-size: .9rem; color: var(--ink-soft); }
+  @media (max-width: 480px) {
+    .shots { justify-content: flex-start; }
+    .shots img { width: 62%; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="icon" src="images/icon.png" alt="Codebreaker – No Ads! app icon" width="112" height="112">
+    <h1>Codebreaker – No Ads!</h1>
+    <p class="lede">A colourful code-breaking logic puzzle for iPhone and iPad. Read the clues, deduce the
+    hidden code, and crack it before your guesses run out.</p>
+
+    <div class="pegs" aria-hidden="true">
+      <span class="peg" style="background:#ff4f6d"></span>
+      <span class="peg" style="background:#ff9a3c"></span>
+      <span class="peg" style="background:#ffd23f"></span>
+      <span class="peg" style="background:#2fe0b0"></span>
+      <span class="peg" style="background:#3f8cff"></span>
+      <span class="peg" style="background:#a27bff"></span>
+    </div>
+
+    <p class="promise">Ten boards free · One unlock for the rest · No ads · No tracking · Plays offline</p>
+
+    <div class="shots" aria-label="Screenshots">
+      <img src="images/screen-board.png" alt="A code-breaking board mid-game, with guesses and feedback markers" loading="lazy" width="720" height="1565">
+      <img src="images/screen-collections.png" alt="The six collections, with progress and locked paid boards" loading="lazy" width="720" height="1565">
+      <img src="images/screen-result.png" alt="A solved board, with the revealed code, medal and Next Challenge" loading="lazy" width="720" height="1565">
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <h2>310 challenges</h2>
+        <p>Six curated collections from Beginner to Master, plus unlimited Quick Play, Timed, Practice
+        and one Daily Code a day.</p>
+      </div>
+      <div class="fact">
+        <h2>Deduction, not luck</h2>
+        <p>Two counts after every guess, hints that are true for every remaining possibility, and no
+        timer pressure unless you want it.</p>
+      </div>
+      <div class="fact">
+        <h2>Quiet by design</h2>
+        <p>No ads, no subscriptions, no account, no analytics. Progress stays on your device, and the
+        game works in aeroplane mode.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:2rem;color:var(--ink-soft)">Ten boards free for good. One optional one-time
+    unlock for the 300 remaining boards; the price is shown in the App Store.</p>
+
+    <nav class="links">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+
+    <footer>© 2026 Benjamin Mogensen</footer>
+  </main>
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

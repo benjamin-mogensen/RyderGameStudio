@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benjamin-mogensen.github.io/RyderGameStudio/sitemap.xml

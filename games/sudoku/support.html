@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku – No Ads! — Support</title>
+<meta name="description" content="Support for Sudoku – No Ads!: offline play, saved progress, resetting your data, difficulty tiers, daily puzzles and archive, statistics, mistake checking, and how to get in touch.">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #23364A;
+    --ink-soft: #4E6379;
+    --paper: #F6F2E9;
+    --card: #FFFDF8;
+    --blue: #7896AD;
+    --link: #3D5A73;
+    --ochre: #D9B66F;
+    --rule: rgba(35, 54, 74, .14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #EDF1F5;
+      --ink-soft: #AFBDCB;
+      --paper: #16212C;
+      --card: #1E2C3A;
+      --blue: #7896AD;
+      --link: #A8C3D8;
+      --ochre: #D9B66F;
+      --rule: rgba(237, 241, 245, .14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 42rem; margin: 0 auto; padding: 2.75rem 1.25rem 4rem; }
+  .top { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.5rem; }
+  .top img { width: 44px; height: 44px; border-radius: 10px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -.01em; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; padding-bottom: .4rem; border-bottom: 1px solid var(--rule); }
+  p, dd { color: var(--ink); }
+  .intro { color: var(--ink-soft); }
+  a { color: var(--link); }
+  a:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  dt { font-weight: 600; margin-top: 1.4rem; }
+  dd { margin: .3rem 0 0; color: var(--ink-soft); }
+  dd strong, p strong { color: var(--ink); }
+  .note {
+    margin-top: 1.5rem; padding: 1rem 1.15rem; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--rule);
+  }
+  .note p { margin: 0; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1rem 1.25rem; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <img src="images/icon.png" alt="" width="44" height="44">
+      <a href="index.html">Sudoku – No Ads!</a>
+    </div>
+
+    <h1>Support</h1>
+    <p class="intro">Thanks for playing Sudoku – No Ads!, a calm offline Sudoku game for iPhone and
+    iPad. Below are the answers to the questions that come up most often.</p>
+
+    <h2>Contact</h2>
+    <div class="note">
+      <p>Email <a href="mailto:support@rydergamestudio.com">support@rydergamestudio.com</a>. You can also use the <em>App Support</em> link on the App Store
+      product page for this app.</p>
+    </div>
+    <p>If you are reporting a problem, please include your device (iPhone or iPad), your iOS version,
+    the difficulty you were playing, and a screenshot if you can. It also helps to know whether the
+    problem happens every time or only once.</p>
+
+    <h2>Frequently asked</h2>
+
+    <dl>
+      <dt>Does the game work offline?</dt>
+      <dd>Yes, completely. All 20,000 puzzles ship inside the app and the app contains no networking
+      code. It plays in Airplane Mode, including on first launch, and never needs a connection.</dd>
+
+      <dt>Where is my progress stored?</dt>
+      <dd>Only on your device, in the app's private Application Support folder. A handful of small
+      files are written there: your active game (puzzle, entries, notes and elapsed time), your
+      records and statistics, your preferences (including the daily level and mistake checking),
+      your daily puzzle results and archive, and where you are in the puzzle rotation. Nothing
+      is uploaded, and neither the developer nor anyone else can see them.</dd>
+
+      <dt>Can I leave the app mid-game?</dt>
+      <dd>Yes. The game saves after every move. Reopen the app and choose <strong>Continue</strong> to
+      return to the same board, notes, selection and elapsed time. The timer only runs while you are
+      playing in the foreground, so time away is not counted.</dd>
+
+      <dt>How do I reset my progress?</dt>
+      <dd>Open <strong>Settings</strong> and choose <strong>Reset records and progress</strong>. That
+      erases the active puzzle, your records and statistics, your daily streak and archive, and your
+      preferences on the device. Deleting the app removes all of its local data as well. The bundled
+      puzzle collection is part of the app, so a reset never removes puzzles.</dd>
+
+      <dt>What are the difficulty tiers?</dt>
+      <dd>Five: <strong>Easy</strong>, <strong>Medium</strong>, <strong>Hard</strong>,
+      <strong>Expert</strong> and <strong>Master</strong>, with 4,000 puzzles in each — 20,000 in
+      all. Every puzzle has exactly one solution and is checked to be solvable using only the
+      techniques its tier promises, so a harder tier means harder reasoning, not guesswork.</dd>
+
+      <dt>What does the Hint button do?</dt>
+      <dd>It looks at the grid and names the next step that can actually be proved — a hidden single, a
+      locked candidate, a naked pair and so on — then outlines the cells involved. When the step is a
+      placement, the Hint button turns into <strong>Apply</strong> and fills that one cell; when it is
+      an elimination, the app explains it and highlights the candidates so you can cross them off. A
+      hint is a normal move, so Undo takes it back.</dd>
+
+      <dt>What is the daily puzzle?</dt>
+      <dd>One puzzle per local day for each of the five levels — Easy, Medium, Hard, Expert and
+      Master. The Home card has a level menu (Medium by default) to choose today's level, and each
+      level's puzzle is the same for everyone who opens the app that day. Finishing it counts as a
+      normal game, marks that level as done for the day and extends your streak; the current and best
+      streak are shown on Home and in Statistics. Miss a day and the current streak starts again —
+      nothing else is lost, and there is no penalty.</dd>
+
+      <dt>What is the daily archive?</dt>
+      <dd>Tap <strong>Daily archive</strong> on the Home daily card to see the latest 30 days (not
+      today). Pick any date and any level — including a level different from that day's original
+      daily — and play a missed or unfinished puzzle. Completed date-and-level slots are read-only.
+      Archive wins count toward your Statistics but never change your daily streak.</dd>
+
+      <dt>What are smart notes?</dt>
+      <dd><strong>Fill candidates</strong> writes every legal candidate into the empty cells in one tap,
+      and <strong>Clear notes</strong> empties them again; both are in the game's ⋯ menu. While notes
+      are on, the digit you have selected is highlighted in the cells that still accept it. Placing a
+      number removes that number from its row, column and box automatically, and you can turn that
+      automatic note cleanup off with <strong>Remove notes automatically</strong> in Settings.</dd>
+
+      <dt>What does Check for mistakes do?</dt>
+      <dd>It is off by default; turn it on in <strong>Settings → Gameplay → Check for
+      mistakes</strong>. Wrong filled entries are then marked with an underline (conflicts keep their
+      outline), and a note on the board counts the current wrong entries. On a wrong board,
+      <strong>Hint</strong> names up to two wrong cells without revealing any digit or filling one
+      in; tap Hint again to dismiss the notice. There is no fail state and no limit, and turning the
+      setting off restores the classic board and hints.</dd>
+
+      <dt>What do the statistics show?</dt>
+      <dd>Overview shows puzzle-bank progress out of 20,000 — each puzzle is counted once, with the
+      note “Puzzle progress counts each puzzle once.” The Daily section shows your current and best
+      streak, daily puzzles completed, a 12-week activity grid and daily puzzles by level. Each
+      level card shows your best time with its date, the average of recent games, when you last
+      played, puzzles completed out of 4,000, a “Without hints” row once hint data exists, and recent
+      times. Statistics are kept locally and are not compared with anyone else.</dd>
+
+      <dt>Why did the timer stop?</dt>
+      <dd>The timer is foreground-only. Pausing, leaving the game, switching apps, locking the screen
+      or taking a call all stop it, and it resumes when you return. Times are measured with a
+      monotonic clock, so changing the device clock does not affect them.</dd>
+
+      <dt>Is there an account, a subscription or anything to buy?</dt>
+      <dd>No. There is no sign-in, no in-app purchase, no subscription and no advertising. The game is
+      bought once from the App Store and everything in it is included.</dd>
+
+      <dt>Does the game collect any data?</dt>
+      <dd>No. There is no analytics, no tracking and no third-party SDK, and the app makes no network
+      requests at all. See the <a href="privacy.html">Privacy Policy</a> for the details.</dd>
+
+      <dt>Will a device backup include my progress?</dt>
+      <dd>Your device backup may include the app's local files if you use iCloud Backup or a computer
+      backup. That backup belongs to your Apple account; the developer never receives it.</dd>
+
+      <dt>Does it work on iPad?</dt>
+      <dd>Yes, in portrait and landscape. The board scales to the available window and the layout is
+      designed for both iPhone and iPad rather than stretched from one to the other.</dd>
+
+      <dt>Accessibility</dt>
+      <dd>The game supports VoiceOver, Dynamic Type, Dark Mode, Increase Contrast and Reduce Motion.
+      Board state is never communicated by colour alone: peers, matching digits and conflicts each
+      have a non-colour cue as well.</dd>
+    </dl>
+
+    <footer>
+      <p>© 2026 Benjamin Mogensen · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+  </div>
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

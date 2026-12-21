@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopbound — Daily logic, calm and offline</title>
+<meta name="description" content="A cozy loop puzzle for iPhone, iPhone Duo and iPad. Draw one continuous loop along the grid so every number is satisfied. Free to try, one small unlock, fully offline.">
+<!-- When the App Store listing is live, add:
+     <meta name="apple-itunes-app" content="app-id=6844295580"> -->
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FFF3DC;
+    --surface: #FBF8EF;
+    --ink: #2B1B3D;
+    --muted: #6B5A7B;
+    --accent: #FF5A5F;
+    --teal: #00B8A9;
+    --line: #E4D5B8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1E1230;
+      --surface: #2B1B3D;
+      --ink: #FFF3DC;
+      --muted: #C3B2D2;
+      --accent: #FF8A8D;
+      --teal: #4FD8CB;
+      --line: #4A3358;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+  .hero { text-align: center; }
+  .icon { width: 104px; height: 104px; border-radius: 24px; display: block; margin: 0 auto 1.4rem; }
+  h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -0.01em; }
+  .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.6rem; }
+  .lede { font-size: 1.05rem; max-width: 34rem; margin: 0 auto 1.2rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.4rem 0 1.8rem; }
+  .badge {
+    font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+    border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem;
+    color: var(--muted); background: var(--surface);
+  }
+  .store {
+    display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none;
+    border: 1px solid var(--ink);
+  }
+  .store-note { font-size: .88rem; color: var(--muted); margin-top: .8rem; }
+  .shots {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin: 3rem 0 0; align-items: start;
+  }
+  .shots img {
+    width: 100%; height: auto; border-radius: 18px; display: block;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .shots img:only-child { grid-column: 2 / 3; }
+  @media (max-width: 640px) {
+    .shots { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; }
+    .shots img:only-child { grid-column: auto; }
+  }
+  section { margin-top: 3.5rem; }
+  h2 { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 640px) { .features { grid-template-columns: 1fr; } }
+  .features li { padding-left: 1.1rem; position: relative; }
+  .features li::before {
+    content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem;
+    border-radius: 50%; background: var(--accent);
+  }
+  .features strong { display: block; font-weight: 600; }
+  .features span { color: var(--muted); font-size: .95rem; }
+  .promise {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; padding: 1.4rem 1.5rem;
+  }
+  .promise p { margin: 0 0 .7rem; }
+  .promise p:last-child { margin-bottom: 0; }
+  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  a { color: inherit; text-underline-offset: .18em; }
+  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img class="icon" src="assets/icon.png" alt="Loopbound app icon: a coral loop of yarn on a cream pegboard" width="104" height="104">
+    <h1>Loopbound</h1>
+    <p class="tagline">Draw the loop, crack the clues.</p>
+    <p class="lede">Pull one continuous loop of yarn along the grid so that every
+    number is satisfied. A calm, tactile loop puzzle for iPhone, iPhone Duo and
+    iPad — a puzzle fits in a coffee break.</p>
+
+    <div class="badges">
+      <span class="badge">480 puzzles</span>
+      <span class="badge">Daily puzzle</span>
+      <span class="badge">Works offline</span>
+      <span class="badge">Free to try</span>
+    </div>
+
+    <!-- PRE-SUBMISSION SWAP — prepared, not applied (D-084).
+         Uncomment the <a> and delete the <span> below in the same window as the
+         build upload, and only when all three hold:
+           1. the app is approved, so apps.apple.com/app/id6844295580 resolves;
+           2. the store price still reads US$1.99, matching this page;
+           3. the screenshots on that listing show the build described here.
+         A live "Coming soon" beside a purchasable app is the same defect as a
+         link to an app that does not exist yet.
+    <a class="store" href="https://apps.apple.com/app/id6844295580">Download on the App Store</a>
+    -->
+    <span class="store">Coming soon to the App Store</span>
+    <p class="store-note">Free to try. US$1.99 once unlocks everything. No ads, no subscription, no account. iOS 18 or later.</p>
+  </div>
+
+  <!-- Wave 4 adds game.png and victory.png at the same 300px grid width. -->
+  <div class="shots">
+    <img src="assets/home.png" alt="The Loopbound home screen: the logo, the tagline and the Unlock Everything button">
+  </div>
+
+  <section>
+    <h2>What you get</h2>
+    <ul class="features">
+      <li><strong>480 puzzles</strong><span>Every one checked by two independent counters to have exactly one solution.</span></li>
+      <li><strong>Five original generators</strong><span>Meanders, organic blobs, mirrors, silhouettes and every-dot loops — no two boards in a pack draw the same loop.</span></li>
+      <li><strong>A daily board</strong><span>A different 7×7 at each local midnight. Three boards take turns, so a familiar one comes back round, and nothing counts the days you miss.</span></li>
+      <li><strong>Silhouettes</strong><span>The loop you close is the picture: a cat, a key, a mushroom.</span></li>
+      <li><strong>Made for a finger</strong><span>Tap to draw, drag to paint a run, cross out what cannot be a line.</span></li>
+      <li><strong>Automatic save</strong><span>Close the app mid-puzzle and continue exactly where you stopped.</span></li>
+      <li><strong>Accessible by design</strong><span>Dynamic Type, a colour-blind-safe palette and Reduce Motion. VoiceOver reads every control and status line; the board is a single element and is drawn by hand.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The promise</h2>
+    <div class="promise">
+      <p><strong>Free to try. Pay once. Play offline.</strong></p>
+      <p>The Meadow pack and the daily board are free — 43 boards to start. One
+      US$1.99 purchase unlocks the other eight packs: 440 more boards, sizes from
+      5×5 to 20×10, Easy through Expert, both Silhouette packs, Mirrors, Every
+      Dot, Big Boards and every colour theme. No ads, no subscription, no
+      accounts, no energy timers and no streak pressure.</p>
+      <p class="muted">The only network use is Apple's StoreKit for that purchase and
+      for restoring it. No analytics, no tracking, no third-party SDKs. Progress and
+      settings stay on your device. Audio and haptics can each be turned off. iPhone
+      and iPad, portrait first.</p>
+    </div>
+    <div class="links">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Benjamin Mogensen. Loopbound is an independent puzzle game.</p>
+  </footer>
+</main>
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

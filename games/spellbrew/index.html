@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spellbrew — a match-3 of the old workshop</title>
+<meta name="description" content="Spellbrew is a native match-3 puzzle game for iPhone and iPad. Six enchanted ingredients, an old alchemist's workshop, and one brew at a time.">
+<meta property="og:title" content="Spellbrew">
+<meta property="og:description" content="Six enchanted ingredients, an old alchemist's workshop, and one brew at a time.">
+<meta property="og:image" content="assets/board.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  :root {
+    --ink: #0f0b09;
+    --deep-wood: #24160d;
+    --warm-wood: #4d2e1a;
+    --brass: #c79a4a;
+    --bright-brass: #f2d184;
+    --ember: #ed823d;
+    --parchment: #e8d6b3;
+    --parchment-ink: #3d2b19;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--parchment);
+    font: 17px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--bright-brass); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .hero {
+    position: relative;
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1.5rem 3rem;
+    background: url("assets/workshop.jpg") center 22% / cover no-repeat;
+    isolation: isolate;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(120% 90% at 50% 45%, rgba(15, 11, 9, 0.35) 0%, rgba(15, 11, 9, 0.86) 62%, var(--ink) 100%);
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 1rem;
+  }
+
+  .mark {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(3rem, 11vw, 6.5rem);
+    line-height: 0.95;
+    margin: 0;
+    color: var(--bright-brass);
+    text-shadow: 0 2px 0 rgba(61, 43, 25, 0.55), 0 18px 60px rgba(0, 0, 0, 0.65);
+  }
+
+  .tagline {
+    max-width: 32rem;
+    margin: 1.4rem auto 0;
+    color: rgba(232, 214, 179, 0.82);
+    font-size: 1.05rem;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 2.2rem;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid rgba(199, 154, 74, 0.45);
+    border-radius: 999px;
+    background: rgba(15, 11, 9, 0.55);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(232, 214, 179, 0.85);
+  }
+
+  .status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ember);
+    box-shadow: 0 0 12px rgba(237, 130, 61, 0.9);
+  }
+
+  section { padding: 5rem 1.5rem; }
+  .wrap { max-width: 68rem; margin: 0 auto; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+    color: var(--parchment);
+  }
+
+  .lede { max-width: 40rem; color: rgba(232, 214, 179, 0.72); margin: 0 0 2.75rem; }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    border: 1px solid rgba(199, 154, 74, 0.32);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  }
+  .shots figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+    color: rgba(232, 214, 179, 0.5);
+    text-align: center;
+  }
+
+  .wide { margin-top: 3rem; }
+  .wide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    border: 1px solid rgba(199, 154, 74, 0.32);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .card {
+    background: linear-gradient(160deg, #1c120c, #140d09);
+    border: 1px solid rgba(199, 154, 74, 0.22);
+    border-radius: 18px;
+    padding: 1.5rem 1.4rem;
+  }
+
+  .card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin: 0 0 0.45rem;
+    color: var(--bright-brass);
+  }
+
+  .card p { margin: 0; font-size: 0.94rem; color: rgba(232, 214, 179, 0.7); }
+
+  .ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ingredients li {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(199, 154, 74, 0.3);
+    color: rgba(232, 214, 179, 0.82);
+    background: rgba(36, 22, 13, 0.6);
+  }
+
+  footer {
+    border-top: 1px solid rgba(199, 154, 74, 0.18);
+    padding: 2.5rem 1.5rem 4rem;
+    text-align: center;
+    font-size: 0.86rem;
+    color: rgba(232, 214, 179, 0.5);
+  }
+
+  footer .links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 780px) {
+    .shots { grid-template-columns: 1fr; }
+    .shots figure:nth-child(2) { order: -1; }
+    .features { grid-template-columns: 1fr; }
+    section { padding: 3.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">The Old Workshop</p>
+  <h1 class="mark">Spellbrew</h1>
+  <p class="tagline">Six enchanted ingredients, a workbench of brass and walnut, and one brew at a time. A match-3 puzzle made for iPhone and iPad.</p>
+  <p class="status">Coming to the App Store</p>
+</header>
+
+<main>
+
+  <section>
+    <div class="wrap">
+      <h2>The board is the game</h2>
+      <p class="lede">Every ingredient is a hand-painted object on a carved board. Swap two neighbours; if the workshop approves, the brew takes, the pieces cascade, and something new bubbles up from the bench.</p>
+
+      <div class="shots">
+        <figure>
+          <img src="assets/title.jpg" alt="The title screen: a brass-framed medallion over an alchemist's workbench" loading="lazy">
+          <figcaption>The workshop</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/board.jpg" alt="A full 8 by 8 board of six painted ingredients on a walnut and brass frame" loading="lazy">
+          <figcaption>Eight by eight, six families</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/result.jpg" alt="The result card: a pressed-paper panel with brass stars and a brew rating" loading="lazy">
+          <figcaption>The brew, rated</figcaption>
+        </figure>
+      </div>
+
+      <div class="wide">
+        <img src="assets/ipad.jpg" alt="Spellbrew on iPad, the board centred in a candle-lit workshop" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(180deg, #140d09, #0f0b09);">
+    <div class="wrap">
+      <h2>Made to be handled</h2>
+      <p class="lede">Built natively for Apple platforms: SpriteKit for the board, SwiftUI for everything around it, real haptics, and an offline-first design with no ads, no accounts and no tracking.</p>
+
+      <div class="features">
+        <div class="card">
+          <h3>Six ingredients</h3>
+          <p>Emberroot, Mooncap, Sunpetal, Frostberry, Thornleaf and Starcrystal, each painted at full resolution and tuned to stay legible at the size of a fingertip.</p>
+        </div>
+        <div class="card">
+          <h3>Tactile by default</h3>
+          <p>Brass inlay, lit sockets, a small shake when a swap is refused. Haptics mark the moments that matter rather than firing on everything.</p>
+        </div>
+        <div class="card">
+          <h3>Yours, offline</h3>
+          <p>No sign-in, no advertising, no subscription, no coins. The first 30 levels are free and one purchase opens the other 60. Everything runs on your device: no network requests while you play.</p>
+        </div>
+      </div>
+
+      <ul class="ingredients">
+        <li>Emberroot</li>
+        <li>Mooncap</li>
+        <li>Sunpetal</li>
+        <li>Frostberry</li>
+        <li>Thornleaf</li>
+        <li>Starcrystal</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="links">
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </div>
+  <p>&copy; 2026 Benjamin Mogensen. Spellbrew is coming to the App Store.</p>
+</footer>
+
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

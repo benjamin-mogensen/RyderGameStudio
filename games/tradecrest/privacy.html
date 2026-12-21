@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tradecrest — Privacy Policy</title>
+<meta name="description" content="Privacy policy for Tradecrest, a calm, real-time trading tycoon for iPhone, iPad and Mac. The app collects no data, plays fully offline, and optional Game Center is handled by Apple.">
+<meta name="theme-color" content="#08202A">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/privacy.html">
+<link rel="alternate" hreflang="es" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/privacy-es.html">
+<link rel="alternate" hreflang="x-default" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tradecrest">
+<meta property="og:title" content="Tradecrest — Privacy Policy">
+<meta property="og:description" content="The app collects no data and plays fully offline. Optional Game Center is handled by Apple.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/privacy.html">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/tradecrest/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    color-scheme: dark;
+
+    --bg-top: #103845;
+    --bg-mid: #0D2F3B;
+    --bg-bottom: #08202A;
+
+    --parchment: #F3E4C4;
+    --parchment-hi: #FAF0DA;
+    --ink: #2B2116;
+
+    --gold: #E6B325;
+    --brass-hi: #F4D77A;
+    --brass-lo: #B8862B;
+
+    --body-ink: rgba(243, 228, 196, 0.88);
+    --muted: rgba(243, 228, 196, 0.72);
+    --muted-dim: rgba(243, 228, 196, 0.60);
+
+    --rule: rgba(230, 179, 37, 0.17);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--bg-bottom); }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--body-ink);
+    font: 400 1.0625rem/1.75 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(115% 70% at 50% -12%, rgba(63, 169, 184, 0.10), transparent 62%),
+      radial-gradient(85% 60% at 104% 18%, rgba(30, 91, 120, 0.22), transparent 68%),
+      radial-gradient(120% 90% at 50% 110%, rgba(4, 18, 24, 0.55), transparent 62%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bottom) 100%);
+  }
+
+  ::selection { background: rgba(230, 179, 37, 0.30); color: var(--parchment-hi); }
+
+  a { color: var(--brass-hi); text-decoration: none; }
+  a:hover { color: var(--gold); }
+
+  p a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(230, 179, 37, 0.45);
+  }
+  p a:hover { text-decoration-color: var(--gold); }
+
+  :focus-visible {
+    outline: 2px solid var(--brass-hi);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--parchment);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
+  }
+  .skip:focus { left: 0; top: 0; }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ---- Masthead (identical to the landing page) ---- */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(8, 32, 42, 0.72);
+    border-bottom: 1px solid var(--rule);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.32rem;
+    letter-spacing: 0.004em;
+    color: var(--parchment);
+  }
+  .brand:hover { color: var(--parchment-hi); }
+
+  .brand-mark {
+    width: 9px;
+    height: 9px;
+    flex: none;
+    transform: rotate(45deg);
+    background: linear-gradient(140deg, var(--brass-hi), var(--gold) 48%, var(--brass-lo));
+    box-shadow: 0 0 0 1px rgba(244, 215, 122, 0.22), 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(243, 228, 196, 0.78);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--parchment-hi); border-bottom-color: rgba(230, 179, 37, 0.6); }
+  .topnav a[aria-current="page"] { color: var(--parchment-hi); border-bottom-color: var(--gold); }
+
+  .topnav .store-link {
+    padding: 0.5rem 1.05rem;
+    border: 1px solid rgba(230, 179, 37, 0.5);
+    border-radius: 999px;
+    color: var(--parchment);
+    letter-spacing: 0.04em;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .topnav .store-link:hover {
+    background: rgba(230, 179, 37, 0.12);
+    border-color: rgba(244, 215, 122, 0.85);
+    color: var(--parchment-hi);
+  }
+
+  /* ---- The document sheet ---- */
+  .doc { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+
+  .panel {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: clamp(1.6rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    background: linear-gradient(168deg, rgba(18, 54, 66, 0.66), rgba(8, 32, 42, 0.72));
+    box-shadow:
+      inset 0 1px 0 rgba(243, 228, 196, 0.05),
+      0 40px 80px -44px rgba(0, 0, 0, 0.95);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(230, 179, 37, 0.15), var(--gold));
+  }
+
+  .panel h1 {
+    margin: 0 0 1.1rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.014em;
+    color: var(--parchment-hi);
+  }
+
+  .panel h2 {
+    margin: 2.4rem 0 0.7rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.16rem, 2.4vw, 1.4rem);
+    line-height: 1.3;
+    letter-spacing: -0.006em;
+    color: var(--parchment);
+  }
+
+  .panel p { margin: 0 0 1.05rem; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel strong { color: var(--parchment-hi); font-weight: 600; }
+  .panel em { color: var(--parchment-hi); font-style: italic; }
+
+  .muted { color: var(--muted); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .short { color: var(--parchment-hi); font-weight: 600; }
+  .fine { color: var(--muted-dim); font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+
+  /* ---- Footer (identical to the landing page) ---- */
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 25rem; }
+  .foot-brand .brand { font-size: 1.15rem; }
+  .foot-brand .fine { margin-top: 0.7rem; line-height: 1.6; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.4rem; }
+
+  .foot-nav a {
+    color: rgba(243, 228, 196, 0.8);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--parchment-hi); border-bottom-color: rgba(230, 179, 37, 0.55); }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  @media (max-width: 620px) {
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .topnav { gap: 0.9rem; }
+    .topnav a { font-size: 0.78rem; letter-spacing: 0.05em; }
+    .topnav .store-link { padding: 0.42rem 0.85rem; }
+    .panel { border-radius: 16px; }
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .topnav { gap: 0.7rem; }
+    .topnav a { font-size: 0.74rem; }
+    .brand { font-size: 1.18rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Tradecrest
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="press.html">Press</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="privacy-es.html" hreflang="es" lang="es">Español</a>
+      <a class="store-link" href="https://apps.apple.com/app/id6832769112">App Store</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <article class="panel">
+    <p class="eyebrow">Privacy</p>
+    <h1>Tradecrest &mdash; Privacy Policy</h1>
+    <p class="muted">Last updated: <strong>14 December 2026</strong></p>
+
+    <p>This policy explains what the game <strong>Tradecrest</strong> ("the app") does with your
+    information. It is short, because the app itself collects nothing: the only optional data flow
+    is Apple's Game Center, when you choose to sign in.</p>
+
+    <p class="short">The short version: we do not collect, store, or share any personal data. The
+    game is fully playable offline; Game Center is optional and only used after you sign in.</p>
+
+    <h2>1. Who we are</h2>
+    <p>Tradecrest is developed and published by <strong>Benjamin Mogensen</strong>
+    ("we", "us"). You can contact us at <strong>support@rydergamestudio.com</strong>.</p>
+
+    <h2>2. Information we collect</h2>
+    <p>None. The app has no account of its own, no analytics, advertising or tracking of any kind.
+    We do not collect your name, email address, contacts, location, device identifiers, or usage
+    data.</p>
+
+    <h2>3. Where your game is stored</h2>
+    <p>Your saved games are stored <strong>only on your own device</strong>. They are written as
+    ordinary files in the app's private storage and never transmitted anywhere. Deleting the app (or
+    a save slot from within the game) deletes them. We cannot see or access them.</p>
+
+    <h2>4. Game Center (optional)</h2>
+    <p>Tradecrest can optionally use Apple's <strong>Game Center</strong>. It is never required:
+    declining or cancelling sign-in leaves the game fully playable and sends no data to Game
+    Center.</p>
+    <p>If you sign in with your Apple ID, the app sends your earned achievements, your company's
+    net worth and your campaign completion time to Game Center so they can appear on the Game
+    Center dashboard and leaderboards. Apple handles this data under the
+    <a href="https://www.apple.com/legal/privacy/data/en/game-center/">Game Center &amp; Privacy</a>
+    notice. The app does not send your saved games to Game Center, and we never receive your Game
+    Center profile or scores. Your Game Center player identifier and display name are kept only in
+    memory while the app is running and are never stored by the app.</p>
+
+    <h2>5. Network access</h2>
+    <p>The app is fully playable offline and makes no network requests of its own. The only
+    network activity is Apple's Game Center service, and only after you sign in to Game Center.</p>
+
+    <h2>6. Third parties</h2>
+    <p>The app contains no third-party analytics, advertising, or tracking SDKs. Game Center is
+    Apple's own system service, described in section 4. Some audio is included under the Creative
+    Commons CC0 licence; CC0 assets carry no personal-data obligations and no runtime service.</p>
+
+    <h2>7. Children's privacy</h2>
+    <p>The app is suitable for all ages and we collect no data from anyone, including children.
+    We do not knowingly collect personal information from children because we do not collect
+    personal information at all. Game Center is optional and managed through the player's Apple ID
+    and Apple's parental controls.</p>
+
+    <h2>8. Your rights</h2>
+    <p>Because we hold no personal data about you, there is nothing for us to export, correct or
+    delete. You control your own game data entirely on your device. Game Center data is managed by
+    Apple under your Apple ID; you can sign out of or turn off Game Center in iOS Settings.</p>
+
+    <h2>9. Changes to this policy</h2>
+    <p>If this policy changes, we will update the "Last updated" date above and, where the change is
+    significant, note it in the app's release notes.</p>
+
+    <h2>10. Contact</h2>
+    <p>Questions about this policy? Email <strong>support@rydergamestudio.com</strong>.</p>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Tradecrest
+      </a>
+      <p class="fine">A calm, real-time commodity trading tycoon for iPhone, iPad and Mac. On a Mac it
+      plays the iPad edition.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="press.html">Press</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy-es.html" hreflang="es" lang="es">Español</a>
+        <a href="https://apps.apple.com/app/id6832769112">App Store</a>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

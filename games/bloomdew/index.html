@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomdew — Send the bees around the loop</title>
+<meta name="description" content="A calm one-tap flower puzzle for iPhone. Send bees around the loop and every matching petal they pass blooms in their colour. The whole first garden — 50 levels — free, one US$1.99 unlock, works offline.">
+<!-- When the App Store listing is live, add (replacing YOUR_APP_STORE_ID):
+     <meta name="apple-itunes-app" content="app-id=YOUR_APP_STORE_ID"> -->
+<link rel="icon" href="assets/icon.png" type="image/png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FBF3E1;
+    --surface: #FFF9EC;
+    --ink: #3B2E4A;
+    --muted: #675977;
+    --accent: #FFB52E;
+    --leaf: #4E9B47;
+    --line: #E5D2A8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #201930;
+      --surface: #2C2342;
+      --ink: #FBF3E1;
+      --muted: #C9BEDA;
+      --accent: #FFC65C;
+      --leaf: #8AD27D;
+      --line: #463A63;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+  .hero { text-align: center; }
+  .icon { width: 104px; height: 104px; border-radius: 24px; display: block; margin: 0 auto 1.4rem; }
+  h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -0.01em; }
+  .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.6rem; }
+  .lede { font-size: 1.05rem; max-width: 34rem; margin: 0 auto 1.2rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.4rem 0 1.8rem; }
+  .badge {
+    font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+    border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem;
+    color: var(--muted); background: var(--surface);
+  }
+  .store {
+    display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none;
+    border: 1px solid var(--ink);
+  }
+  .store-note { font-size: .88rem; color: var(--muted); margin-top: .8rem; }
+  .shots {
+    display: flex; justify-content: center; margin: 3rem 0 0;
+  }
+  .shots img {
+    width: min(100%, 340px); height: auto; border-radius: 18px; display: block;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  section { margin-top: 3.5rem; }
+  h2 { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 640px) { .features { grid-template-columns: 1fr; } }
+  .features li { padding-left: 1.2rem; position: relative; }
+  .features li::before {
+    content: ""; position: absolute; left: 0; top: .52em; width: .5rem; height: .5rem;
+    border-radius: 50%; background: var(--accent); border: 1.5px solid var(--ink); box-sizing: border-box;
+  }
+  .features strong { display: block; font-weight: 600; }
+  .features span { color: var(--muted); font-size: .95rem; }
+  .promise {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; padding: 1.4rem 1.5rem;
+  }
+  .promise p { margin: 0 0 .7rem; }
+  .promise p:last-child { margin-bottom: 0; }
+  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  a { color: inherit; text-underline-offset: .18em; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img class="icon" src="assets/icon.png" alt="Bloomdew app icon: a smiling round bee sitting inside a cream loop on a sunny orange-yellow field, beside a pink pixel-style flower" width="104" height="104">
+    <h1>Bloomdew</h1>
+    <p class="tagline">Bloom every petal.</p>
+    <p class="lede">Send the bees around the loop. Every petal they pass blooms in
+    their colour. A calm one-tap flower puzzle for iPhone — portrait only, made for
+    one thumb, and a level or two fits in a coffee break.</p>
+
+    <div class="badges">
+      <span class="badge">250 levels</span>
+      <span class="badge">Daily Bloom</span>
+      <span class="badge">Works offline</span>
+      <span class="badge">First garden free</span>
+    </div>
+
+    <!-- PRE-SUBMISSION SWAP — prepared, not applied: the App Store ID is not assigned yet.
+         When the listing is live:
+           1. add the apple-itunes-app meta tag in <head> (see the comment above);
+           2. replace the <span class="store"> below with:
+              <a class="store" href="https://apps.apple.com/app/idYOUR_APP_STORE_ID">Download on the App Store</a>
+         Do both only when all three hold:
+           1. the app is approved, so the apps.apple.com link resolves;
+           2. the price on the listing still reads US$1.99, matching this page;
+           3. the screenshots on that listing show the build described here.
+         Also update the "App Store listing" note in support.html.
+    -->
+    <span class="store">Coming soon to the App Store</span>
+    <p class="store-note">The whole first garden — Daisy Meadow, 50 levels — is free. US$1.99 once unlocks the other four gardens and their 200 levels. No ads, no lives, no timers, no account. iPhone, portrait, iOS 17 or later.</p>
+  </div>
+
+  <!-- G5: add App Store screenshots captured from the shipping build here, three across in this grid. -->
+  <div class="shots">
+    <img src="assets/title.jpg" alt="Bloomdew title key art: a smiling round bee flying over a bed of pink, yellow and lilac flowers in a sunny garden loop" width="720" height="912">
+  </div>
+
+  <section>
+    <h2>What you get</h2>
+    <ul class="features">
+      <li><strong>250 levels across five gardens</strong><span>Daisy Meadow, Lavender Ridge, Lotus Pond, Sunflower Field and Moon Garden — 50 levels each, every one checked by a solver to be solvable, growing from 7×9 to 11×13 boards and from four colours to seven.</span></li>
+      <li><strong>One-tap launches with a real choice</strong><span>Pick which bee goes next and which way round the loop it flies: throw a bee left (clockwise) or right (counter-clockwise), or tap it and choose an arrow. Direction sets the sweep order, so it decides where an exhausting bee spends its last hit.</span></li>
+      <li><strong>A garden of seven colours</strong><span>Seven fixed flower colours and six gentle surprises: double petals, dew drops, mystery buds, sealed chrysalises, hedges and pollen blooms. Each arrives with a short teaching level and a one-line note, never a tutorial wall.</span></li>
+      <li><strong>Daily Bloom</strong><span>One free offline level for each local day, drawn from a bundled year of 365 puzzles and unlocked once you clear the first level. A local streak and today's buds — no archive, no make-up days, no reminders, no network.</span></li>
+      <li><strong>No fail states</strong><span>If the pollen runs out or there is no way home, a calm panel offers Rewind or Restart. Rewind is free and unlimited; there are no lives, timers or boosters.</span></li>
+      <li><strong>Hint and bloom buds</strong><span>Hint shows the next bee and its direction. Finish with no assists for 3 buds, 1–2 for 2 buds, 3 or more for 1 bud.</span></li>
+      <li><strong>Automatic save</strong><span>Leave mid-level and Play continues where you stopped. Leave while bees are flying and the level returns to the calm moment before that launch group — never a half-finished flight.</span></li>
+      <li><strong>Accessible by design</strong><span>Dynamic Type, VoiceOver with launch actions for bees and gate arrows, a colour-blind-safe Patterns mode with seven distinct glyphs (auto-enabled with Differentiate Without Colour), Reduce Motion, Sound/Music/Haptics toggles and Faster bees.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The promise</h2>
+    <div class="promise">
+      <p><strong>First garden free. Pay once. Play offline.</strong></p>
+      <p>The whole first garden — Daisy Meadow, all 50 levels — and Daily Bloom
+      are free. One US$1.99 purchase unlocks the other four gardens and their
+      200 levels — 250 in total — with no ads, no lives, no timers, no boosters,
+      no subscriptions and no accounts. Rewind stays free and unlimited.</p>
+      <p class="muted">The game itself has no network code. The only connection is
+      Apple's StoreKit, so you can buy the unlock and restore it. No analytics, no
+      tracking, no third-party SDKs. Progress and settings stay on your device.
+      Music, sound and haptics can each be turned off. iPhone only, portrait, iOS 17
+      or later.</p>
+    </div>
+    <nav class="links" aria-label="More">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Benjamin Mogensen. Bloomdew is an independent puzzle game.</p>
+  </footer>
+</main>
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

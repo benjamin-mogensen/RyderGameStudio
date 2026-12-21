@@ -1,0 +1,103 @@
+{
+  "base_url": "https://benjamin-mogensen.github.io/RyderGameStudio",
+  "sites_dir": "games",
+  "note": "Single source of truth for the sibling game sites mirrored under games/. Change base_url, then run `python3 tools/sync_sites.py` to update canonical/OG URLs in the mirrored copies, sitemap.xml and robots.txt.",
+  "games": [
+    {
+      "slug": "tradecrest",
+      "source": "tradewinds-site",
+      "name": "Tradecrest",
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6832769112",
+      "pages": ["index.html", "press.html", "support.html", "privacy.html", "press-es.html", "support-es.html", "privacy-es.html"]
+    },
+    {
+      "slug": "sudoku",
+      "source": "sudoku-site",
+      "name": "Sudoku – No Ads!",
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6842625247",
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "pebblefield",
+      "source": "pebblefield-site",
+      "name": "Pebblefield – No Ads!",
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6842894784",
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "nonogram",
+      "source": "nonogram-site",
+      "name": "Nonogram – No Ads!",
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6842966939",
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "codebreaker",
+      "source": "codebreaker-site",
+      "name": "Codebreaker – No Ads!",
+      "status": "soon",
+      "app_store": null,
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "word-search",
+      "source": "word-search-site",
+      "name": "Word Search – No Ads!",
+      "status": "soon",
+      "app_store": null,
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "loopbound",
+      "source": "loopbound-site",
+      "name": "Loopbound",
+      "status": "soon",
+      "app_store": null,
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "kakuro",
+      "source": "kakuro-site",
+      "name": "Kakuro – No Ads!",
+      "status": "soon",
+      "app_store": null,
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "spellbrew",
+      "source": "spellbrew-site",
+      "name": "Spellbrew",
+      "status": "soon",
+      "app_store": null,
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "bloomdew",
+      "source": "bloomdew-site",
+      "name": "Bloomdew",
+      "status": "soon",
+      "app_store": null,
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "sunpatch",
+      "source": "sunpatch-site",
+      "name": "Sunpatch",
+      "status": "soon",
+      "app_store": null,
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "tangram",
+      "source": "tangram-site",
+      "name": "Tangram – No Ads!",
+      "status": "soon",
+      "app_store": null,
+      "pages": ["index.html", "support.html", "privacy.html"]
+    }
+  ]
+}

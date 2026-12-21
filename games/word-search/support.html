@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Search – No Ads! — Support</title>
+<meta name="description" content="Support for Word Search – No Ads!: restoring the All Boards purchase, resetting progress, reporting a word mistake, and answers to common questions.">
+<link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Word Search – No Ads!">
+<meta property="og:title" content="Word Search – No Ads! — Support">
+<meta property="og:description" content="Restore a purchase, reset progress, report a word mistake, or get in touch.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/support.html">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/images/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#F6EBD9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141F26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #F6EBD9;
+    --paper-deep: #EFE1C8;
+    --card: #FFFBF2;
+    --ink: #1F3A4D;
+    --ink-soft: #4A6472;
+    --rule: rgba(31, 58, 77, .16);
+    --link: #7A3E65;
+    --tomato: #E4572E;
+    --mustard: #F2B134;
+    --leaf: #4C9F70;
+    --sky: #4DA8DA;
+    --plum: #7A3E65;
+    --focus: #7A3E65;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #141F26;
+      --paper-deep: #1A2830;
+      --card: #1E2E38;
+      --ink: #F3E9D8;
+      --ink-soft: #C3CFD6;
+      --rule: rgba(243, 233, 216, .20);
+      --link: #F2C879;
+      --tomato: #F0704A;
+      --leaf: #79C79B;
+      --sky: #7FC4E8;
+      --plum: #E3A6CE;
+      --focus: #F2C879;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -.015em;
+  }
+  a { color: var(--link); text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 10;
+    background: var(--ink); color: var(--paper); padding: .8rem 1.1rem; border-radius: 10px;
+  }
+  .skip:focus { top: 1rem; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.site { border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand {
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 44px;
+    color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: -.01em;
+  }
+  .brand .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--leaf); }
+  nav.site { display: flex; gap: .35rem; }
+  nav.site a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem;
+    color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 500; border-radius: 10px;
+  }
+  nav.site a:hover { background: var(--paper-deep); }
+  nav.site a[aria-current="page"] { color: var(--link); font-weight: 600; }
+
+  main { padding: 3rem 0 2rem; }
+  h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .6rem; }
+  .intro { color: var(--ink-soft); margin: 0 0 2rem; }
+  h2 {
+    font-size: 1.35rem; margin: 2.6rem 0 .7rem; padding-bottom: .4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 { font-size: 1.06rem; margin: 0 0 .3rem; }
+  p { margin: 0 0 .9rem; }
+  p, li { color: var(--ink); }
+  .muted { color: var(--ink-soft); }
+  .note {
+    margin: 1.4rem 0; padding: 1.1rem 1.3rem; border-radius: 16px;
+    background: var(--card); border: 1px solid var(--rule);
+  }
+  .note p:last-child { margin-bottom: 0; }
+  .mail {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-weight: 600; word-break: break-word;
+  }
+  ol.steps { margin: .4rem 0 0; padding-left: 1.3rem; }
+  ol.steps li { margin-bottom: .45rem; }
+  ol.steps li::marker { color: var(--plum); font-weight: 600; }
+  .faq { margin-top: .5rem; }
+  .faq details {
+    border-top: 1px solid var(--rule); padding: .4rem 0;
+  }
+  .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary {
+    display: flex; align-items: center; min-height: 44px; padding: .45rem 0;
+    cursor: pointer; font-weight: 600; list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; margin-left: auto; padding-left: 1rem;
+    color: var(--plum); font-size: 1.3rem; line-height: 1; font-weight: 400;
+  }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--ink-soft); margin: 0 0 1rem; max-width: 40rem; }
+  .faq details p:last-child { margin-bottom: .8rem; }
+  .faq details strong { color: var(--ink); }
+
+  footer.site { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding: 1rem 0 3rem; }
+  footer.site .inner { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; align-items: center; }
+  footer.site p { margin: 0; font-size: .88rem; color: var(--ink-soft); }
+  footer.site nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+  footer.site nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem;
+    color: var(--link); font-size: .92rem; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Word Search</a>
+      <nav class="site" aria-label="Site">
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Support</h1>
+    <p class="intro">Word Search – No Ads! is a calm, offline word search for iPhone, iPad and
+    Mac-class wide windows. Here is how to restore your unlock, start over, report a word, or ask
+    a question.</p>
+
+    <h2>Reach support</h2>
+    <div class="note">
+      <p>Email <a class="mail" href="mailto:support@rydergamestudio.com">support@rydergamestudio.com</a></p>
+      <p class="muted">This page is a plain document: there is no form, no account and no ticket
+      system. Email is the only route, and every message is read.</p>
+    </div>
+    <p>When something has gone wrong, it helps to include your device (iPhone, iPad or Mac-class
+    window), your iOS or macOS version, the app version from <strong>Settings</strong>, the
+    language and category you were playing, and a screenshot if you can. For a word problem,
+    please use the checklist below.</p>
+
+    <h2>Restore the All Boards purchase</h2>
+    <p>Ten boards in each language are free. <strong>All Boards</strong> is a one-time purchase
+    that unlocks the rest. If you have bought it and a new device or a reinstall shows it locked:</p>
+    <ol class="steps">
+      <li>Make sure the device is signed in to the same Apple Account that bought the unlock.
+      Check <strong>Settings → [your name] → Media &amp; Purchases</strong>.</li>
+      <li>Open the <strong>All Boards</strong> sheet from the home screen and choose
+      <strong>Restore Purchases</strong>.</li>
+      <li>Wait for the App Store check to finish. It needs a connection the first time; the
+      boards are already inside the app, so playing afterwards is offline.</li>
+      <li>If it still shows as locked, contact Apple about the purchase, then email us with the
+      date of purchase.</li>
+    </ol>
+    <p class="muted">Purchases are handled by Apple. Refunds and billing questions go through
+    <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+    <h2>Reset your progress</h2>
+    <p>Open <strong>Settings</strong> in the app and choose <strong>Reset progress</strong>, then
+    confirm. This erases boards in progress, completed boards, stars, best times and preferences
+    on this device. The boards themselves are part of the app, so a reset never removes puzzles
+    and never affects your All Boards purchase.</p>
+    <p>Deleting the app also removes all of its local data from the device. Reinstalling starts
+    fresh; use <strong>Restore Purchases</strong> to bring the unlock back.</p>
+
+    <h2>Report a word mistake</h2>
+    <p>Word lists are written for this game, but a misspelling, a wrong translation or a word
+    that does not belong can still slip through. The quickest route is
+    <strong>Settings → Report a word mistake</strong>, which opens an email with the board
+    details already filled in.</p>
+    <div class="note">
+      <p>Or write to us directly:</p>
+      <p><a class="mail" href="mailto:support@rydergamestudio.com?subject=Word%20mistake%20%E2%80%93%20Word%20Search%20%E2%80%93%20No%20Ads!&amp;body=Category%3A%0ADifficulty%3A%0ABoard%20title%3A%0ALanguage%20(English%20or%20Spanish)%3A%0AThe%20word%20and%20what%20is%20wrong%3A%0A">Email a word report</a></p>
+      <p class="muted">Please include the category, difficulty, board title or number, language,
+      the word as it appears, and what it should be. A screenshot of the grid is ideal.</p>
+    </div>
+
+    <h2>Frequently asked</h2>
+    <div class="faq">
+      <details>
+        <summary>Does the game work offline?</summary>
+        <p>Yes, completely. All boards ship inside the app, the daily board is built on the
+        device from the date, and the app makes no network requests. It plays in Airplane Mode,
+        including on first launch. The App Store needs a connection only for the initial download
+        and for restoring a purchase.</p>
+      </details>
+
+      <details>
+        <summary>Where is my progress stored?</summary>
+        <p>Only on your device, inside the app’s private storage. Nothing is uploaded, and neither
+        the developer nor anyone else can see it. See the <a href="privacy.html">Privacy
+        Policy</a> for the details.</p>
+      </details>
+
+      <details>
+        <summary>Can I leave a board and come back later?</summary>
+        <p>Yes. Boards save as you go, so you can close the app at any moment and return to the
+        same found words, hints, time, zoom and position. The home screen offers your most recent
+        unfinished board, and other boards in progress stay on their category shelf.</p>
+      </details>
+
+      <details>
+        <summary>Does the timer keep running when I leave?</summary>
+        <p>No. The timer starts on your first touch and pauses when you open the pause screen,
+        leave the app, or lock the device. Time away is not counted, and times are measured with a
+        monotonic clock, so changing the device clock does not affect them.</p>
+      </details>
+
+      <details>
+        <summary>How do hints and stars work?</summary>
+        <p>Hints are unlimited and escalate in three steps: the first letter pulses, then a
+        direction arrow appears, then the full word is revealed and marked as assisted. Every board
+        starts at three stars: one is lost if you use more than two hints, and one if you take more
+        than three times the board’s par time. You always keep at least one star, and no board can
+        be failed.</p>
+      </details>
+
+      <details>
+        <summary>Can I have more than one board open?</summary>
+        <p>Yes. Open a board, leave it, and pick another from any category. Each one keeps its own
+        state, and the home screen points at the one you played most recently.</p>
+      </details>
+
+      <details>
+        <summary>What is the daily puzzle?</summary>
+        <p>A fresh board built from the day’s date, so it is the same board for everyone that day.
+        Finish it at your own pace.</p>
+      </details>
+
+      <details>
+        <summary>Why can I only open some boards?</summary>
+        <p>Ten boards in each language are free. The rest are opened by <strong>All Boards</strong>,
+        a single one-time purchase with no subscription. The price is shown in the App Store, and
+        <strong>Restore Purchases</strong> brings the unlock back on another device.</p>
+      </details>
+
+      <details>
+        <summary>Which languages are included?</summary>
+        <p>English and Spanish, chosen with the language chips on the home screen. A purchase
+        covers both. Board titles and word lists are written for each language.</p>
+      </details>
+
+      <details>
+        <summary>Does it work on iPad and in a wide window?</summary>
+        <p>Yes. The board scales to the window and fits whole where it can. On a large board, or a
+        narrow phone, it opens at a readable size with pan and zoom, plus a minimap when you are
+        zoomed in.</p>
+      </details>
+
+      <details>
+        <summary>Is there anything else to buy, or any ads?</summary>
+        <p>No. There are no ads, no accounts, no analytics, no subscriptions and no third-party
+        SDKs, in the free or the unlocked game. The only purchase is All Boards.</p>
+      </details>
+
+      <details>
+        <summary>Accessibility</summary>
+        <p>The game supports VoiceOver, Dynamic Type, Dark Mode, Increase Contrast and Reduce
+        Motion. Found words are not shown by colour alone: they are also struck through in the word
+        list and dimmed in the grid. If something is hard to use, please email us with the details.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap inner">
+      <p>© 2026 Benjamin Mogensen</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>

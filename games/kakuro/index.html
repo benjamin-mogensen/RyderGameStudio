@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kakuro – No Ads!</title>
+<meta name="description" content="A calm number crossword for iPhone and iPad. 500 validated Kakuro puzzles, five levels, fully offline.">
+<!-- When the App Store listing is live, add:
+     <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F4EFDF;
+    --surface: #FBF8EF;
+    --ink: #1D2C43;
+    --muted: #70849A;
+    --accent: #C39A55;
+    --line: #DCD3BF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141E2C;
+      --surface: #1D2C43;
+      --ink: #F4EFDF;
+      --muted: #A9B6C6;
+      --accent: #C39A55;
+      --line: #33455B;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+  .hero { text-align: center; }
+  .icon { width: 104px; height: 104px; border-radius: 24px; display: block; margin: 0 auto 1.4rem; }
+  h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -0.01em; }
+  .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.6rem; }
+  .lede { font-size: 1.05rem; max-width: 34rem; margin: 0 auto 1.2rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.4rem 0 1.8rem; }
+  .badge {
+    font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+    border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem;
+    color: var(--muted); background: var(--surface);
+  }
+  .store {
+    display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none;
+    border: 1px solid var(--ink);
+  }
+  .store-note { font-size: .88rem; color: var(--muted); margin-top: .8rem; }
+  .shots {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin: 3rem 0 0; align-items: start;
+  }
+  .shots img {
+    width: 100%; height: auto; border-radius: 18px; display: block;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  @media (max-width: 640px) {
+    .shots { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; }
+    .shots img:nth-child(2), .shots img:nth-child(3) { display: none; }
+  }
+  section { margin-top: 3.5rem; }
+  h2 { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 640px) { .features { grid-template-columns: 1fr; } }
+  .features li { padding-left: 1.1rem; position: relative; }
+  .features li::before {
+    content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem;
+    border-radius: 50%; background: var(--accent);
+  }
+  .features strong { display: block; font-weight: 600; }
+  .features span { color: var(--muted); font-size: .95rem; }
+  .promise {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; padding: 1.4rem 1.5rem;
+  }
+  .promise p { margin: 0 0 .7rem; }
+  .promise p:last-child { margin-bottom: 0; }
+  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  a { color: inherit; text-underline-offset: .18em; }
+  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img class="icon" src="assets/icon.png" alt="Kakuro app icon: a small navy and ivory number grid" width="104" height="104">
+    <h1>Kakuro</h1>
+    <p class="tagline">A calm number crossword.</p>
+    <p class="lede">Fill each white run with digits that add up to its clue, without
+    repeating a digit. A quiet, carefully made puzzle book for iPhone and iPad —
+    playable entirely offline.</p>
+
+    <div class="badges">
+      <span class="badge">500 puzzles</span>
+      <span class="badge">Five levels</span>
+      <span class="badge">Notes &amp; hints</span>
+      <span class="badge">Works offline</span>
+    </div>
+
+    <!-- Replace with the live listing, e.g.
+         <a class="store" href="https://apps.apple.com/app/idXXXXXXXXXX">Download on the App Store</a> -->
+    <span class="store">Coming soon to the App Store</span>
+    <p class="store-note">US$1.99, one purchase for iPhone and iPad. iOS 17 or later.</p>
+  </div>
+
+  <div class="shots">
+    <img src="assets/game.png" alt="A Kakuro board in progress with a selected cell, pencil marks and highlighted Across and Down runs">
+    <img src="assets/home.png" alt="The home screen with five difficulty levels">
+    <img src="assets/victory.png" alt="The puzzle complete screen showing time, hints and a new best time">
+  </div>
+
+  <section>
+    <h2>What you get</h2>
+    <ul class="features">
+      <li><strong>500 validated puzzles</strong><span>Every one checked to have exactly one solution.</span></li>
+      <li><strong>Five difficulties</strong><span>Easy, Medium, Hard, Expert and Master, all available from the start.</span></li>
+      <li><strong>Readable at phone size</strong><span>Clue triangles, sums and digits stay clear on smaller iPhones.</span></li>
+      <li><strong>Pencil marks</strong><span>Notes, optional automatic candidates and remaining-sum help.</span></li>
+      <li><strong>Hints that never guess</strong><span>Nudge, explain the logic, or reveal one verified digit.</span></li>
+      <li><strong>Automatic save</strong><span>Close the app at any moment and continue exactly where you left off.</span></li>
+      <li><strong>Undo and redo</strong><span>For every digit, note and erase, with a full action history.</span></li>
+      <li><strong>Records per level</strong><span>Best time, recent average, hints and completion progress.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The promise</h2>
+    <div class="promise">
+      <p><strong>Pay once. Play offline.</strong></p>
+      <p>No advertisements, subscriptions, accounts, energy timers or streak pressure.
+      The app makes no network requests, requests no system permissions, and keeps
+      your progress and settings only on your device.</p>
+      <p class="muted">iPhone and iPad, portrait. Audio and haptics can each be turned off.
+      VoiceOver, Dynamic Type and Reduce Motion are supported.</p>
+    </div>
+    <div class="links">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Benjamin Mogensen. Kakuro – No Ads! is an independent puzzle game.</p>
+  </footer>
+</main>
+<!-- rgs:return:start -->
+<style>
+.rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.rgs-return a{display:inline-flex;align-items:center;gap:.6em;padding:.45em .2em;color:inherit;opacity:.62;text-decoration:none;border:0}
+.rgs-return a:hover,.rgs-return a:focus-visible{opacity:1;text-decoration:none}
+.rgs-return svg{width:.74em;height:.66em;flex:none;fill:#EF3A17}
+</style>
+<nav class="rgs-return" aria-label="Studio"><a href="../../index.html"><svg viewBox="0 0 67 63" aria-hidden="true"><path d="M0 0v63h67z"/></svg>Ryder Game Studio</a></nav>
+<!-- rgs:return:end -->
+</body>
+</html>
