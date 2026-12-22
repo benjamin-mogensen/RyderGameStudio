@@ -25,7 +25,7 @@ no cookies and no analytics.
 
 ## URL map (for App Store Connect)
 
-Base URL: `https://benjamin-mogensen.github.io/RyderGameStudio` (set in `tools/sites.json`).
+Base URL: `https://rydergamestudio.com` (set in `tools/sites.json`).
 
 | Game | Slug | Marketing URL | Privacy URL | Support URL | App Store |
 |---|---|---|---|---|---|
@@ -136,7 +136,7 @@ To use a custom domain: add the domain under **Settings → Pages → Custom dom
 
 ## Before launch checklist
 
-- [x] Confirm the base URL in `tools/sites.json` (`https://benjamin-mogensen.github.io/RyderGameStudio`).
+- [x] Confirm the base URL in `tools/sites.json` (`https://rydergamestudio.com`).
 - [x] `python3 tools/check_links.py` passes.
 - [x] Replace the placeholder game tiles (Nonogram, Word Search, Sunpatch, Tangram) with real
       screenshots — `assets/games/shots/<slug>-game.jpg`, prepared from each game's newest captures

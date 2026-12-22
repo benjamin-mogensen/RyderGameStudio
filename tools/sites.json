@@ -1,5 +1,5 @@
 {
-  "base_url": "https://benjamin-mogensen.github.io/RyderGameStudio",
+  "base_url": "https://rydergamestudio.com",
   "sites_dir": "games",
   "note": "Single source of truth for the sibling game sites mirrored under games/. Change base_url, then run `python3 tools/sync_sites.py` to update canonical/OG URLs in the mirrored copies, sitemap.xml and robots.txt. Order here matches the catalogue order on the studio pages.",
   "games": [
