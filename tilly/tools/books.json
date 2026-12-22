@@ -1,0 +1,1252 @@
+{
+  "generated_from": "children-books",
+  "languages": {
+    "en": {
+      "name": "English",
+      "native": "English",
+      "html_lang": "en",
+      "hreflang": "en",
+      "og_locale": "en_US",
+      "path": ""
+    },
+    "fr": {
+      "name": "French",
+      "native": "Français",
+      "html_lang": "fr",
+      "hreflang": "fr",
+      "og_locale": "fr_FR",
+      "path": "fr/"
+    },
+    "es": {
+      "name": "Spanish",
+      "native": "Español",
+      "html_lang": "es",
+      "hreflang": "es",
+      "og_locale": "es_ES",
+      "path": "es/"
+    },
+    "da": {
+      "name": "Danish",
+      "native": "Dansk",
+      "html_lang": "da",
+      "hreflang": "da",
+      "og_locale": "da_DK",
+      "path": "da/"
+    },
+    "zh": {
+      "name": "Simplified Chinese",
+      "native": "简体中文",
+      "html_lang": "zh-Hans",
+      "hreflang": "zh-Hans",
+      "og_locale": "zh_CN",
+      "path": "zh/"
+    },
+    "ja": {
+      "name": "Japanese",
+      "native": "日本語",
+      "html_lang": "ja",
+      "hreflang": "ja",
+      "og_locale": "ja_JP",
+      "path": "ja/"
+    },
+    "vi": {
+      "name": "Vietnamese",
+      "native": "Tiếng Việt",
+      "html_lang": "vi",
+      "hreflang": "vi",
+      "og_locale": "vi_VN",
+      "path": "vi/"
+    }
+  },
+  "stores": {
+    "apple_author": {
+      "en": "https://books.apple.com/us/author/ben-ryder/id6836532060?see-all=books",
+      "fr": "https://books.apple.com/fr/author/ben-ryder/id6836532060?see-all=books",
+      "es": "https://books.apple.com/es/author/ben-ryder/id6836532060?see-all=books",
+      "da": "https://books.apple.com/dk/author/ben-ryder/id6836532060?see-all=books",
+      "zh": "https://books.apple.com/us/author/%E6%9C%AC-%E8%B5%96%E5%BE%B7/id6835256286?see-all=books",
+      "ja": "https://books.apple.com/jp/author/%E3%83%99%E3%83%B3-%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC/id6833429999?see-all=books",
+      "vi": null
+    },
+    "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+    "youtube_channel": "https://www.youtube.com/channel/UCrpXON7AGRAgQdbL1FaUGhg",
+    "youtube_handle": "@tillythetigerbooks",
+    "youtube_shorts": {
+      "jHit2g4sIkw": "https://www.youtube.com/shorts/jHit2g4sIkw",
+      "-_KGn2Be4UE": "https://www.youtube.com/shorts/-_KGn2Be4UE",
+      "Ge8WFmfRHck": "https://www.youtube.com/shorts/Ge8WFmfRHck",
+      "N8yNIKrw-lg": "https://www.youtube.com/shorts/N8yNIKrw-lg",
+      "qctr3Hgo2vw": "https://www.youtube.com/shorts/qctr3Hgo2vw",
+      "6pH2SIm8rYs": "https://www.youtube.com/shorts/6pH2SIm8rYs",
+      "da9xAV2fJQI": "https://www.youtube.com/shorts/da9xAV2fJQI",
+      "hu8oCDkganE": "https://www.youtube.com/shorts/hu8oCDkganE",
+      "fkYRw22PCSw": "https://www.youtube.com/shorts/fkYRw22PCSw",
+      "EAabkUADoj0": "https://www.youtube.com/shorts/EAabkUADoj0",
+      "f3Vqk4Rt9o8": "https://www.youtube.com/shorts/f3Vqk4Rt9o8"
+    }
+  },
+  "books": [
+    {
+      "id": "01",
+      "number": 1,
+      "folder": "01-dentist",
+      "slug": "dentist",
+      "video_ids": [
+        "jHit2g4sIkw"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly and Pippa Go to the Dentist",
+          "subtitle": "A brave little tiger learns to look after her teeth",
+          "summary": "A first visit to the dentist can feel a little scary. With a good friend beside you, new experiences can feel easier. Join Tilly and Pippa for a gentle story about friendship, courage, and caring for your teeth.",
+          "retailer_summary": "Tilly the tiger is nervous about her first visit to the dentist, but her panda friend Pippa stays by her side. With a kind dentist and a little encouragement, Tilly discovers that a small brave step feels much easier with a friend. A reassuring picture book for children ages 4–6 about courage, friendship, and healthy brushing habits.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": null,
+          "apple_status": "coming_soon",
+          "cover": "assets/covers/dentist-en.jpg",
+          "cover_webp": "assets/covers/dentist-en.webp"
+        },
+        "fr": {
+          "title": "Tigri et Pandi vont chez le dentiste",
+          "subtitle": "Une courageuse petite tigresse apprend à prendre soin de ses dents",
+          "summary": "Une première visite chez le dentiste peut impressionner. Avec un bon ami à ses côtés, les nouveautés paraissent plus faciles. Rejoignez Tigri et Pandi dans une douce histoire d’amitié, de courage et de l’importance de prendre soin de ses dents.",
+          "retailer_summary": "Tigri la tigresse est inquiète à l'idée de sa première visite chez le dentiste, mais son amie panda Pandi reste à ses côtés. Avec un dentiste bienveillant et quelques encouragements, Tigri découvre qu'un petit pas de courage est plus facile quand on n'est pas seul. Un album rassurant pour les enfants de 4 à 6 ans sur le courage, l'amitié et le brossage des dents.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Texte et illustrations : Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254710",
+          "apple_status": "available",
+          "cover": "assets/covers/dentist-fr.jpg",
+          "cover_webp": "assets/covers/dentist-fr.webp"
+        },
+        "es": {
+          "title": "Tilly y Pippa van al dentista",
+          "subtitle": "Una valiente tigresa aprende a cuidar sus dientes",
+          "summary": "La primera visita al dentista puede dar un poquito de miedo. Con una buena amiga a tu lado, las cosas nuevas se hacen más fáciles. Acompaña a Tilly y Pippa en un cuento tierno sobre la amistad, el valor y el cuidado de los dientes.",
+          "retailer_summary": "Tilly la tigresa está nerviosa por su primera visita al dentista, pero su amiga panda Pippa se queda a su lado. Con un dentista amable y un poco de ánimo, Tilly descubre que un pequeño paso valiente es mucho más fácil con una amiga. Un álbum tranquilizador para niños de 4 a 6 años sobre el valor, la amistad y el cepillado de los dientes.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Texto e ilustraciones de Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251535",
+          "apple_status": "available",
+          "cover": "assets/covers/dentist-es.jpg",
+          "cover_webp": "assets/covers/dentist-es.webp"
+        },
+        "da": {
+          "title": "Tilly og Pippa går til tandlægen",
+          "subtitle": "En modig lille tiger lærer at passe på sine tænder",
+          "summary": "Det kan godt føles lidt uhyggeligt at komme til tandlægen for første gang. Men med en god ven ved sin side kan nye oplevelser blive lettere. Tag med Tilly og Pippa i en tryg fortælling om venskab, mod og om at passe godt på sine tænder.",
+          "retailer_summary": "Tilly er nervøs for sin første tur til tandlægen, men hendes ven Pippa bliver ved hendes side. Med en venlig tandlæge og lidt opmuntring opdager Tilly, at et lille modigt skridt er meget lettere, når man ikke er alene. En tryg billedbog for børn på 4–6 år om mod, venskab og gode tandbørstevaner.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835252923",
+          "apple_status": "available",
+          "cover": "assets/covers/dentist-da.jpg",
+          "cover_webp": "assets/covers/dentist-da.webp"
+        },
+        "zh": {
+          "title": "花花和团团去看牙医",
+          "subtitle": "一只勇敢的小老虎学会爱护牙齿",
+          "summary": "第一次看牙医，心里可能有点紧张。有朋友陪在身边，新的体验也会变得轻松一些。和花花、团团一起，读一个关于友情、勇气和爱护牙齿的温暖故事。",
+          "retailer_summary": "花花第一次去看牙医，心里又紧张又害怕，幸好有朋友团团陪在身边。在温柔的牙医和小小的鼓励下，花花发现，勇敢的一小步有朋友陪伴就会轻松很多。一本适合 4–6 岁孩子的安心绘本，讲述勇气、友情和爱护牙齿的好习惯。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "文、图：本·赖德",
+          "apple": "https://books.apple.com/us/book/id6835256411",
+          "apple_status": "available",
+          "cover": "assets/covers/dentist-zh.jpg",
+          "cover_webp": "assets/covers/dentist-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃんとパンくん、歯医者さんへ",
+          "subtitle": "小さなトラが勇気をだして、歯を大切にするおはなし",
+          "summary": "はじめて歯医者さんに行くときは、ちょっぴりドキドキするもの。友だちがそばにいれば、新しいことにも一歩ふみだせるかもしれません。トラちゃんとパンくんと楽しむ、友情と勇気、歯を大切にすることを描いた心あたたまるおはなしです。",
+          "retailer_summary": "トラちゃんははじめての歯医者さんにドキドキしています。でも、パンくんがそばにいてくれるから、少しずつ勇気がわいてきます。やさしい先生の応援もあって、小さな一歩をふみだしたトラちゃんは、友だちがいれば新しいこともがんばれると気づきます。4〜6さいの子ども向けの、勇気と友情、歯を大切にすることを描いた安心の絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "文・絵：ベン・ライダー",
+          "apple": "https://books.apple.com/jp/book/id6833429990",
+          "apple_status": "available",
+          "cover": "assets/covers/dentist-ja.jpg",
+          "cover_webp": "assets/covers/dentist-ja.webp"
+        },
+        "vi": {
+          "title": "Tí và Bông đi khám răng",
+          "subtitle": "Một chú hổ con dũng cảm học cách chăm sóc răng của mình",
+          "summary": "Lần đầu đến nha sĩ có thể khiến chúng ta hơi lo lắng. Khi có một người bạn tốt ở bên, những điều mới mẻ sẽ trở nên dễ dàng hơn. Hãy cùng Tí và Bông đọc câu chuyện dịu dàng về tình bạn, lòng can đảm và cách chăm sóc răng mỗi ngày.",
+          "retailer_summary": "Lần đầu đến nha sĩ, Tí thấy hơi lo lắng, nhưng cô bạn Bông luôn ở bên. Với một nha sĩ dịu dàng và chút khích lệ, Tí nhận ra rằng một bước dũng cảm nhỏ sẽ nhẹ nhàng hơn khi có bạn đồng hành. Một cuốn sách tranh ấm áp cho trẻ 4–6 tuổi về lòng dũng cảm, tình bạn và thói quen chăm sóc răng miệng.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Sáng tác và minh họa: Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/dentist-vi.jpg",
+          "cover_webp": "assets/covers/dentist-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "02",
+      "number": 2,
+      "folder": "02-school",
+      "slug": "school",
+      "video_ids": [
+        "-_KGn2Be4UE"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly and Pippa's First Day of School",
+          "subtitle": "Friendship and courage on a very first day of school",
+          "summary": "A first day at school can feel like a big adventure. With a good friend beside you, new places and new discoveries can feel easier. Join Tilly and Pippa for a warm story about friendship, courage, and the joy of learning.",
+          "retailer_summary": "Tilly can’t wait for her first day of school, but her panda friend Pippa feels nervous. With gentle reassurance and a kind fox teacher, the friends find their courage and discover that a new school day can be full of fun. A warm picture book for children ages 4–6 about friendship, bravery, and starting school.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832612225",
+          "apple_status": "available",
+          "cover": "assets/covers/school-en.jpg",
+          "cover_webp": "assets/covers/school-en.webp"
+        },
+        "fr": {
+          "title": "Le premier jour d’école de Tigri et Pandi",
+          "subtitle": "Amitié et courage pour une toute première rentrée",
+          "summary": "Une première journée d’école peut ressembler à une grande aventure. Avec un ami à ses côtés, les nouveaux lieux et les découvertes deviennent plus faciles. Rejoignez Tigri et Pandi dans une tendre histoire d’amitié, de courage et de plaisir d’apprendre.",
+          "retailer_summary": "Tigri a hâte de vivre son premier jour d'école, mais son amie panda Pandi se sent nerveuse. Avec des paroles rassurantes et un maître renard bienveillant, les deux amies trouvent leur courage et découvrent qu'une journée d'école peut être pleine de belles choses. Un album chaleureux pour les enfants de 4 à 6 ans sur l'amitié, le courage et l'entrée à l'école.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Texte et illustrations : Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254633",
+          "apple_status": "available",
+          "cover": "assets/covers/school-fr.jpg",
+          "cover_webp": "assets/covers/school-fr.webp"
+        },
+        "es": {
+          "title": "El primer día de escuela de Tilly y Pippa",
+          "subtitle": "Amistad y valentía en un primer día de escuela",
+          "summary": "El primer día de escuela puede sentirse como una gran aventura. Con una buena amiga a tu lado, los lugares y descubrimientos nuevos se hacen más fáciles. Acompaña a Tilly y Pippa en una historia cálida sobre la amistad, el valor y la alegría de aprender.",
+          "retailer_summary": "Tilly está deseando su primer día de escuela, pero su amiga panda Pippa se siente nerviosa. Con palabras tranquilizadoras y un maestro zorro muy amable, las amigas encuentran su valor y descubren que un día de escuela puede estar lleno de cosas bonitas. Un álbum cálido para niños de 4 a 6 años sobre la amistad, el valor y empezar la escuela.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Texto e ilustraciones de Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251594",
+          "apple_status": "available",
+          "cover": "assets/covers/school-es.jpg",
+          "cover_webp": "assets/covers/school-es.webp"
+        },
+        "da": {
+          "title": "Tilly og Pippas første skoledag",
+          "subtitle": "Venskab og mod på en helt ny første skoledag",
+          "summary": "Den første skoledag kan føles som et stort eventyr. Med en god ven ved sin side bliver nye steder og nye oplevelser lidt lettere. Tag med Tilly og Pippa i en varm fortælling om venskab, mod og glæden ved at lære.",
+          "retailer_summary": "Tilly glæder sig til sin første skoledag, men hendes ven Pippa er nervøs. Med beroligende ord og en venlig lærer finder de to venner deres mod og opdager, at en skoledag kan være fuld af sjove ting. En varm billedbog for børn på 4–6 år om venskab, mod og at begynde i skole.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835253124",
+          "apple_status": "available",
+          "cover": "assets/covers/school-da.jpg",
+          "cover_webp": "assets/covers/school-da.webp"
+        },
+        "zh": {
+          "title": "花花和团团的上学第一天",
+          "subtitle": "友情与勇气，陪伴上学的第一天",
+          "summary": "第一天上学，像是一场新的冒险。有朋友陪伴，陌生的地方和新发现也会变得轻松一些。和花花、团团一起，读一个关于友情、勇气和学习乐趣的温暖故事。",
+          "retailer_summary": "花花很期待上学的第一天，可她的好朋友团团却有点紧张。在温柔的话语和友善的狐狸老师帮助下，两个好朋友鼓起了勇气，发现上学的一天可以充满乐趣。一本适合 4–6 岁孩子的温馨绘本，讲述友情、勇气和第一次上学。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "文、图：本·赖德",
+          "apple": "https://books.apple.com/us/book/id6835256304",
+          "apple_status": "available",
+          "cover": "assets/covers/school-zh.jpg",
+          "cover_webp": "assets/covers/school-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃんとパンくん、はじめての学校",
+          "subtitle": "はじめての学校、友だちと勇気をだす日",
+          "summary": "はじめての学校は、ちょっぴりドキドキ。友だちがそばにいれば、新しい場所や発見も楽しめるかもしれません。トラちゃんとパンくんと楽しむ、友情と勇気、学ぶ楽しさを描いた心あたたまるおはなしです。",
+          "retailer_summary": "トラちゃんははじめての学校を楽しみにしていますが、パンくんは少し不安です。やさしいことばと、きつねの先生の応援のおかげで、二人は勇気をだして、学校の一日がたのしい発見でいっぱいだと知ります。4〜6さいの子ども向けの、友情と勇気、はじめての学校を描いた心あたたまる絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "文・絵：ベン・ライダー",
+          "apple": "https://books.apple.com/jp/book/id6833433954",
+          "apple_status": "available",
+          "cover": "assets/covers/school-ja.jpg",
+          "cover_webp": "assets/covers/school-ja.webp"
+        },
+        "vi": {
+          "title": "Ngày đầu tiên đi học của Tí và Bông",
+          "subtitle": "Tình bạn và lòng dũng cảm trong ngày đầu tiên đi học",
+          "summary": "Ngày đầu tiên đến trường có thể khiến các bạn nhỏ vừa háo hức vừa hồi hộp. Nhờ có nhau, Tí và Bông dần cảm thấy yên tâm, cùng khám phá lớp học, học điều mới và vui chơi với bạn bè.",
+          "retailer_summary": "Tí háo hức chờ ngày đầu tiên đi học, còn cô bạn Bông thì hơi hồi hộp. Nhờ những lời động viên dịu dàng và cô giáo cáo tốt bụng, hai bạn tìm thấy lòng dũng cảm và khám phá bao điều thú vị trong ngày học đầu tiên. Một cuốn sách tranh ấm áp cho trẻ 4–6 tuổi về tình bạn, lòng dũng cảm và ngày đầu đến trường.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Sáng tác và minh họa: Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/school-vi.jpg",
+          "cover_webp": "assets/covers/school-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "03",
+      "number": 3,
+      "folder": "03-bicycle",
+      "slug": "bicycle",
+      "video_ids": [
+        "Ge8WFmfRHck"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly's New Bicycle",
+          "subtitle": "Learning to ride, one wobbly try at a time",
+          "summary": "A new bicycle brings a big adventure, but learning to ride takes practice. Join Tilly and her dad for a gentle story about patience, encouragement, and the courage to try again.",
+          "retailer_summary": "Tilly is thrilled to get a shiny new bicycle for her birthday, but learning to ride is harder than it looks. Helmet on, she keeps trying with her dad’s patient encouragement until she finds her balance. An encouraging picture book for children ages 4–6 about perseverance, confidence, and never giving up.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832619076",
+          "apple_status": "available",
+          "cover": "assets/covers/bicycle-en.jpg",
+          "cover_webp": "assets/covers/bicycle-en.webp"
+        },
+        "fr": {
+          "title": "Le nouveau vélo de Tigri",
+          "subtitle": "Apprendre à faire du vélo, un essai vacillant après l'autre",
+          "summary": "Un vélo tout neuf promet une belle aventure, mais apprendre à rouler demande un peu d'entraînement. Rejoignez Tigri et son papa dans une histoire douce sur la patience, les encouragements et le courage de réessayer.",
+          "retailer_summary": "Tigri est ravie de recevoir un joli vélo tout neuf pour son anniversaire, mais apprendre à rouler est plus difficile qu'il n'y paraît. Casque sur la tête, elle persévère grâce aux encouragements patients de son papa jusqu'à trouver son équilibre. Un album encourageant pour les enfants de 4 à 6 ans sur la persévérance, la confiance et le plaisir de réessayer.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Texte et illustrations : Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254868",
+          "apple_status": "available",
+          "cover": "assets/covers/bicycle-fr.jpg",
+          "cover_webp": "assets/covers/bicycle-fr.webp"
+        },
+        "es": {
+          "title": "La bicicleta nueva de Tilly",
+          "subtitle": "Aprender a montar en bici, un intento tambaleante a la vez",
+          "summary": "Una bicicleta nueva promete una gran aventura, pero aprender a montar requiere práctica. Acompaña a Tilly y a su papá en un cuento tierno sobre la paciencia, el apoyo y el valor de volver a intentarlo.",
+          "retailer_summary": "Tilly está encantada con la bicicleta nueva que recibe por su cumpleaños, pero aprender a montar es más difícil de lo que parece. Con el casco puesto y los ánimos pacientes de su papá, sigue intentándolo hasta encontrar el equilibrio. Un álbum animoso para niños de 4 a 6 años sobre la perseverancia, la confianza y volver a intentarlo.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Texto e ilustraciones de Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251739",
+          "apple_status": "available",
+          "cover": "assets/covers/bicycle-es.jpg",
+          "cover_webp": "assets/covers/bicycle-es.webp"
+        },
+        "da": {
+          "title": "Tillys nye cykel",
+          "subtitle": "At lære at cykle, ét vaklende forsøg ad gangen",
+          "summary": "En ny cykel byder på et stort eventyr, men det kræver øvelse at lære at cykle. Tag med Tilly og hendes far i en varm fortælling om tålmodighed, opmuntring og modet til at prøve igen.",
+          "retailer_summary": "Tilly er lykkelig for at få en ny, flot cykel i fødselsdagsgave, men det er sværere at lære at cykle, end det ser ud. Med hjelmen på bliver hun ved takket være sin fars tålmodige opmuntring, indtil hun finder balancen. En opmuntrende billedbog for børn på 4–6 år om udholdenhed, selvtillid og at prøve igen.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835252882",
+          "apple_status": "available",
+          "cover": "assets/covers/bicycle-da.jpg",
+          "cover_webp": "assets/covers/bicycle-da.webp"
+        },
+        "zh": {
+          "title": "花花的新自行车",
+          "subtitle": "一次次摇摇晃晃，学会骑自行车",
+          "summary": "一辆崭新的自行车带来期待，也需要一点练习才能学会骑。和花花、爸爸一起，读一个关于耐心、鼓励和勇敢再试一次的温暖故事。",
+          "retailer_summary": "花花在生日收到一辆漂亮的新自行车，可学骑车比看上去要难。戴好头盔，她在爸爸耐心的鼓励下不断尝试，终于找到了平衡。一本适合 4–6 岁孩子的鼓励绘本，讲述坚持、自信和勇敢再试一次。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "文、图：本·赖德",
+          "apple": "https://books.apple.com/us/book/id6835256471",
+          "apple_status": "available",
+          "cover": "assets/covers/bicycle-zh.jpg",
+          "cover_webp": "assets/covers/bicycle-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃんの新しい自転車",
+          "subtitle": "自転車にのれるまで、一度ずつ挑戦",
+          "summary": "新しい自転車で、わくわくする冒険が始まります。でも、自転車に乗れるようになるには練習が必要です。トラちゃんとお父さんといっしょに、あきらめずに挑戦することと、励ましの大切さを描いた心あたたまるお話を楽しみましょう。",
+          "retailer_summary": "トラちゃんは誕生日に新しい自転車をもらって大喜び。でも、のりかたを覚えるのは思ったより大変です。ヘルメットをかぶり、お父さんの励ましを受けながら何度も練習して、ついにバランスがとれるようになります。4〜6さいの子ども向けの、ねばり強さと自信、もう一度やってみる勇気を描いた絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "文・絵：ベン・ライダー",
+          "apple": "https://books.apple.com/jp/book/id6833435491",
+          "apple_status": "available",
+          "cover": "assets/covers/bicycle-ja.jpg",
+          "cover_webp": "assets/covers/bicycle-ja.webp"
+        },
+        "vi": {
+          "title": "Chiếc xe đạp mới của Tí",
+          "subtitle": "Học đi xe đạp, từng lần chao đảo một",
+          "summary": "Tí vui mừng khi được tặng một chiếc xe đạp vào ngày sinh nhật, nhưng học đi xe cần có thời gian luyện tập. Nhờ bố kiên nhẫn động viên, Tí tiếp tục thử và dần tự giữ thăng bằng. Một câu chuyện ấm áp về sự bền bỉ và tự tin.",
+          "retailer_summary": "Tí vô cùng vui sướng khi được tặng một chiếc xe đạp mới vào ngày sinh nhật, nhưng học đi xe lại khó hơn em tưởng. Đội mũ bảo hiểm và được bố kiên nhẫn động viên, Tí tiếp tục thử cho đến khi giữ được thăng bằng. Một cuốn sách tranh khích lệ cho trẻ 4–6 tuổi về sự bền bỉ, tự tin và việc không bỏ cuộc.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Sáng tác và minh họa: Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/bicycle-vi.jpg",
+          "cover_webp": "assets/covers/bicycle-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "04",
+      "number": 4,
+      "folder": "04-shopping",
+      "slug": "shopping",
+      "video_ids": [
+        "N8yNIKrw-lg"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly goes shopping",
+          "subtitle": "Staying close and speaking up when you feel lost",
+          "summary": "Shopping with Mum and Dad is an exciting outing for Tilly—until she cannot see them nearby. A kind store assistant helps her know what to do. Join Tilly for a reassuring story about staying close, speaking up, and asking a trusted grown-up for help.",
+          "retailer_summary": "A trip to the supermarket with Mum and Dad is lots of fun for Tilly—until a quick dash to the toy aisle leaves her unable to find her parents. A kind store assistant helps her, and she learns to stay close and ask a trusted grown-up for help. A reassuring picture book for children ages 4–6 about family safety, staying together, and speaking up.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832631356",
+          "apple_status": "available",
+          "cover": "assets/covers/shopping-en.jpg",
+          "cover_webp": "assets/covers/shopping-en.webp"
+        },
+        "fr": {
+          "title": "Tigri fait les courses",
+          "subtitle": "Rester tout près et demander de l'aide quand on se perd",
+          "summary": "Faire les courses avec ses parents est une belle aventure pour Tigri, jusqu’au moment où elle ne les voit plus près d’elle. Une gentille employée l’aide à savoir quoi faire. Retrouvez Tigri dans une histoire rassurante sur l’importance de rester près des adultes et de demander de l’aide.",
+          "retailer_summary": "Une sortie au supermarché avec papa et maman est très amusante pour Tigri, jusqu'au moment où une petite course vers le rayon des jouets la sépare de ses parents. Une gentille employée l'aide, et Tigri apprend à rester près des adultes et à demander de l'aide à une personne de confiance. Un album rassurant pour les enfants de 4 à 6 ans sur la sécurité en famille, rester ensemble et oser parler.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Texte et illustrations : Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254361",
+          "apple_status": "available",
+          "cover": "assets/covers/shopping-fr.jpg",
+          "cover_webp": "assets/covers/shopping-fr.webp"
+        },
+        "es": {
+          "title": "Tilly va de compras",
+          "subtitle": "Quedarse cerca y pedir ayuda cuando te pierdes",
+          "summary": "Ir de compras con mamá y papá es toda una aventura para Tilly, hasta que deja de verlos cerca. Una amable empleada la ayuda a saber qué hacer. Acompaña a Tilly en una historia tranquilizadora sobre permanecer junto a los adultos y pedir ayuda.",
+          "retailer_summary": "Ir de compras al supermercado con mamá y papá es muy divertido para Tilly, hasta que una carrerita hacia la sección de juguetes la aleja de sus padres. Una amable empleada la ayuda, y Tilly aprende a quedarse cerca de los adultos y a pedir ayuda a una persona de confianza. Un álbum tranquilizador para niños de 4 a 6 años sobre la seguridad en familia, permanecer juntos y pedir ayuda.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Texto e ilustraciones de Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251569",
+          "apple_status": "available",
+          "cover": "assets/covers/shopping-es.jpg",
+          "cover_webp": "assets/covers/shopping-es.webp"
+        },
+        "da": {
+          "title": "Tilly tager på indkøb",
+          "subtitle": "Holde sig tæt på og sige til, når man farer vild",
+          "summary": "Det er spændende for Tilly at handle med mor og far — lige indtil hun ikke kan se dem. En venlig butiksmedarbejder hjælper hende med at finde ud af, hvad hun skal gøre. Tag med Tilly i en tryg fortælling om at holde sig tæt på sine voksne, sige til og bede en voksen, man stoler på, om hjælp.",
+          "retailer_summary": "En tur i supermarkedet med mor og far er sjov for Tilly, indtil et hurtigt smut ned til legetøjet skiller hende fra forældrene. En venlig medarbejder hjælper hende, og Tilly lærer at holde sig tæt på de voksne og bede en voksen, hun stoler på, om hjælp. En tryg billedbog for børn på 4–6 år om familiesikkerhed, at holde sammen og turde sige til.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835253065",
+          "apple_status": "available",
+          "cover": "assets/covers/shopping-da.jpg",
+          "cover_webp": "assets/covers/shopping-da.webp"
+        },
+        "zh": {
+          "title": "花花去购物",
+          "subtitle": "走散时，靠近大人、开口求助",
+          "summary": "和爸爸妈妈一起购物，对花花来说是一场有趣的出门探险。后来，她发现爸爸妈妈不在身边，一位友善的店员告诉她该怎么做。和花花一起读这个温暖的故事，学习在人多的地方待在大人身边，并在需要时开口求助。",
+          "retailer_summary": "和爸爸妈妈一起逛超市，对花花来说是件开心的事——直到她跑去看玩具，一转眼就找不到爸爸妈妈了。一位友善的店员帮了她，花花也学会了待在大人身边，并向信任的大人求助。一本适合 4–6 岁孩子的安心绘本，讲述家人安全、待在一起和勇敢开口。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "文、图：本·赖德",
+          "apple": "https://books.apple.com/us/book/id6835256495",
+          "apple_status": "available",
+          "cover": "assets/covers/shopping-zh.jpg",
+          "cover_webp": "assets/covers/shopping-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃんのおかいもの",
+          "subtitle": "はなれたときは、店員さんに声をかけて助けをもとめよう",
+          "summary": "おかあさんとおとうさんとのおかいものは、トラちゃんにとってわくわくするおでかけ。でも、ふたりが見えなくなってしまいました。やさしい店員さんといっしょに、トラちゃんはどうしたらよいか考えます。おとなのそばにいること、困ったときに助けをお願いすることを伝える、心あたたまるおはなしです。",
+          "retailer_summary": "お母さんとお父さんとスーパーへ行くのは、トラちゃんにとって楽しいおでかけ。でも、おもちゃ売り場にかけだしたら、二人が見えなくなってしまいました。やさしい店員さんに助けてもらい、トラちゃんは、大人のそばにいることと、こまったときに大人にたすけをもとめることを学びます。4〜6さいの子ども向けの、家族の安全と、困ったときに声をあげることを描いた安心の絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "文・絵：ベン・ライダー",
+          "apple": "https://books.apple.com/jp/book/id6833448867",
+          "apple_status": "available",
+          "cover": "assets/covers/shopping-ja.jpg",
+          "cover_webp": "assets/covers/shopping-ja.webp"
+        },
+        "vi": {
+          "title": "Tí đi mua sắm",
+          "subtitle": "Ở gần người lớn và lên tiếng khi bị lạc",
+          "summary": "Tí đi siêu thị cùng bố mẹ thì mải ngắm đồ chơi và không nhìn thấy bố mẹ đâu. Một cô thỏ nhân viên tốt bụng giúp Tí biết phải làm gì. Câu chuyện nhẹ nhàng nhắc các bạn nhỏ ở gần người lớn và nhờ người đáng tin cậy giúp đỡ khi cần.",
+          "retailer_summary": "Một chuyến đi siêu thị cùng bố mẹ thật vui với Tí — cho đến khi em chạy ra khu đồ chơi và không còn nhìn thấy bố mẹ đâu. Một nhân viên tốt bụng giúp em, và Tí học được cách ở gần người lớn và nhờ người mình tin tưởng giúp đỡ. Một cuốn sách tranh trấn an cho trẻ 4–6 tuổi về an toàn gia đình, việc ở bên nhau và dám lên tiếng.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Sáng tác và minh họa: Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/shopping-vi.jpg",
+          "cover_webp": "assets/covers/shopping-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "05",
+      "number": 5,
+      "folder": "05-traffic",
+      "slug": "traffic",
+      "video_ids": [
+        "qctr3Hgo2vw"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly goes to the city",
+          "subtitle": "Look both ways: learning to cross the road safely",
+          "summary": "Join Tilly and her mum on a bus ride to the busy city. With cars, bicycles, and an exciting toy shop to discover, Tilly learns to stay close, wait for the walking signal, and cross safely with a grown-up.",
+          "retailer_summary": "Tilly and her mum take the bus to the busy city, where the traffic feels loud and there is so much to see. When an exciting toy shop appears across the street, Mum shows Tilly how to stop, look both ways, and wait for the green walking signal. A gentle picture book for children ages 4–6 about road safety and crossing the street with a grown-up.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832635596",
+          "apple_status": "available",
+          "cover": "assets/covers/traffic-en.jpg",
+          "cover_webp": "assets/covers/traffic-en.webp"
+        },
+        "fr": {
+          "title": "Tigri découvre la ville",
+          "subtitle": "Regarder des deux côtés : apprendre à traverser en sécurité",
+          "summary": "Accompagnez Tigri et sa maman en bus jusqu'à la ville animée. Entre les voitures, les vélos et un magasin de jouets à découvrir, Tigri apprend à rester près de sa maman, à attendre le feu piéton vert et à traverser sans danger avec un adulte.",
+          "retailer_summary": "Tigri et sa maman prennent le bus pour la ville animée, où la circulation est bruyante et les découvertes nombreuses. Quand un magasin de jouets attire son regard de l'autre côté de la rue, maman montre à Tigri comment s'arrêter, regarder des deux côtés et attendre le feu piéton vert. Un album tout en douceur pour les enfants de 4 à 6 ans sur la sécurité routière et la traversée avec un adulte.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Texte et illustrations : Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254935",
+          "apple_status": "available",
+          "cover": "assets/covers/traffic-fr.jpg",
+          "cover_webp": "assets/covers/traffic-fr.webp"
+        },
+        "es": {
+          "title": "Tilly va a la ciudad",
+          "subtitle": "Mira a los dos lados: aprender a cruzar con seguridad",
+          "summary": "Acompaña a Tilly y a su mamá en autobús hasta la animada ciudad. Entre coches, bicicletas y una juguetería por descubrir, Tilly aprende a quedarse cerca, esperar la señal verde para peatones y cruzar de forma segura con una persona adulta.",
+          "retailer_summary": "Tilly y su mamá van en autobús a la ciudad, donde el tráfico es ruidoso y hay muchísimo que ver. Cuando una juguetería le llama la atención al otro lado de la calle, mamá le enseña a pararse, mirar a los dos lados y esperar la señal verde para peatones. Un álbum tierno para niños de 4 a 6 años sobre la seguridad vial y cruzar la calle con un adulto.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Texto e ilustraciones de Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251617",
+          "apple_status": "available",
+          "cover": "assets/covers/traffic-es.jpg",
+          "cover_webp": "assets/covers/traffic-es.webp"
+        },
+        "da": {
+          "title": "Tilly tager til byen",
+          "subtitle": "Se dig for: at lære at gå sikkert over vejen",
+          "summary": "Tag med Tilly og hendes mor på bustur til den travle by. Med biler, cykler og en spændende legetøjsbutik undervejs lærer Tilly at holde sig tæt på mor, vente på den grønne mand og gå sikkert over vejen sammen med en voksen.",
+          "retailer_summary": "Tilly og hendes mor tager bussen til den travle by, hvor trafikken larmer, og der er meget at se. Da en spændende legetøjsbutik dukker op på den anden side af vejen, viser mor Tilly, hvordan man stopper, ser sig for og venter på den grønne mand. En blid billedbog for børn på 4–6 år om færdselssikkerhed og at gå over vejen sammen med en voksen.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835252950",
+          "apple_status": "available",
+          "cover": "assets/covers/traffic-da.jpg",
+          "cover_webp": "assets/covers/traffic-da.webp"
+        },
+        "zh": {
+          "title": "花花去城里",
+          "subtitle": "左右看清楚：学会安全过马路",
+          "summary": "和花花、虎妈妈一起坐公交车去热闹的城里吧！面对来往的汽车、自行车和一家有趣的玩具店，花花学会了跟紧妈妈、等待行人绿灯，并在大人的陪伴下安全过马路。",
+          "retailer_summary": "花花和妈妈坐公交车来到热闹的城里，车水马龙，到处都有新鲜事。当街对面出现一家有趣的玩具店时，妈妈教花花停下来、左右看清楚，再等行人绿灯亮起。一本适合 4–6 岁孩子的温柔绘本，讲述交通安全和跟大人一起安全过马路。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "文、图：本·赖德",
+          "apple": "https://books.apple.com/us/book/id6835255951",
+          "apple_status": "available",
+          "cover": "assets/covers/traffic-zh.jpg",
+          "cover_webp": "assets/covers/traffic-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃん、まちへ行く",
+          "subtitle": "左右をよく見て、青信号で安全にわたろう",
+          "summary": "トラちゃんとお母さんといっしょに、バスでにぎやかなまちへ出かけましょう。車や自転車、気になるおもちゃ屋さんに出会いながら、トラちゃんはお母さんのそばで青信号を待ち、安全に道をわたる方法を学びます。",
+          "retailer_summary": "トラちゃんとお母さんは、バスにのってにぎやかなまちへ出かけます。車や自転車が行きかい、見るものがいっぱい。道のむこうに楽しいおもちゃ屋さんを見つけたとき、お母さんは、立ち止まって左右をよく見て、青信号を待つことを教えます。4〜6さいの子ども向けの、交通安全と、大人といっしょに道をわたることを描いたやさしい絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "文・絵：ベン・ライダー",
+          "apple": "https://books.apple.com/jp/book/id6833438143",
+          "apple_status": "available",
+          "cover": "assets/covers/traffic-ja.jpg",
+          "cover_webp": "assets/covers/traffic-ja.webp"
+        },
+        "vi": {
+          "title": "Tí đến thành phố",
+          "subtitle": "Nhìn hai bên: học cách qua đường an toàn",
+          "summary": "Mẹ Hổ đưa Tí đi xe buýt đến thành phố nhộn nhịp. Giữa tiếng xe cộ và một cửa hàng đồ chơi hấp dẫn, Tí học cách đi sát bên mẹ, chờ tín hiệu dành cho người đi bộ và cùng người lớn qua đường an toàn.",
+          "retailer_summary": "Tí và mẹ đi xe buýt đến thành phố nhộn nhịp, nơi xe cộ thật ồn ào và có bao điều để ngắm. Khi một cửa hàng đồ chơi thú vị hiện ra bên kia đường, mẹ dạy Tí dừng lại, nhìn hai bên và chờ tín hiệu dành cho người đi bộ. Một cuốn sách tranh dịu dàng cho trẻ 4–6 tuổi về an toàn giao thông và qua đường cùng người lớn.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Sáng tác và minh họa: Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/traffic-vi.jpg",
+          "cover_webp": "assets/covers/traffic-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "06",
+      "number": 6,
+      "folder": "06-sleepover",
+      "slug": "sleepover",
+      "video_ids": [
+        "6pH2SIm8rYs"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly and Pippa’s sleepover",
+          "subtitle": "A first sleepover and a cozy story to feel brave",
+          "summary": "Pippa spends a happy day playing at Tilly's home, but bedtime brings a little homesickness. With a comforting story and a kind reminder that morning is near, Pippa feels ready to rest and looks forward to seeing her mum again.",
+          "retailer_summary": "Pippa is staying the night at Tilly’s house, and the two friends have a wonderful afternoon of playing together. But at bedtime, Pippa misses her parents and feels a little sad. With a cosy bedtime story and a kind reminder, she finds the courage to rest until morning. A gentle picture book for children ages 4–6 about first sleepovers, friendship, and feeling brave at bedtime.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832637298",
+          "apple_status": "available",
+          "cover": "assets/covers/sleepover-en.jpg",
+          "cover_webp": "assets/covers/sleepover-en.webp"
+        },
+        "fr": {
+          "title": "La soirée pyjama de Tigri",
+          "subtitle": "Une première soirée pyjama et une histoire douce pour se rassurer",
+          "summary": "Pandi passe une belle journée à jouer chez Tigri, mais le soir, sa famille lui manque. Une histoire réconfortante et quelques mots doux l’aident à se sentir mieux, en attendant de retrouver sa maman au matin.",
+          "retailer_summary": "Pandi passe la nuit chez Tigri, et les deux amies passent un merveilleux après-midi à jouer ensemble. Mais à l'heure du coucher, Pandi s'ennuie de ses parents et se sent un peu triste. Grâce à une histoire du soir réconfortante et à quelques mots doux, elle trouve le courage de se reposer jusqu'au matin. Un album tout en douceur pour les enfants de 4 à 6 ans sur la première soirée pyjama, l'amitié et le courage au moment du coucher.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Texte et illustrations : Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254610",
+          "apple_status": "available",
+          "cover": "assets/covers/sleepover-fr.jpg",
+          "cover_webp": "assets/covers/sleepover-fr.webp"
+        },
+        "es": {
+          "title": "La pijamada de Tilly y Pippa",
+          "subtitle": "Una primera noche fuera de casa y un cuento para sentirse valiente",
+          "summary": "Pippa pasa un día muy divertido jugando en casa de Tilly, pero al llegar la noche echa de menos a su familia. Un cuento cariñoso y unas palabras tranquilas la ayudan a descansar hasta volver a ver a su mamá por la mañana.",
+          "retailer_summary": "Pippa pasa la noche en casa de Tilly, y las dos amigas disfrutan de una tarde maravillosa jugando juntas. Pero a la hora de dormir, Pippa echa de menos a sus padres y se siente un poco triste. Con un cuento relajante y unas palabras cariñosas, encuentra el valor para descansar hasta la mañana. Un álbum tierno para niños de 4 a 6 años sobre la primera pijamada, la amistad y sentirse valiente a la hora de dormir.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Texto e ilustraciones de Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251884",
+          "apple_status": "available",
+          "cover": "assets/covers/sleepover-es.jpg",
+          "cover_webp": "assets/covers/sleepover-es.webp"
+        },
+        "da": {
+          "title": "Pippa overnatter hos Tilly",
+          "subtitle": "En første overnatning og en hyggelig historie om at være modig",
+          "summary": "Pippa har en dejlig dag med leg hjemme hos Tilly, men ved sengetid savner hun sin familie. En hyggelig historie og nogle kærlige ord hjælper hende med at falde til ro, indtil hun ser sin mor igen næste morgen.",
+          "retailer_summary": "Pippa overnatter hos Tilly, og de to venner har en dejlig eftermiddag med leg. Men ved sengetid savner Pippa sine forældre og bliver lidt trist. Med en hyggelig godnathistorie og nogle kærlige ord finder hun modet til at hvile, indtil det bliver morgen. En blid billedbog for børn på 4–6 år om den første overnatning, venskab og at være modig ved sengetid.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835253286",
+          "apple_status": "available",
+          "cover": "assets/covers/sleepover-da.jpg",
+          "cover_webp": "assets/covers/sleepover-da.webp"
+        },
+        "zh": {
+          "title": "花花和团团的过夜派对",
+          "subtitle": "第一次过夜，一个让人安心的睡前故事",
+          "summary": "团团在花花家度过了快乐的一天，可到了睡觉的时候，她开始想念家人。一个温暖的故事和几句贴心的话，让团团安心休息，期待第二天早上再次见到妈妈。",
+          "retailer_summary": "团团在花花家过夜，两个好朋友一起玩了一个愉快的下午。可到了睡觉时间，团团想念爸爸妈妈，心里有点难过。一个温暖的睡前故事和几句贴心的话，让团团鼓起勇气安心休息，直到天亮。一本适合 4–6 岁孩子的温柔绘本，讲述第一次过夜、友情和睡前鼓起勇气。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "文、图：本·赖德",
+          "apple": "https://books.apple.com/us/book/id6835256370",
+          "apple_status": "available",
+          "cover": "assets/covers/sleepover-zh.jpg",
+          "cover_webp": "assets/covers/sleepover-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃんとパンくんのおとまりかい",
+          "subtitle": "はじめてのおとまりと、夜によむやさしいおはなし",
+          "summary": "パンくんはトラちゃんのおうちで、たのしい一日をすごします。ねる時間になると、おうちの人に会いたくなりました。やさしいお話とあたたかいことばに、パンくんはほっとして、あしたの朝をたのしみにします。",
+          "retailer_summary": "パンくんはトラちゃんの家におとまりします。二人は午後じゅうたのしく遊びますが、寝る時間になると、パンくんは家族が恋しくなって少し悲しくなります。やさしい絵本の読みきかせと、あたたかいことばのおかげで、パンくんは安心して朝まで休む勇気をもちます。4〜6さいの子ども向けの、はじめてのおとまりと友情、夜の勇気を描いた心あたたまる絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "文・絵：ベン・ライダー",
+          "apple": "https://books.apple.com/jp/book/id6833439371",
+          "apple_status": "available",
+          "cover": "assets/covers/sleepover-ja.jpg",
+          "cover_webp": "assets/covers/sleepover-ja.webp"
+        },
+        "vi": {
+          "title": "Tí và Bông ngủ qua đêm",
+          "subtitle": "Lần đầu ngủ qua đêm và một câu chuyện để thấy an tâm",
+          "summary": "Bông có một ngày vui chơi ở nhà Tí, nhưng đến giờ đi ngủ, Bông bắt đầu nhớ bố mẹ. Một câu chuyện ấm áp và lời nhắc dịu dàng rằng buổi sáng sẽ sớm đến giúp Bông yên tâm nghỉ ngơi và mong chờ được gặp mẹ.",
+          "retailer_summary": "Bông đến ngủ qua đêm ở nhà Tí, và hai bạn có cả buổi chiều chơi đùa thật vui. Nhưng đến giờ đi ngủ, Bông nhớ bố mẹ và thấy buồn. Nhờ một câu chuyện kể trước giờ ngủ ấm áp và lời nhắc dịu dàng, Bông thấy đủ dũng cảm để nghỉ ngơi cho đến sáng. Một cuốn sách tranh dịu dàng cho trẻ 4–6 tuổi về lần đầu ngủ qua đêm, tình bạn và việc thấy an tâm khi đi ngủ.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Sáng tác và minh họa: Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/sleepover-vi.jpg",
+          "cover_webp": "assets/covers/sleepover-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "07",
+      "number": 7,
+      "folder": "07-playground",
+      "slug": "playground",
+      "video_ids": [
+        "da9xAV2fJQI"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly and Pippa at the playground",
+          "subtitle": "When a sandcastle falls: a story about saying sorry",
+          "summary": "Tilly and Pippa’s sandcastle is ruined by a careless stomp. With a friend beside him and help from a trusted grown-up, Pippa shares how he feels. Can a heartfelt apology and a little teamwork turn a hard moment into a new beginning?",
+          "retailer_summary": "Tilly and Pippa are building the best sandcastle ever when a young crocodile stomps right through it. With a friend beside him and a trusted grown-up to help, Pippa shares how he feels—and finds that kindness and teamwork can turn a sad moment into a happy one. A warm picture book for children ages 4–6 about big feelings, saying sorry, and playing together.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832640619",
+          "apple_status": "available",
+          "cover": "assets/covers/playground-en.jpg",
+          "cover_webp": "assets/covers/playground-en.webp"
+        },
+        "fr": {
+          "title": "Tigri et Pippa à l’aire de jeux",
+          "subtitle": "Quand le château de sable s'écroule : une histoire pour s'excuser",
+          "summary": "Le château de sable de Tigri et Pippa est détruit par un coup de pied. Avec une amie à ses côtés et l’aide d’un adulte de confiance, Pippa raconte ce qu’il ressent. Des excuses sincères et un peu d’entraide peuvent-elles transformer ce moment difficile en nouveau départ ?",
+          "retailer_summary": "Tigri et Pippa construisent le plus beau château de sable quand un jeune crocodile le piétine. Avec une amie à ses côtés et l'aide d'un adulte de confiance, Pippa exprime ce qu'il ressent, et découvre que la gentillesse et l'entraide peuvent transformer un chagrin en moment de joie. Un album chaleureux pour les enfants de 4 à 6 ans sur les grandes émotions, les excuses et le jeu à plusieurs.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Texte et illustrations : Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254577",
+          "apple_status": "available",
+          "cover": "assets/covers/playground-fr.jpg",
+          "cover_webp": "assets/covers/playground-fr.webp"
+        },
+        "es": {
+          "title": "Tilly y Pippa en el parque",
+          "subtitle": "Cuando el castillo de arena se derrumba: una historia sobre pedir perdón",
+          "summary": "Un pisotón destruye el castillo de arena de Tilly y Pippa. Con una amiga a su lado y la ayuda de una persona adulta de confianza, Pippa cuenta cómo se siente. ¿Podrán una disculpa sincera y un poco de trabajo en equipo convertir un momento difícil en un nuevo comienzo?",
+          "retailer_summary": "Tilly y Pippa están construyendo el mejor castillo de arena cuando un pequeño cocodrilo lo pisotea. Con una amiga a su lado y la ayuda de un adulto de confianza, Pippa expresa cómo se siente, y descubre que la amabilidad y el trabajo en equipo pueden convertir un momento triste en uno feliz. Un álbum cálido para niños de 4 a 6 años sobre las emociones grandes, pedir perdón y jugar juntos.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Texto e ilustraciones de Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251892",
+          "apple_status": "available",
+          "cover": "assets/covers/playground-es.jpg",
+          "cover_webp": "assets/covers/playground-es.webp"
+        },
+        "da": {
+          "title": "Tilly og Pippa på legepladsen",
+          "subtitle": "Når sandslottet vælter: en historie om at sige undskyld",
+          "summary": "Et uforsigtigt tramp ødelægger Tilly og Pippas sandslot. Med en ven ved sin side og hjælp fra en voksen, han stoler på, fortæller Pippa, hvordan han har det. Kan en oprigtig undskyldning og lidt samarbejde gøre et svært øjeblik til en ny begyndelse?",
+          "retailer_summary": "Tilly og Pippa bygger det fineste sandslot, da en ung krokodille tramper lige igennem det. Med en ven ved sin side og hjælp fra en voksen, han stoler på, fortæller Pippa, hvordan han har det, og opdager, at venlighed og samarbejde kan forvandle et trist øjeblik til glæde. En varm billedbog for børn på 4–6 år om store følelser, at sige undskyld og at lege sammen.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835253150",
+          "apple_status": "available",
+          "cover": "assets/covers/playground-da.jpg",
+          "cover_webp": "assets/covers/playground-da.webp"
+        },
+        "zh": {
+          "title": "花花和团团去游乐场",
+          "subtitle": "沙堡倒塌时：学会说对不起",
+          "summary": "一个不小心的脚步踩坏了花花和团团的沙堡。在朋友的陪伴和信任的大人的帮助下，团团说出了自己的感受。真诚的道歉和一起努力，能不能让难过的时刻变成新的开始？",
+          "retailer_summary": "花花和团团正在堆最棒的沙堡，一只小鳄鱼却一脚踩了上去。有朋友在身旁，还有信任的大人帮忙，团团说出了自己的感受——也发现善意和合作能把难过的时刻变成开心。一本适合 4–6 岁孩子的温馨绘本，讲述大情绪、说对不起和一起玩耍。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "文、图：本·赖德",
+          "apple": "https://books.apple.com/us/book/id6835256346",
+          "apple_status": "available",
+          "cover": "assets/covers/playground-zh.jpg",
+          "cover_webp": "assets/covers/playground-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃんとパンくんのこうえん",
+          "subtitle": "すなのおしろがこわれたら、ごめんねと言おう",
+          "summary": "トラちゃんとパンくんのおしろが、ふとしたことでこわれてしまいました。ともだちと、しんらいできるおとなにささえられ、パンくんはじぶんのきもちをつたえます。こころをこめたあやまりと、みんなのきょうりょくで、あたらしいはじまりをつくれるでしょうか。",
+          "retailer_summary": "トラちゃんとパンくんは、最高のすなのお城をつくっています。ところが、小さいワニが上にのってきて、こわれてしまいました。友だちのそばにいて、信頼できる大人に助けてもらいながら、パンくんは自分の気持ちを話します。心からのあやまりと協力が、悲しい時間を楽しい時間にかえてくれるのでしょうか。4〜6さいの子ども向けの、大きな気持ち、あやまること、いっしょに遊ぶことを描いた絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "文・絵：ベン・ライダー",
+          "apple": "https://books.apple.com/jp/book/id6833444242",
+          "apple_status": "available",
+          "cover": "assets/covers/playground-ja.jpg",
+          "cover_webp": "assets/covers/playground-ja.webp"
+        },
+        "vi": {
+          "title": "Tí và Bông ở sân chơi",
+          "subtitle": "Khi lâu đài cát đổ: một câu chuyện về lời xin lỗi",
+          "summary": "Một cú giẫm vô ý làm hỏng lâu đài cát của Tí và Bông. Có bạn ở bên và người lớn đáng tin cậy giúp đỡ, Bông kể ra cảm xúc của mình. Liệu lời xin lỗi chân thành và sự chung sức có thể biến khoảnh khắc buồn thành một khởi đầu mới không?",
+          "retailer_summary": "Tí và Bông đang xây tòa lâu đài cát tuyệt nhất thì một chú cá sấu nhỏ giẫm lên. Có bạn ở bên và người lớn đáng tin cậy giúp đỡ, Bông nói ra cảm xúc của mình — và nhận ra rằng lòng tốt cùng sự chung sức có thể biến khoảnh khắc buồn thành niềm vui. Một cuốn sách tranh ấm áp cho trẻ 4–6 tuổi về cảm xúc lớn, lời xin lỗi và chơi cùng nhau.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Sáng tác và minh họa: Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/playground-vi.jpg",
+          "cover_webp": "assets/covers/playground-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "08",
+      "number": 8,
+      "folder": "08-cooking",
+      "slug": "cooking",
+      "video_ids": [
+        "hu8oCDkganE"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly is cooking",
+          "subtitle": "Why little tigers need a grown-up in the kitchen",
+          "summary": "When Tilly feels hungry, she finds yesterday’s soup in the refrigerator. But the stove is not a place for a little tiger to manage alone. With Mum by her side, Tilly learns how to help safely—and enjoys a warm bowl together.",
+          "retailer_summary": "Tilly is hungry and has an idea—warm up yesterday’s soup all by herself. But the kitchen can be a dangerous place for a little tiger, and cooking needs a grown-up. With Mum close by, Tilly learns to help safely and enjoys a warm bowl together. A gentle picture book for children ages 4–6 about kitchen safety and asking a grown-up for help.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832642595",
+          "apple_status": "available",
+          "cover": "assets/covers/cooking-en.jpg",
+          "cover_webp": "assets/covers/cooking-en.webp"
+        },
+        "fr": {
+          "title": "Tigri fait la cuisine",
+          "subtitle": "Pourquoi les petits tigres ont besoin d'un adulte dans la cuisine",
+          "summary": "Quand Tigri a faim, elle trouve la soupe de la veille dans le réfrigérateur. Mais une petite tigresse ne doit pas s’occuper seule de la cuisinière. Avec Maman à ses côtés, elle apprend à aider sans danger et savoure un bon bol de soupe.",
+          "retailer_summary": "Tigri a faim et a une idée : réchauffer toute seule la soupe de la veille. Mais la cuisine peut être dangereuse pour une petite tigresse, et cuisiner demande la présence d'un adulte. Avec maman tout près, Tigri apprend à aider sans danger et partage un bon bol de soupe. Un album tout en douceur pour les enfants de 4 à 6 ans sur la sécurité en cuisine et le fait de demander l'aide d'un adulte.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254627",
+          "apple_status": "available",
+          "cover": "assets/covers/cooking-fr.jpg",
+          "cover_webp": "assets/covers/cooking-fr.webp"
+        },
+        "es": {
+          "title": "Tilly cocina",
+          "subtitle": "Por qué los pequeños tigres necesitan a un adulto en la cocina",
+          "summary": "Cuando Tilly tiene hambre, encuentra en el refrigerador la sopa de la cena anterior. Pero una tigrita no debe usar la estufa sola. Con mamá a su lado, aprende a ayudar con cuidado y disfruta de un rico plato de sopa.",
+          "retailer_summary": "Tilly tiene hambre y una idea: calentar sola la sopa del día anterior. Pero la cocina puede ser peligrosa para una tigrita, y cocinar necesita la ayuda de un adulto. Con mamá muy cerca, Tilly aprende a ayudar con cuidado y comparten juntos un plato de sopa calentita. Un álbum tierno para niños de 4 a 6 años sobre la seguridad en la cocina y pedir ayuda a un adulto.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251857",
+          "apple_status": "available",
+          "cover": "assets/covers/cooking-es.jpg",
+          "cover_webp": "assets/covers/cooking-es.webp"
+        },
+        "da": {
+          "title": "Tilly laver mad",
+          "subtitle": "Hvorfor små tigere har brug for en voksen i køkkenet",
+          "summary": "Da Tilly bliver sulten, finder hun gårsdagens suppe i køleskabet. Men en lille tiger skal ikke selv passe komfuret. Med mor ved sin side lærer Tilly at hjælpe på en tryg måde og nyder en varm skål suppe.",
+          "retailer_summary": "Tilly er sulten og har en idé: at varme gårsdagens suppe op helt selv. Men køkkenet kan være farligt for en lille tiger, og man skal have en voksen med, når man laver mad. Med mor lige ved siden af lærer Tilly at hjælpe på en tryg måde og deler en varm skål suppe. En blid billedbog for børn på 4–6 år om sikkerhed i køkkenet og at bede en voksen om hjælp.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835252731",
+          "apple_status": "available",
+          "cover": "assets/covers/cooking-da.jpg",
+          "cover_webp": "assets/covers/cooking-da.webp"
+        },
+        "zh": {
+          "title": "花花做饭啦",
+          "subtitle": "小老虎做饭时，需要大人陪伴",
+          "summary": "花花饿了，在冰箱里找到了昨天晚餐剩下的汤。可是小老虎不能一个人使用炉子。在妈妈陪伴下，花花学会了怎样安全地帮忙，还和妈妈一起喝了一碗热汤。",
+          "retailer_summary": "花花肚子饿了，想到了一个主意——自己热一热昨天的汤。可厨房对小老虎来说很危险，做饭需要有大人在旁。有妈妈守在身边，花花学会了安全地帮忙，还一起喝了一碗热汤。一本适合 4–6 岁孩子的温柔绘本，讲述厨房安全和向大人求助。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "本·赖德 著绘",
+          "apple": "https://books.apple.com/us/book/id6835256456",
+          "apple_status": "available",
+          "cover": "assets/covers/cooking-zh.jpg",
+          "cover_webp": "assets/covers/cooking-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃんのおりょうり",
+          "subtitle": "台所では、大人と一緒に料理をしようね",
+          "summary": "おなかがすいたトラちゃんは、冷蔵庫で昨日のスープを見つけました。でも、コンロを一人で使うのは危ないこと。お母さんと一緒に安全にお手伝いをして、温かいスープをいただきます。",
+          "retailer_summary": "おなかがすいたトラちゃんは、きのうのスープを自分であたためようとします。でも、台所は小さなトラにとってあぶない場所。料理には大人が必要です。お母さんがそばにいてくれて、トラちゃんは安全なお手伝いを学び、いっしょにあたたかいスープをいただきます。4〜6さいの子ども向けの、台所の安全と、大人にたすけをもとめることを描いたやさしい絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "ベン・ライダー さく・え",
+          "apple": "https://books.apple.com/jp/book/id6833446946",
+          "apple_status": "available",
+          "cover": "assets/covers/cooking-ja.jpg",
+          "cover_webp": "assets/covers/cooking-ja.webp"
+        },
+        "vi": {
+          "title": "Tí nấu ăn",
+          "subtitle": "Vì sao hổ con cần người lớn trong bếp",
+          "summary": "Khi đói bụng, Tí tìm thấy nồi súp còn lại từ bữa tối hôm qua trong tủ lạnh. Nhưng hổ con không nên tự dùng bếp một mình. Có mẹ ở bên, Tí học cách giúp mẹ thật an toàn rồi cùng mẹ thưởng thức bát súp ấm.",
+          "retailer_summary": "Tí đói bụng và nảy ra ý định — tự hâm nóng bát súp của hôm qua. Nhưng nhà bếp có thể nguy hiểm với một chú hổ con, và nấu ăn cần có người lớn. Với mẹ ở bên, Tí học cách giúp đỡ an toàn và cùng mẹ thưởng thức bát súp nóng. Một cuốn sách tranh dịu dàng cho trẻ 4–6 tuổi về an toàn trong bếp và việc nhờ người lớn giúp đỡ.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/cooking-vi.jpg",
+          "cover_webp": "assets/covers/cooking-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "09",
+      "number": 9,
+      "folder": "09-beach",
+      "slug": "beach",
+      "video_ids": [
+        "fkYRw22PCSw"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly at the beach",
+          "subtitle": "Ask first and stay close on a sunny day at the seaside",
+          "summary": "Tilly and Pippa are eager to reach the sparkling sea, but first they learn to ask their grown-ups and stay together. With their parents close by, they paddle in the shallows, wait safely when their ball rolls away, and discover a tiny crab beside the blanket. A gentle beach story about listening, asking for help, and enjoying the water together.",
+          "retailer_summary": "Tilly and Pippa can’t wait to splash in the sparkling sea, but first they learn to ask their grown-ups and stay together. With their parents close by, they paddle in the shallows, wait safely when their ball rolls away, and make a tiny new friend on the sand. A sunny picture book for children ages 4–6 about listening, asking first, and staying safe at the beach.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832644035",
+          "apple_status": "available",
+          "cover": "assets/covers/beach-en.jpg",
+          "cover_webp": "assets/covers/beach-en.webp"
+        },
+        "fr": {
+          "title": "Tigri à la plage",
+          "subtitle": "Demander la permission et rester près des siens au bord de la mer",
+          "summary": "Tigri et Pippa ont hâte de voir la mer scintillante, mais ils apprennent d’abord à demander la permission et à rester avec les adultes. Tout près de leurs parents, ils pataugent dans l’eau peu profonde, attendent sans danger quand leur ballon s’éloigne et découvrent un minuscule crabe près de la couverture. Une douce histoire de plage sur l’écoute, l’entraide et les plaisirs partagés.",
+          "retailer_summary": "Tigri et Pippa ont hâte de patauger dans la mer scintillante, mais ils apprennent d'abord à demander la permission et à rester ensemble. Tout près de leurs parents, ils barbotent dans l'eau peu profonde, attendent sagement quand leur ballon s'éloigne et se font un minuscule ami sur le sable. Un album ensoleillé pour les enfants de 4 à 6 ans sur l'écoute, la permission et la sécurité à la plage.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254803",
+          "apple_status": "available",
+          "cover": "assets/covers/beach-fr.jpg",
+          "cover_webp": "assets/covers/beach-fr.webp"
+        },
+        "es": {
+          "title": "Tilly en la playa",
+          "subtitle": "Pedir permiso y quedarse cerca en un día soleado de playa",
+          "summary": "Tilly y Pippa tienen muchas ganas de llegar al mar brillante, pero primero aprenden a pedir permiso y a quedarse cerca de los adultos. Con sus padres al lado, chapotean en el agua bajita, esperan seguros cuando el viento empuja su pelota y descubren un cangrejito junto a la manta. Una tierna historia de playa sobre escuchar, pedir ayuda y disfrutar juntos.",
+          "retailer_summary": "Tilly y Pippa están deseando chapotear en el mar brillante, pero primero aprenden a pedir permiso y a quedarse juntos. Con sus padres cerca, chapotean en el agua bajita, esperan seguros cuando su pelota rueda lejos y hacen un amiguito muy pequeño en la arena. Un álbum soleado para niños de 4 a 6 años sobre escuchar, pedir permiso y estar seguros en la playa.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Escrito e ilustrado por Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251393",
+          "apple_status": "available",
+          "cover": "assets/covers/beach-es.jpg",
+          "cover_webp": "assets/covers/beach-es.webp"
+        },
+        "da": {
+          "title": "Tilly på stranden",
+          "subtitle": "Spørg først og bliv tæt på en solrig dag ved stranden",
+          "summary": "Tilly og Pippa glæder sig til at komme hen til det glitrende hav, men først lærer de at spørge de voksne og blive hos dem. Med mor og far lige ved siden af sopper de på det lave vand, venter trygt, da bolden triller væk, og får øje på en lille krabbe ved tæppet. En blid strandhistorie om at lytte, bede om hjælp og nyde dagen sammen.",
+          "retailer_summary": "Tilly og Pippa glæder sig til at plaske i det glitrende hav, men først lærer de at spørge de voksne og holde sammen. Med mor og far lige ved siden af vader de i det lave vand, venter trygt, da bolden triller væk, og får en lille ny ven på sandet. En solrig billedbog for børn på 4–6 år om at lytte, spørge først og være sikker på stranden.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835253177",
+          "apple_status": "available",
+          "cover": "assets/covers/beach-da.jpg",
+          "cover_webp": "assets/covers/beach-da.webp"
+        },
+        "zh": {
+          "title": "花花去海边",
+          "subtitle": "先问大人，在海边和大家在一起",
+          "summary": "花花和团团很想去看闪闪发亮的大海，不过他们先学会了要问大人，并一直和大人待在一起。在爸爸妈妈身边，他们在浅水里玩耍；沙滩球被风吹走时，他们安全地等着；还在毯子旁发现了一只小螃蟹。这是一个温柔的海边故事，讲述倾听、求助和一起享受快乐时光。",
+          "retailer_summary": "花花和团团迫不及待想跳进闪闪发亮的大海，不过他们先学会了要问一问大人，并和大家待在一起。在爸爸妈妈身边，他们在浅水里嬉水；沙滩球被风吹走时，他们安全地等着；还在沙子上交到了一个小小的新朋友。一本适合 4–6 岁孩子的晴朗绘本，讲述倾听、先问一问和海边的安全。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "本·赖德 著绘",
+          "apple": "https://books.apple.com/us/book/id6835256287",
+          "apple_status": "available",
+          "cover": "assets/covers/beach-zh.jpg",
+          "cover_webp": "assets/covers/beach-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃん、うみへいく",
+          "subtitle": "うみでは、大人にきいて、そばをはなれないで",
+          "summary": "トラちゃんとパンくんは、きらきらひかるうみへいきたくてたまりません。でもそのまえに、おとなにきいて、そばにいることをおぼえます。おとうさんとおかあさんといっしょにあさいところであそび、ボールがころがってもあんぜんにまち、シートのそばでちいさなカニをみつけます。おはなしをきいて、たすけをよび、みんなでたのしむ、やさしいうみべのおはなしです。",
+          "retailer_summary": "トラちゃんとパンくんは、きらきら光る海へ早く行きたくてたまりません。でも、その前に、大人にきいて、いっしょにいることを学びます。お父さんとお母さんのそばで、二人は浅いところであそび、ボールが風でとんだときは安全に待ち、すなの上で小さな友だちにも出会います。4〜6さいの子ども向けの、話をきくこと、先にたずねること、海での安全を描いた絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "ベン・ライダー さく・え",
+          "apple": "https://books.apple.com/jp/book/id6833448765",
+          "apple_status": "available",
+          "cover": "assets/covers/beach-ja.jpg",
+          "cover_webp": "assets/covers/beach-ja.webp"
+        },
+        "vi": {
+          "title": "Tí đi biển",
+          "subtitle": "Hỏi trước và ở gần nhau trong một ngày nắng ở biển",
+          "summary": "Tí và Bông háo hức muốn ra ngắm biển lấp lánh, nhưng trước tiên hai bạn học cách hỏi người lớn và luôn ở bên bố mẹ. Cả nhà cùng chơi ở chỗ nước nông; khi quả bóng lăn đi, hai bạn đứng chờ an toàn; rồi cả hai phát hiện một chú cua bé xíu cạnh tấm thảm. Một câu chuyện dịu dàng về lắng nghe, nhờ giúp đỡ và vui chơi bên nhau.",
+          "retailer_summary": "Tí và Bông háo hức muốn ùa xuống làn nước biển lấp lánh, nhưng trước tiên hai bạn học cách hỏi người lớn và ở bên nhau. Với bố mẹ ở gần, hai bạn chơi ở chỗ nước nông, chờ đợi an toàn khi quả bóng lăn đi, và kết bạn với một người bạn tí hon trên cát. Một cuốn sách tranh rạng rỡ cho trẻ 4–6 tuổi về việc lắng nghe, hỏi trước và an toàn ở bãi biển.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/beach-vi.jpg",
+          "cover_webp": "assets/covers/beach-vi.webp"
+        }
+      }
+    },
+    {
+      "id": "10",
+      "number": 10,
+      "folder": "10-forrest",
+      "slug": "forest",
+      "video_ids": [
+        "EAabkUADoj0",
+        "f3Vqk4Rt9o8"
+      ],
+      "kindle": "https://www.amazon.com/dp/B0HQG173TJ",
+      "editions": {
+        "en": {
+          "title": "Tilly and Pippa in the forest",
+          "subtitle": "Berries, mushrooms, and staying on the forest path",
+          "summary": "Tilly and Pippa set off with their family to explore a sunny forest. Along the trail, they discover bright berries, curious mushrooms, and a fluttering blue butterfly. With gentle reminders from their parents, the children learn to leave unknown plants and medicines alone, stay together, and enjoy the wonders of the woods.",
+          "retailer_summary": "Tilly and Pippa set off with their family for a picnic and a walk through a sunny forest. Along the trail they find bright berries, curious mushrooms, and a fluttering blue butterfly—and gentle reminders to leave unknown plants and medicines alone. A gentle picture book for children ages 4–6 about nature, staying on the path, and exploring the woods together.",
+          "series": "Tilly the Tiger",
+          "author": "Ben Ryder",
+          "credit": "Written and illustrated by Ben Ryder",
+          "apple": "https://books.apple.com/us/book/id6832646913",
+          "apple_status": "available",
+          "cover": "assets/covers/forest-en.jpg",
+          "cover_webp": "assets/covers/forest-en.webp"
+        },
+        "fr": {
+          "title": "Tigri et Pippa dans la forêt",
+          "subtitle": "Des baies, des champignons et rester sur le sentier",
+          "summary": "Tigri et Pippa partent explorer une forêt ensoleillée avec leur famille. Au fil du sentier, ils découvrent des baies colorées, de curieux champignons et un papillon bleu. Grâce aux conseils de leurs parents, les enfants apprennent à ne pas toucher aux plantes ni aux médicaments inconnus, à rester ensemble et à profiter des merveilles de la forêt.",
+          "retailer_summary": "Tigri et Pippa partent avec leur famille pour un pique-nique et une promenade dans une forêt ensoleillée. Au fil du sentier, ils trouvent des baies colorées, de curieux champignons et un papillon bleu, et découvrent, grâce aux conseils de leurs parents, qu'il faut laisser tranquilles les plantes et les médicaments inconnus. Un album tout en douceur pour les enfants de 4 à 6 ans sur la nature, rester sur le sentier et explorer les bois ensemble.",
+          "series": "Tigri la tigresse",
+          "author": "Ben Ryder",
+          "credit": "Écrit et illustré par Ben Ryder",
+          "apple": "https://books.apple.com/fr/book/id6835254885",
+          "apple_status": "available",
+          "cover": "assets/covers/forest-fr.jpg",
+          "cover_webp": "assets/covers/forest-fr.webp"
+        },
+        "es": {
+          "title": "Tilly y Pippa en el bosque",
+          "subtitle": "Bayas, setas y quedarse en el sendero del bosque",
+          "summary": "Tilly y Pippa salen con su familia a explorar un bosque soleado. Por el camino descubren bayas de colores, unas setas curiosas y una mariposa azul. Con los consejos tranquilos de sus padres, aprenden a no tocar plantas ni medicinas desconocidas, a permanecer juntos y a disfrutar de las maravillas del bosque.",
+          "retailer_summary": "Tilly y Pippa salen con su familia a hacer un pícnic y pasear por un bosque soleado. Por el sendero encuentran bayas brillantes, setas curiosas y una mariposa azul, y aprenden, con los consejos de sus padres, a dejar en paz las plantas y las medicinas desconocidas. Un álbum tierno para niños de 4 a 6 años sobre la naturaleza, quedarse en el sendero y explorar el bosque juntos.",
+          "series": "Tilly la tigresa",
+          "author": "Ben Ryder",
+          "credit": "Escrito e ilustrado por Ben Ryder",
+          "apple": "https://books.apple.com/es/book/id6835251436",
+          "apple_status": "available",
+          "cover": "assets/covers/forest-es.jpg",
+          "cover_webp": "assets/covers/forest-es.webp"
+        },
+        "da": {
+          "title": "Tilly og Pippa i skoven",
+          "subtitle": "Bær, svampe og at blive på skovstien",
+          "summary": "Tilly og Pippa tager med familien på opdagelse i en solrig skov. På stien finder de farverige bær, spændende svampe og en blå sommerfugl. Med rolige råd fra mor og far lærer børnene at lade ukendte planter og medicin være, holde sammen og nyde skovens små vidundere.",
+          "retailer_summary": "Tilly og Pippa tager med familien på picnic og en tur gennem en solrig skov. På stien finder de farverige bær, spændende svampe og en blå sommerfugl, og får rolige påmindelser om at lade ukendte planter og medicin være. En blid billedbog for børn på 4–6 år om naturen, at blive på stien og at udforske skoven sammen.",
+          "series": "Tilly tigeren",
+          "author": "Ben Ryder",
+          "credit": "Skrevet og illustreret af Ben Ryder",
+          "apple": "https://books.apple.com/dk/book/id6835252926",
+          "apple_status": "available",
+          "cover": "assets/covers/forest-da.jpg",
+          "cover_webp": "assets/covers/forest-da.webp"
+        },
+        "zh": {
+          "title": "花花和团团去森林",
+          "subtitle": "浆果、蘑菇，还有森林里的小路",
+          "summary": "花花和团团跟着家人去阳光明媚的森林探险。沿着小路，他们看见了鲜艳的浆果、长在倒木上的蘑菇，还有一只蓝蝴蝶。在爸爸妈妈温柔的提醒下，孩子们学会不碰不认识的植物和药物，和家人待在一起，安心地发现森林里的美好。",
+          "retailer_summary": "花花和团团跟着家人出发，去阳光明媚的森林野餐和散步。沿着小路，他们发现了鲜艳的浆果、奇怪的蘑菇和一只飞舞的蓝蝴蝶——也记住了大人温柔的提醒：不认识的植物和药物都不要碰。一本适合 4–6 岁孩子的温柔绘本，讲述大自然、走在小路上和一起探索森林。",
+          "series": "花花小老虎",
+          "author": "本·赖德",
+          "credit": "本·赖德 著绘",
+          "apple": "https://books.apple.com/us/book/id6835256496",
+          "apple_status": "available",
+          "cover": "assets/covers/forest-zh.jpg",
+          "cover_webp": "assets/covers/forest-zh.webp"
+        },
+        "ja": {
+          "title": "トラちゃんとパンくん、もりへいく",
+          "subtitle": "きのみときのこ、もりの道をあるこう",
+          "summary": "トラちゃんとパンくんは、かぞくといっしょにもりをたんけんします。みちのそばには、あざやかなみや、きのこ、あおいちょうちょがいました。おとうさんとおかあさんにおしえてもらい、しらないものにはさわらず、みんなといっしょに、もりのすてきなところをたのしみます。",
+          "retailer_summary": "トラちゃんとパンくんは、家族といっしょに、日のひかりあふれる森へピクニックに出かけます。小道にそって、色あざやかなきのみ、ふしぎなきのこ、青いチョウを見つけます。お父さんとお母さんのやさしいおしえで、知らない植物やくすりには手を出さないこと、いっしょにいることを学びます。4〜6さいの子ども向けの、自然と、道をはずれないこと、森をいっしょにたんけんすることを描いた絵本です。",
+          "series": "トラちゃん",
+          "author": "ベン・ライダー",
+          "credit": "ベン・ライダー さく・え",
+          "apple": "https://books.apple.com/jp/book/id6833451475",
+          "apple_status": "available",
+          "cover": "assets/covers/forest-ja.jpg",
+          "cover_webp": "assets/covers/forest-ja.webp"
+        },
+        "vi": {
+          "title": "Tí và Bông vào rừng",
+          "subtitle": "Quả mọng, nấm và việc đi đúng đường mòn trong rừng",
+          "summary": "Tí và Bông cùng gia đình khám phá khu rừng đầy nắng. Trên đường mòn, hai bạn nhìn thấy những quả mọng sặc sỡ, nấm lạ và một chú bướm xanh. Nhờ lời nhắc dịu dàng của bố mẹ, hai bạn biết không chạm vào cây cỏ hay thuốc không rõ nguồn gốc, luôn ở bên gia đình và vui vẻ khám phá thiên nhiên.",
+          "retailer_summary": "Tí và Bông cùng gia đình lên đường đi dã ngoại và đi dạo trong khu rừng đầy nắng. Dọc đường mòn, hai bạn tìm thấy những quả mọng sặc sỡ, những cây nấm lạ và một chú bướm xanh — cùng những lời nhắc dịu dàng hãy để yên cây cỏ và thuốc không rõ nguồn gốc. Một cuốn sách tranh dịu dàng cho trẻ 4–6 tuổi về thiên nhiên, đi đúng đường mòn và cùng nhau khám phá rừng.",
+          "series": "Cô hổ Tí",
+          "author": "Ben Ryder",
+          "credit": "Viết và minh họa bởi Ben Ryder",
+          "apple": null,
+          "apple_status": "not_on_sale",
+          "cover": "assets/covers/forest-vi.jpg",
+          "cover_webp": "assets/covers/forest-vi.webp"
+        }
+      }
+    }
+  ],
+  "previews": [
+    {
+      "key": "inside-dentist",
+      "folder": "01-dentist",
+      "page": 4,
+      "side": "right",
+      "texts": {
+        "en": [
+          "At the dentist, they sat in the waiting room.",
+          "Tilly looked at the little tooth poster. Her paws squeezed together.",
+          "“I’m still nervous,” she said."
+        ],
+        "fr": [
+          "Chez le dentiste, ils s’assirent dans la salle d’attente.",
+          "Tigri regarda l’affiche avec des dents. Ses pattes se serrèrent.",
+          "« Je suis encore inquiète », dit-elle."
+        ],
+        "es": [
+          "En la consulta, se sentaron en la sala de espera.",
+          "Tilly miró el pequeño dibujo de un diente. Apretó las patitas.",
+          "«Todavía estoy nerviosa», dijo."
+        ],
+        "da": [
+          "De satte sig i venteværelset.",
+          "Tilly kiggede på en lille plakat med en tand. Hun knugede poterne.",
+          "“Jeg er stadig nervøs,” sagde hun."
+        ],
+        "zh": [
+          "<ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>医<rt>yī</rt></ruby><ruby>诊<rt>zhěn</rt></ruby><ruby>所<rt>suǒ</rt></ruby>，<ruby>她<rt>tā</rt></ruby><ruby>们<rt>men</rt></ruby><ruby>坐<rt>zuò</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>候<rt>hòu</rt></ruby><ruby>诊<rt>zhěn</rt></ruby><ruby>室<rt>shì</rt></ruby><ruby>里<rt>lǐ</rt></ruby>。",
+          "<ruby>花<rt>huā</rt></ruby><ruby>花<rt>huā</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>着<rt>zhe</rt></ruby><ruby>墙<rt>qiáng</rt></ruby><ruby>上<rt>shàng</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>齿<rt>chǐ</rt></ruby><ruby>海<rt>hǎi</rt></ruby><ruby>报<rt>bào</rt></ruby>，<ruby>紧<rt>jǐn</rt></ruby><ruby>紧<rt>jǐn</rt></ruby><ruby>握<rt>wò</rt></ruby><ruby>住<rt>zhù</rt></ruby><ruby>两<rt>liǎng</rt></ruby><ruby>只<rt>zhī</rt></ruby><ruby>爪<rt>zhuǎ</rt></ruby><ruby>子<rt>zi</rt></ruby>。",
+          "“<ruby>我<rt>wǒ</rt></ruby><ruby>还<rt>hái</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>点<rt>diǎn</rt></ruby><ruby>紧<rt>jǐn</rt></ruby><ruby>张<rt>zhāng</rt></ruby>。”<ruby>她<rt>tā</rt></ruby><ruby>说<rt>shuō</rt></ruby>。"
+        ],
+        "ja": [
+          "<ruby>歯医者<rt>はいしゃ</rt></ruby>さんに<ruby>着<rt>つ</rt></ruby>くと、ふたりは<ruby>待合室<rt>まちあいしつ</rt></ruby>にすわりました。",
+          "トラちゃんは<ruby>歯<rt>は</rt></ruby>のポスターを<ruby>見<rt>み</rt></ruby>て、<ruby>前足<rt>まえあし</rt></ruby>をぎゅっとにぎります。",
+          "「まだドキドキするよ」と<ruby>言<rt>い</rt></ruby>いました。"
+        ],
+        "vi": [
+          "Đến phòng khám, hai bạn ngồi trong phòng chờ.",
+          "Tí nhìn tấm áp-phích nhỏ có hình chiếc răng. Hai bàn chân cô bé siết lại.",
+          "“Mình vẫn hơi lo,” Tí nói."
+        ]
+      }
+    },
+    {
+      "key": "inside-traffic",
+      "folder": "05-traffic",
+      "page": 6,
+      "side": "right",
+      "texts": {
+        "en": [
+          "Then Tilly spotted a bright toy shop across the street.",
+          "In the window, a little tiger doll wore a blue hat.",
+          "“Look, Mum! I want to see it!” Tilly cried."
+        ],
+        "fr": [
+          "Soudain, Tigri aperçut un magasin de jouets coloré de l’autre côté de la rue.",
+          "Dans la vitrine, une petite poupée tigre portait un chapeau bleu.",
+          "« Regarde, Maman ! Je veux la voir ! » s’écria Tigri."
+        ],
+        "es": [
+          "Entonces Tilly vio una colorida juguetería al otro lado de la calle.",
+          "En el escaparate había un pequeño tigre de juguete con un sombrero azul.",
+          "«¡Mira, Mamá! ¡Quiero verlo!», exclamó Tilly."
+        ],
+        "da": [
+          "Så fik Tilly øje på en spændende legetøjsbutik på den anden side af vejen.",
+          "I vinduet havde en lille tigerdokke en blå hat på.",
+          "”Se, mor! Jeg vil gerne hen og kigge!” råbte Tilly."
+        ],
+        "zh": [
+          "<ruby>这<rt>zhè</rt></ruby><ruby>时<rt>shí</rt></ruby>，<ruby>花<rt>huā</rt></ruby><ruby>花<rt>huā</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>见<rt>jiàn</rt></ruby><ruby>街<rt>jiē</rt></ruby><ruby>道<rt>dào</rt></ruby><ruby>对<rt>duì</rt></ruby><ruby>面<rt>miàn</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>色<rt>sè</rt></ruby><ruby>彩<rt>cǎi</rt></ruby><ruby>鲜<rt>xiān</rt></ruby><ruby>艳<rt>yàn</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>玩<rt>wán</rt></ruby><ruby>具<rt>jù</rt></ruby><ruby>店<rt>diàn</rt></ruby>。",
+          "<ruby>橱<rt>chú</rt></ruby><ruby>窗<rt>chuāng</rt></ruby><ruby>里<rt>lǐ</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>只<rt>zhī</rt></ruby><ruby>戴<rt>dài</rt></ruby><ruby>着<rt>zhe</rt></ruby><ruby>蓝<rt>lán</rt></ruby><ruby>帽<rt>mào</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>虎<rt>hǔ</rt></ruby><ruby>玩<rt>wán</rt></ruby><ruby>偶<rt>ǒu</rt></ruby>。",
+          "“<ruby>妈<rt>mā</rt></ruby><ruby>妈<rt>ma</rt></ruby>，<ruby>快<rt>kuài</rt></ruby><ruby>看<rt>kàn</rt></ruby>！<ruby>我<rt>wǒ</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>看<rt>kan</rt></ruby>！”<ruby>花<rt>huā</rt></ruby><ruby>花<rt>huā</rt></ruby><ruby>喊<rt>hǎn</rt></ruby><ruby>道<rt>dào</rt></ruby>。"
+        ],
+        "ja": [
+          "そのとき、トラちゃんは<ruby>道<rt>みち</rt></ruby>の<ruby>向<rt>む</rt></ruby>こうにカラフルなおもちゃ<ruby>屋<rt>や</rt></ruby>さんを<ruby>見<rt>み</rt></ruby>つけました。",
+          "<ruby>窓<rt>まど</rt></ruby>には、<ruby>青<rt>あお</rt></ruby>い<ruby>帽<rt>ぼう</rt></ruby><ruby>子<rt>こ</rt></ruby>をかぶった<ruby>小<rt>ちい</rt></ruby>さなトラのお<ruby>人形<rt>にんぎょう</rt></ruby>。",
+          "「<ruby>見<rt>み</rt></ruby>て、お<ruby>母<rt>かあ</rt></ruby>さん！<ruby>近<rt>ちか</rt></ruby>くで<ruby>見<rt>み</rt></ruby>たいな！」トラちゃんは<ruby>声<rt>こえ</rt></ruby>をあげました。"
+        ],
+        "vi": [
+          "Bỗng Tí nhìn thấy một cửa hàng đồ chơi sáng rực ở bên kia đường.",
+          "Trong cửa sổ có một chú hổ đồ chơi đội chiếc mũ xanh dương.",
+          "“Mẹ nhìn kìa! Con muốn sang xem!” Tí reo lên."
+        ]
+      }
+    },
+    {
+      "key": "inside-playground",
+      "folder": "07-playground",
+      "page": 3,
+      "side": "left",
+      "texts": {
+        "en": [
+          "A young crocodile hurried past the sandpit, looking the other way.",
+          "He didn’t see the castle. One foot came down right on a tower, and the sand towers crumbled.",
+          "The crocodile stopped. His eyes grew wide. Then he ran off without a word."
+        ],
+        "fr": [
+          "Un jeune crocodile passa vite devant le bac à sable sans regarder où il allait.",
+          "Il ne vit pas le château et posa le pied en plein sur une tour. Les tours de sable s’écroulèrent.",
+          "Le crocodile s’arrêta, les yeux écarquillés. Puis il partit en courant sans un mot. Pippa regarda le château cassé."
+        ],
+        "es": [
+          "Un cocodrilo pequeño pasó corriendo junto al arenero, mirando hacia otro lado.",
+          "No vio el castillo y, sin querer, pisó una de las torres. Las torres de arena se derrumbaron.",
+          "El cocodrilo se detuvo, con los ojos muy abiertos. Luego salió corriendo sin decir nada. Pippa miró el castillo roto."
+        ],
+        "da": [
+          "En lille krokodille løb forbi sandkassen, mens han kiggede den anden vej.",
+          "Han så ikke slottet og kom til at træde på et af tårnene. Sandtårnene styrtede sammen.",
+          "Krokodillen standsede. Hans øjne blev store. Så løb han væk uden et ord. Pippa så på det ødelagte slot."
+        ],
+        "zh": [
+          "<ruby>一<rt>yì</rt></ruby><ruby>只<rt>zhī</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>鳄<rt>è</rt></ruby><ruby>鱼<rt>yú</rt></ruby><ruby>从<rt>cóng</rt></ruby><ruby>沙<rt>shā</rt></ruby><ruby>坑<rt>kēng</rt></ruby><ruby>旁<rt>páng</rt></ruby><ruby>边<rt>biān</rt></ruby><ruby>跑<rt>pǎo</rt></ruby><ruby>过<rt>guò</rt></ruby>，<ruby>眼<rt>yǎn</rt></ruby><ruby>睛<rt>jīng</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>着<rt>zhe</rt></ruby><ruby>别<rt>bié</rt></ruby><ruby>处<rt>chù</rt></ruby>。",
+          "<ruby>他<rt>tā</rt></ruby><ruby>没<rt>méi</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>见<rt>jiàn</rt></ruby><ruby>沙<rt>shā</rt></ruby><ruby>堡<rt>bǎo</rt></ruby>，<ruby>不<rt>bù</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>心<rt>xīn</rt></ruby><ruby>踩<rt>cǎi</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>座<rt>zuò</rt></ruby><ruby>塔<rt>tǎ</rt></ruby>。<ruby>沙<rt>shā</rt></ruby><ruby>塔<rt>tǎ</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>下<rt>xià</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>塌<rt>tā</rt></ruby><ruby>了<rt>le</rt></ruby>。",
+          "<ruby>小<rt>xiǎo</rt></ruby><ruby>鳄<rt>è</rt></ruby><ruby>鱼<rt>yú</rt></ruby><ruby>停<rt>tíng</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>下<rt>xià</rt></ruby><ruby>来<rt>lái</rt></ruby>，<ruby>瞪<rt>dèng</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>眼<rt>yǎn</rt></ruby><ruby>睛<rt>jīng</rt></ruby>。<ruby>接<rt>jiē</rt></ruby><ruby>着<rt>zhe</rt></ruby>，<ruby>他<rt>tā</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>声<rt>shēng</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>响<rt>xiǎng</rt></ruby><ruby>地<rt>dì</rt></ruby><ruby>跑<rt>pǎo</rt></ruby><ruby>开<rt>kāi</rt></ruby><ruby>了<rt>le</rt></ruby>。<ruby>团<rt>tuán</rt></ruby><ruby>团<rt>tuán</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>着<rt>zhe</rt></ruby><ruby>倒<rt>dào</rt></ruby><ruby>掉<rt>diào</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>沙<rt>shā</rt></ruby><ruby>堡<rt>bǎo</rt></ruby>。"
+        ],
+        "ja": [
+          "こどものワニが、よそをむいたまま、すなばのそばをいそいでとおりました。",
+          "おしろにきづかず、とうをふんでしまいました。すなのとうがくずれました。",
+          "ワニはぴたりととまり、めをまるくしました。それから、なにもいわずにはしっていってしまいました。パンくんは、こわれたおしろをみつめました。"
+        ],
+        "vi": [
+          "Một bạn cá sấu nhỏ chạy vội ngang qua bãi cát, mắt nhìn sang chỗ khác.",
+          "Bạn không nhìn thấy lâu đài, vô tình giẫm trúng một ngọn tháp. Những ngọn tháp cát đổ sụp.",
+          "Bạn khựng lại, mắt mở to. Rồi bạn chạy vụt đi, không nói lời nào. Bông nhìn tòa lâu đài bị vỡ."
+        ]
+      }
+    }
+  ]
+}

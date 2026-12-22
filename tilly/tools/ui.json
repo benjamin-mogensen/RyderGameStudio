@@ -1,0 +1,950 @@
+{
+  "en": {
+    "skip": "Skip to content",
+    "meta_title": "Tilly the Tiger | Gentle read-along picture books for ages 4 to 6",
+    "meta_description": "Ten gentle picture books for ages 4 to 6 about courage, friendship and big little days. Read on Apple Books and Kindle, or watch the free read-aloud videos on YouTube.",
+    "lang_menu": "Language",
+    "language_switch_aria": "Choose a language",
+    "nav_label": "Main",
+    "nav": {
+      "books": "Books",
+      "read": "Read aloud",
+      "friends": "The friends",
+      "grownups": "For grown-ups"
+    },
+    "brand_tagline": "Picture books, read aloud",
+    "hero_lede": "Everyday moments that feel big, told gently for ages 4 to 6.",
+    "hero_primary": "Browse the books",
+    "hero_secondary": "Watch a read-aloud",
+    "hero_facts": [
+      [
+        "10",
+        "picture books"
+      ],
+      [
+        "4-6",
+        "years old"
+      ],
+      [
+        "Free",
+        "read-along videos"
+      ]
+    ],
+    "stores_heading_apple": "On Apple Books",
+    "stores_note": "Nine English stories are on Apple Books now. Tilly and Pippa Go to the Dentist arrives in early February 2027.",
+    "stores_heading_kindle": "On Kindle",
+    "stores_note_kindle": "All ten English stories are on Kindle.",
+    "apple_badge_alt": "Get it on Apple Books",
+    "kindle_badge_alt": "Kindle",
+    "spotlight_meta": "Book 1 of 10",
+    "spotlight_apple": "Read on Apple Books",
+    "spotlight_kindle": "Read on Kindle",
+    "spotlight_kindle_note": "The Kindle link opens the ten-book English series.",
+    "spotlight_watch": "Watch the read-aloud",
+    "spotlight_watch_en": "Watch the read-aloud (English)",
+    "spotlight_apple_soon": "Apple Books: coming early February 2027",
+    "books_title": "More stories with Tilly and Pippa",
+    "books_lede": "First days, wobbly bikes, busy streets and cosy nights: one gentle story for every big little moment.",
+    "book_n": "Book {n}",
+    "book_cover_alt": "Cover of {title}",
+    "btn_apple": "Apple Books",
+    "btn_kindle": "Kindle",
+    "btn_watch": "Read-along video",
+    "aria_apple": "Open {title} on Apple Books",
+    "aria_kindle": "Open {title} on Kindle (series page)",
+    "aria_watch": "Watch the read-aloud of {title} on YouTube (English)",
+    "card_apple_soon": "Apple Books coming early February 2027",
+    "peek_title": "A peek inside",
+    "peek_lede": "One full-page watercolor scene on every page, with a clear space for young readers to follow the words.",
+    "peek_items": [
+      [
+        "Tilly and Pippa wait for the dentist.",
+        "Tilly and Pippa sitting side by side in the dentist's waiting room."
+      ],
+      [
+        "Tilly spots a toy shop across the street.",
+        "Tilly and her mum holding hands on the pavement, looking at a toy shop across the street."
+      ],
+      [
+        "The sandcastle at the playground.",
+        "Tilly and Pippa building a sandcastle while a crocodile child runs past."
+      ]
+    ],
+    "read_title": "Story time on YouTube",
+    "read_lede": "Every story is read aloud from start to finish, page by page, with the words on screen so early readers can follow along.",
+    "read_channel": "Visit the YouTube channel",
+    "read_watch": "Watch on YouTube",
+    "read_part1": "Part 1 of 2",
+    "read_part2": "Part 2 of 2",
+    "read_aria": "Watch {title} on YouTube",
+    "read_channel_card_title": "More story time",
+    "read_channel_card_text": "Every read-aloud, plus the two-part forest story, is on the Tilly the Tiger channel.",
+    "read_channel_card_btn": "Visit the channel",
+    "friends_title": "Meet Tilly and Pippa",
+    "friends_lede": "A curious little tiger and her kind panda friend, at the centre of ten gentle stories about growing up.",
+    "friend_tilly": "Tilly is a small tiger with big feelings. She wears a teal scarf for luck and tries her best, one brave step at a time.",
+    "friend_pippa": "Pippa is Tilly's panda friend: calm, kind and always close by when a day feels wobbly.",
+    "values_title": "Made for reading together",
+    "values": [
+      [
+        "Gentle lessons, never preachy",
+        "The courage, kindness or safety idea comes through what the friends choose to do."
+      ],
+      [
+        "Made to read aloud",
+        "Short sentences, one scene per page, and a read-along video for every story."
+      ],
+      [
+        "Warm watercolor pages",
+        "Twelve full-page illustrations in every book, painted in soft watercolors and gouache."
+      ]
+    ],
+    "faq_title": "Good to know",
+    "faq_lede": "A few answers for parents, carers and teachers.",
+    "faq": [
+      [
+        "What age are the books for?",
+        "Ages 4 to 6. The stories are written to be read aloud together, or followed along with the videos."
+      ],
+      [
+        "What is inside each book?",
+        "Twelve illustrated story pages, one scene per page, in a fixed-layout picture book for Apple Books or Kindle."
+      ],
+      [
+        "Where can I find the books?",
+        "All ten English stories are on Kindle. Nine English stories are on Apple Books now, with Tilly and Pippa Go to the Dentist arriving in early February 2027. Apple Books also has all ten stories in French, Spanish, Danish, Simplified Chinese and Japanese. The Vietnamese edition is not yet on sale."
+      ],
+      [
+        "Are there read-aloud videos?",
+        "Yes. Every story has a free video on the Tilly the Tiger YouTube channel. The videos are in English, page by page with the words on screen."
+      ]
+    ],
+    "langs_title": "Read Tilly in your language",
+    "langs_lede": "Each language has its own books, covers and page.",
+    "avail_apple_kindle": "Apple Books and Kindle",
+    "avail_apple": "Apple Books",
+    "avail_soon": "Not yet on sale",
+    "current_label": "Current page",
+    "close_title": "Start with a story",
+    "close_lede": "Ten gentle stories for ages 4 to 6, on Apple Books and Kindle, and read aloud on YouTube.",
+    "close_youtube": "Story time on YouTube",
+    "footer_blurb": "Picture books, read aloud.",
+    "footer_explore": "Explore",
+    "footer_languages": "Languages",
+    "footer_find": "Find the books",
+    "footer_credit": "Stories and illustrations by Ben Ryder",
+    "footer_copyright": "© 2026 Ben Ryder",
+    "footer_top": "Back to top",
+    "stores_title": "Where to find the books",
+    "hero_alt": "Tilly, Pippa and Tilly's mum picking berries on a sunny forest path.",
+    "friends_alt": "Tilly, Pippa and their family and friends gathered in a sunny forest clearing.",
+    "friend_tilly_name": "Tilly",
+    "friend_pippa_name": "Pippa"
+  },
+  "fr": {
+    "skip": "Aller au contenu",
+    "meta_title": "Tigri la tigresse | Des albums tendres à lire à voix haute, de 4 à 6 ans",
+    "meta_description": "Dix albums tendres pour les enfants de 4 à 6 ans sur le courage, l'amitié et les petits grands moments. À découvrir sur Apple Books et en lecture vidéo sur YouTube.",
+    "lang_menu": "Langue",
+    "language_switch_aria": "Choisir une langue",
+    "nav_label": "Principal",
+    "nav": {
+      "books": "Livres",
+      "read": "Lecture",
+      "friends": "Les amis",
+      "grownups": "Pour les grands"
+    },
+    "brand_tagline": "Des albums à lire à voix haute",
+    "hero_lede": "Les petits moments du quotidien qui paraissent si grands, racontés avec douceur.",
+    "hero_primary": "Découvrir les livres",
+    "hero_secondary": "Voir une lecture",
+    "hero_facts": [
+      [
+        "10",
+        "albums"
+      ],
+      [
+        "4 à 6",
+        "ans"
+      ],
+      [
+        "Gratuit",
+        "lectures vidéo"
+      ]
+    ],
+    "stores_heading_apple": "Sur Apple Books",
+    "stores_note": "Les dix histoires sont disponibles sur Apple Books en français.",
+    "apple_badge_alt": "Disponible sur Apple Books",
+    "spotlight_meta": "Livre 1 sur 10",
+    "spotlight_apple": "Lire sur Apple Books",
+    "spotlight_watch": "Voir la lecture",
+    "spotlight_watch_en": "Voir la lecture (en anglais)",
+    "books_title": "Neuf autres histoires avec Tigri et Pandi",
+    "books_lede": "Un premier jour, un vélo qui vacille, une rue animée, une nuit loin de chez soi : une histoire tout douce pour chaque grand petit moment.",
+    "book_n": "Livre {n}",
+    "book_cover_alt": "Couverture de {title}",
+    "btn_apple": "Apple Books",
+    "btn_watch": "Lecture vidéo",
+    "aria_apple": "Ouvrir {title} sur Apple Books",
+    "aria_watch": "Voir la lecture de {title} sur YouTube (en anglais)",
+    "peek_title": "Un aperçu",
+    "peek_lede": "Une scène aquarelle pleine page à chaque page, avec un espace clair pour que les jeunes lecteurs suivent les mots.",
+    "peek_items": [
+      [
+        "Tigri et Pandi attendent chez le dentiste.",
+        "Tigri et Pandi assis côte à côte dans la salle d'attente du dentiste."
+      ],
+      [
+        "Tigri aperçoit un magasin de jouets de l'autre côté de la rue.",
+        "Tigri et sa maman main dans la main sur le trottoir, regardant un magasin de jouets de l'autre côté de la rue."
+      ],
+      [
+        "Le château de sable à l'aire de jeux.",
+        "Tigri et Pandi construisent un château de sable pendant qu'un petit crocodile passe en courant."
+      ]
+    ],
+    "read_title": "L'heure du conte sur YouTube",
+    "read_lede": "Chaque histoire est lue à voix haute du début à la fin, page après page, avec les mots à l'écran pour que les jeunes lecteurs puissent suivre.",
+    "read_note": "Les vidéos de lecture sont en anglais.",
+    "read_channel": "Voir la chaîne YouTube",
+    "read_watch": "Regarder sur YouTube",
+    "read_part1": "Partie 1 sur 2",
+    "read_part2": "Partie 2 sur 2",
+    "read_aria": "Regarder {title} sur YouTube (en anglais)",
+    "read_channel_card_title": "Encore des histoires",
+    "read_channel_card_text": "Toutes les lectures, ainsi que l'histoire de la forêt en deux parties, sont sur la chaîne Tilly the Tiger.",
+    "read_channel_card_btn": "Voir la chaîne",
+    "friends_title": "Rencontrez Tigri et Pandi",
+    "friends_lede": "Une petite tigresse curieuse et sa gentille amie panda, au cœur de dix histoires tendres sur le fait de grandir.",
+    "friend_tilly": "Tigri est une petite tigresse aux grands sentiments. Elle porte son écharpe turquoise porte-bonheur et essaie de son mieux, un petit pas courageux après l'autre.",
+    "friend_pippa": "Pandi est l'amie panda de Tigri : calme, douce et toujours tout près quand une journée semble un peu bancale.",
+    "values_title": "À lire ensemble",
+    "values": [
+      [
+        "Des leçons tout en douceur",
+        "Le courage, la gentillesse ou la prudence se lisent dans ce que les amis choisissent de faire."
+      ],
+      [
+        "Pensé pour la lecture à voix haute",
+        "Des phrases courtes, une scène par page et une vidéo de lecture pour chaque histoire."
+      ],
+      [
+        "De tendres aquarelles",
+        "Douze illustrations pleine page dans chaque livre, peintes à l'aquarelle et à la gouache."
+      ]
+    ],
+    "faq_title": "Bon à savoir",
+    "faq_lede": "Quelques réponses pour les parents, les proches et les enseignants.",
+    "faq": [
+      [
+        "Pour quel âge ?",
+        "De 4 à 6 ans. Les histoires sont faites pour être lues à voix haute ensemble, ou suivies avec les vidéos."
+      ],
+      [
+        "Que contient chaque livre ?",
+        "Douze pages d'histoire illustrées, une scène par page, dans un album à mise en page fixe pour Apple Books ou Kindle."
+      ],
+      [
+        "Où trouver les livres ?",
+        "Les dix histoires sont sur Apple Books en français. Les éditions anglaises sont aussi sur Kindle ; neuf titres anglais sont déjà sur Apple Books et le premier, Tilly and Pippa Go to the Dentist, y arrive début février 2027. L'édition vietnamienne n'est pas encore en vente."
+      ],
+      [
+        "Y a-t-il des lectures vidéo ?",
+        "Oui. Chaque histoire a une vidéo gratuite sur la chaîne YouTube Tilly the Tiger. Les vidéos sont en anglais, page après page, avec les mots à l'écran."
+      ]
+    ],
+    "langs_title": "Lire Tigri dans votre langue",
+    "langs_lede": "Chaque langue a ses livres, ses couvertures et sa page.",
+    "avail_apple_kindle": "Apple Books et Kindle",
+    "avail_apple": "Apple Books",
+    "avail_soon": "Pas encore en vente",
+    "current_label": "Vous êtes ici",
+    "close_title": "Commencez par une histoire",
+    "close_lede": "Dix histoires tendres pour les enfants de 4 à 6 ans, sur Apple Books et Kindle, et lues à voix haute sur YouTube.",
+    "close_youtube": "L'heure du conte sur YouTube",
+    "footer_blurb": "Des albums à lire à voix haute.",
+    "footer_explore": "Explorer",
+    "footer_languages": "Langues",
+    "footer_find": "Trouver les livres",
+    "footer_credit": "Histoires et illustrations de Ben Ryder",
+    "footer_copyright": "© 2026 Ben Ryder",
+    "footer_top": "Haut de page",
+    "stores_title": "Où trouver les livres",
+    "hero_alt": "Tigri, Pandi et la maman de Tigri cueillent des baies sur un sentier de forêt ensoleillé.",
+    "friends_alt": "Tigri, Pandi, leur famille et leurs amis réunis dans une clairière ensoleillée.",
+    "friend_tilly_name": "Tigri",
+    "friend_pippa_name": "Pandi"
+  },
+  "es": {
+    "skip": "Saltar al contenido",
+    "meta_title": "Tilly la tigresa | Cuentos ilustrados para leer en voz alta, de 4 a 6 años",
+    "meta_description": "Diez cuentos tranquilos para niños de 4 a 6 años sobre valentía, amistad y pequeños grandes días. En Apple Books y con lecturas en voz alta en YouTube.",
+    "lang_menu": "Idioma",
+    "language_switch_aria": "Elegir idioma",
+    "nav_label": "Principal",
+    "nav": {
+      "books": "Libros",
+      "read": "Lectura",
+      "friends": "Los amigos",
+      "grownups": "Para mayores"
+    },
+    "brand_tagline": "Cuentos para leer en voz alta",
+    "hero_lede": "Los pequeños momentos cotidianos que se sienten grandes, contados con ternura.",
+    "hero_primary": "Ver los libros",
+    "hero_secondary": "Ver una lectura",
+    "hero_facts": [
+      [
+        "10",
+        "cuentos"
+      ],
+      [
+        "4-6",
+        "años"
+      ],
+      [
+        "Gratis",
+        "vídeos de lectura"
+      ]
+    ],
+    "stores_heading_apple": "En Apple Books",
+    "stores_note": "Los diez cuentos están disponibles en Apple Books en español.",
+    "apple_badge_alt": "Disponible en Apple Books",
+    "spotlight_meta": "Libro 1 de 10",
+    "spotlight_apple": "Leer en Apple Books",
+    "spotlight_watch": "Ver la lectura",
+    "spotlight_watch_en": "Ver la lectura (en inglés)",
+    "books_title": "Nueve cuentos más con Tilly y Pippa",
+    "books_lede": "Un primer día, una bici que tiembla, una calle con mucho ruido, una noche fuera de casa: un cuento tranquilo para cada pequeño gran momento.",
+    "book_n": "Libro {n}",
+    "book_cover_alt": "Portada de {title}",
+    "btn_apple": "Apple Books",
+    "btn_watch": "Vídeo de lectura",
+    "aria_apple": "Abrir {title} en Apple Books",
+    "aria_watch": "Ver la lectura de {title} en YouTube (en inglés)",
+    "peek_title": "Un vistazo por dentro",
+    "peek_lede": "Una escena a todo color en cada página, con un espacio claro para que los primeros lectores sigan las palabras.",
+    "peek_items": [
+      [
+        "Tilly y Pippa esperan en la consulta del dentista.",
+        "Tilly y Pippa sentadas juntas en la sala de espera del dentista."
+      ],
+      [
+        "Tilly ve una juguetería al otro lado de la calle.",
+        "Tilly y su mamá de la mano en la acera, mirando una juguetería al otro lado de la calle."
+      ],
+      [
+        "El castillo de arena en el parque.",
+        "Tilly y Pippa construyen un castillo de arena mientras pasa corriendo un pequeño cocodrilo."
+      ]
+    ],
+    "read_title": "La hora del cuento en YouTube",
+    "read_lede": "Cada cuento se lee en voz alta de principio a fin, página a página, con las palabras en pantalla para que los primeros lectores puedan seguirlas.",
+    "read_note": "Los vídeos de lectura están en inglés.",
+    "read_channel": "Visitar el canal de YouTube",
+    "read_watch": "Ver en YouTube",
+    "read_part1": "Parte 1 de 2",
+    "read_part2": "Parte 2 de 2",
+    "read_aria": "Ver {title} en YouTube (en inglés)",
+    "read_channel_card_title": "Más cuentos",
+    "read_channel_card_text": "Todas las lecturas, además del cuento del bosque en dos partes, están en el canal Tilly the Tiger.",
+    "read_channel_card_btn": "Visitar el canal",
+    "friends_title": "Conoce a Tilly y Pippa",
+    "friends_lede": "Una pequeña tigresa curiosa y su amiga panda, protagonistas de diez cuentos tranquilos sobre crecer.",
+    "friend_tilly": "Tilly es una pequeña tigresa con sentimientos muy grandes. Lleva su bufanda turquesa de la suerte y lo intenta lo mejor que puede, paso a paso.",
+    "friend_pippa": "Pippa es la amiga panda de Tilly: tranquila, cariñosa y siempre cerca cuando el día se pone un poco difícil.",
+    "values_title": "Para leer juntos",
+    "values": [
+      [
+        "Lecciones con suavidad",
+        "El valor, la amabilidad o el cuidado se ven en lo que deciden hacer los amigos."
+      ],
+      [
+        "Pensados para leer en voz alta",
+        "Frases cortas, una escena por página y un vídeo de lectura para cada cuento."
+      ],
+      [
+        "Acuarelas cálidas",
+        "Doce ilustraciones a página completa en cada libro, pintadas con acuarela y gouache."
+      ]
+    ],
+    "faq_title": "Información útil",
+    "faq_lede": "Algunas respuestas para familias, cuidadores y docentes.",
+    "faq": [
+      [
+        "¿Para qué edad son?",
+        "De 4 a 6 años. Los cuentos están pensados para leerlos juntos en voz alta o seguir la lectura con los vídeos."
+      ],
+      [
+        "¿Qué hay dentro de cada libro?",
+        "Doce páginas de cuento ilustradas, una escena por página, en un libro de maquetación fija para Apple Books o Kindle."
+      ],
+      [
+        "¿Dónde puedo encontrarlos?",
+        "Los diez cuentos están en Apple Books en español. Las ediciones en inglés también están en Kindle; nueve títulos en inglés ya están en Apple Books y el primero, Tilly and Pippa Go to the Dentist, llega a principios de febrero de 2027. La edición en vietnamita aún no está a la venta."
+      ],
+      [
+        "¿Hay lecturas en vídeo?",
+        "Sí. Cada cuento tiene un vídeo gratuito en el canal de YouTube Tilly the Tiger. Los vídeos están en inglés, página a página y con las palabras en pantalla."
+      ]
+    ],
+    "langs_title": "Lee a Tilly en tu idioma",
+    "langs_lede": "Cada idioma tiene sus libros, sus portadas y su propia página.",
+    "avail_apple_kindle": "Apple Books y Kindle",
+    "avail_apple": "Apple Books",
+    "avail_soon": "Aún no a la venta",
+    "current_label": "Estás aquí",
+    "close_title": "Empieza por un cuento",
+    "close_lede": "Diez cuentos tranquilos para niños de 4 a 6 años, en Apple Books y Kindle, y leídos en voz alta en YouTube.",
+    "close_youtube": "La hora del cuento en YouTube",
+    "footer_blurb": "Cuentos ilustrados para leer en voz alta.",
+    "footer_explore": "Explorar",
+    "footer_languages": "Idiomas",
+    "footer_find": "Encontrar los libros",
+    "footer_credit": "Historias e ilustraciones de Ben Ryder",
+    "footer_copyright": "© 2026 Ben Ryder",
+    "footer_top": "Volver arriba",
+    "stores_title": "Dónde encontrar los libros",
+    "hero_alt": "Tilly, Pippa y la mamá de Tilly recogen bayas en un sendero soleado del bosque.",
+    "friends_alt": "Tilly, Pippa, su familia y sus amigos reunidos en un claro del bosque.",
+    "friend_tilly_name": "Tilly",
+    "friend_pippa_name": "Pippa"
+  },
+  "da": {
+    "skip": "Gå til indhold",
+    "meta_title": "Tilly tigeren | Rolige billedbøger til højtlæsning for 4-6-årige",
+    "meta_description": "Ti rolige billedbøger til børn på 4 til 6 år om mod, venskab og store små dage. På Apple Books og som oplæsning på YouTube.",
+    "lang_menu": "Sprog",
+    "language_switch_aria": "Vælg sprog",
+    "nav_label": "Hovedmenu",
+    "nav": {
+      "books": "Bøger",
+      "read": "Læs højt",
+      "friends": "Vennerne",
+      "grownups": "Til voksne"
+    },
+    "brand_tagline": "Billedbøger, læst højt",
+    "hero_lede": "Små hverdagsøjeblikke, der føles store, fortalt med ro og nærvær.",
+    "hero_primary": "Se bøgerne",
+    "hero_secondary": "Se en oplæsning",
+    "hero_facts": [
+      [
+        "10",
+        "billedbøger"
+      ],
+      [
+        "4-6",
+        "år"
+      ],
+      [
+        "Gratis",
+        "oplæsninger"
+      ]
+    ],
+    "stores_heading_apple": "På Apple Books",
+    "stores_note": "Alle ti historier findes på Apple Books på dansk.",
+    "apple_badge_alt": "Hent i Apple Books",
+    "spotlight_meta": "Bog 1 af 10",
+    "spotlight_apple": "Læs på Apple Books",
+    "spotlight_watch": "Se oplæsningen",
+    "spotlight_watch_en": "Se oplæsningen (engelsk)",
+    "books_title": "Ni historier mere med Tilly og Pippa",
+    "books_lede": "En første dag, en cykel der vakler, en travl gade, en nat væk hjemmefra: én rolig historie til hvert et stort lille øjeblik.",
+    "book_n": "Bog {n}",
+    "book_cover_alt": "Forside til {title}",
+    "btn_apple": "Apple Books",
+    "btn_watch": "Oplæsning",
+    "aria_apple": "Åbn {title} på Apple Books",
+    "aria_watch": "Se oplæsningen af {title} på YouTube (engelsk)",
+    "peek_title": "Kig indenfor",
+    "peek_lede": "Én akvarelscene på hver side, med plads til at følge ordene.",
+    "peek_items": [
+      [
+        "Tilly og Pippa venter hos tandlægen.",
+        "Tilly og Pippa sidder ved siden af hinanden i tandlægens venteværelse."
+      ],
+      [
+        "Tilly får øje på en legetøjsbutik på den anden side af vejen.",
+        "Tilly og hendes mor holder i hånd på fortovet og kigger på en legetøjsbutik på den anden side af vejen."
+      ],
+      [
+        "Sandslottet på legepladsen.",
+        "Tilly og Pippa bygger et sandslot, mens en lille krokodille løber forbi."
+      ]
+    ],
+    "read_title": "Historiehygge på YouTube",
+    "read_lede": "Hver historie læses højt fra start til slut, side for side, med ordene på skærmen, så de yngste læsere kan følge med.",
+    "read_note": "Oplæsningsvideoerne er på engelsk.",
+    "read_channel": "Besøg YouTube-kanalen",
+    "read_watch": "Se på YouTube",
+    "read_part1": "Del 1 af 2",
+    "read_part2": "Del 2 af 2",
+    "read_aria": "Se {title} på YouTube (engelsk)",
+    "read_channel_card_title": "Mere historiehygge",
+    "read_channel_card_text": "Alle oplæsninger, og skovhistorien i to dele, ligger på Tilly the Tiger-kanalen.",
+    "read_channel_card_btn": "Besøg kanalen",
+    "friends_title": "Mød Tilly og Pippa",
+    "friends_lede": "En nysgerrig lille tiger og hendes venlige pandaven, midt i ti rolige historier om at blive stor.",
+    "friend_tilly": "Tilly er en lille tiger med store følelser. Hun har sit turkise halstørklæde på og prøver sit bedste, ét modigt skridt ad gangen.",
+    "friend_pippa": "Pippa er Tillys veninde og panda: rolig, sød og altid lige i nærheden, når dagen føles lidt vakkelvorn.",
+    "values_title": "Skabt til at læse sammen",
+    "values": [
+      [
+        "Bløde budskaber",
+        "Mod, venlighed eller sikkerhed vises gennem det, vennerne vælger at gøre."
+      ],
+      [
+        "Skrevet til højtlæsning",
+        "Korte sætninger, én scene pr. side og en oplæsningsvideo til hver historie."
+      ],
+      [
+        "Varme akvareller",
+        "Tolv helsides illustrationer i hver bog, malet i akvarel og gouache."
+      ]
+    ],
+    "faq_title": "Godt at vide",
+    "faq_lede": "Et par svar til forældre, bedsteforældre og pædagoger.",
+    "faq": [
+      [
+        "Hvilken alder er bøgerne til?",
+        "4 til 6 år. Historierne er skrevet til at læse højt sammen eller følge med i via videoerne."
+      ],
+      [
+        "Hvad er der i hver bog?",
+        "Tolv illustrerede historiesider, én scene pr. side, i en billedbog med fast layout til Apple Books eller Kindle."
+      ],
+      [
+        "Hvor kan jeg finde bøgerne?",
+        "Alle ti historier findes på Apple Books på dansk. De engelske udgaver findes også på Kindle; ni engelske titler er allerede på Apple Books, og den første, Tilly and Pippa Go to the Dentist, kommer i starten af februar 2027. Den vietnamesiske udgave er ikke til salg endnu."
+      ],
+      [
+        "Findes der oplæsningsvideoer?",
+        "Ja. Hver historie har en gratis video på YouTube-kanalen Tilly the Tiger. Videoerne er på engelsk, side for side og med ordene på skærmen."
+      ]
+    ],
+    "langs_title": "Læs Tilly på dit sprog",
+    "langs_lede": "Hvert sprog har sine egne bøger, forsider og side.",
+    "avail_apple_kindle": "Apple Books og Kindle",
+    "avail_apple": "Apple Books",
+    "avail_soon": "Ikke til salg endnu",
+    "current_label": "Du er her",
+    "close_title": "Begynd med en historie",
+    "close_lede": "Ti rolige historier til børn på 4 til 6 år, på Apple Books og Kindle og læst højt på YouTube.",
+    "close_youtube": "Historiehygge på YouTube",
+    "footer_blurb": "Billedbøger, læst højt.",
+    "footer_explore": "Udforsk",
+    "footer_languages": "Sprog",
+    "footer_find": "Find bøgerne",
+    "footer_credit": "Historier og illustrationer af Ben Ryder",
+    "footer_copyright": "© 2026 Ben Ryder",
+    "footer_top": "Til toppen",
+    "stores_title": "Hvor finder du bøgerne",
+    "hero_alt": "Tilly, Pippa og Tillys mor plukker bær på en solrig skovsti.",
+    "friends_alt": "Tilly, Pippa, deres familie og venner samlet i en solrig skovlysning.",
+    "friend_tilly_name": "Tilly",
+    "friend_pippa_name": "Pippa"
+  },
+  "zh": {
+    "skip": "跳到正文",
+    "meta_title": "花花小老虎 | 给 4-6 岁孩子的温柔绘本与朗读故事",
+    "meta_description": "十本写给 4 到 6 岁孩子的温柔绘本，讲勇气、友谊和日常里的小小大事。可在 Apple Books 阅读，也可在 YouTube 看朗读视频。",
+    "lang_menu": "语言",
+    "language_switch_aria": "选择语言",
+    "nav_label": "主导航",
+    "nav": {
+      "books": "绘本",
+      "read": "朗读",
+      "friends": "朋友们",
+      "grownups": "家长必读"
+    },
+    "brand_tagline": "绘本，也适合大声朗读",
+    "hero_lede": "为 4 到 6 岁孩子写的温柔绘本，陪他们面对日常生活中那些小小的大事，适合亲子共读，也适合跟着视频一起读。",
+    "hero_primary": "浏览绘本",
+    "hero_secondary": "看朗读视频",
+    "hero_facts": [
+      [
+        "10",
+        "本绘本"
+      ],
+      [
+        "4-6",
+        "岁"
+      ],
+      [
+        "免费",
+        "朗读视频"
+      ]
+    ],
+    "stores_heading_apple": "在 Apple Books 阅读",
+    "stores_note": "十本故事都有简体中文版，可在 Apple Books 购买。",
+    "apple_badge_alt": "在 Apple Books 获取",
+    "spotlight_meta": "第 1 本，共 10 本",
+    "spotlight_apple": "在 Apple Books 阅读",
+    "spotlight_watch": "看朗读视频",
+    "spotlight_watch_en": "看英文朗读",
+    "books_title": "还有九个花花和团团的故事",
+    "books_lede": "第一次上学、摇摇晃晃的自行车、热闹的街道、在外过夜：每个小小的大日子，都有一个温柔的故事。",
+    "book_n": "第 {n} 本",
+    "book_cover_alt": "《{title}》封面",
+    "btn_apple": "Apple Books",
+    "btn_watch": "朗读视频",
+    "aria_apple": "在 Apple Books 打开《{title}》",
+    "aria_watch": "在 YouTube 观看《{title}》的英文朗读",
+    "peek_title": "翻开看看",
+    "peek_lede": "每页都有一幅整页水彩画，留出清清爽爽的地方，让文字好读。",
+    "peek_items": [
+      [
+        "花花和团团在牙医候诊室等待。",
+        "花花和团团并排坐在牙医候诊室里。"
+      ],
+      [
+        "花花看见街对面的玩具店。",
+        "花花和妈妈牵着手站在人行道上，望着街对面的玩具店。"
+      ],
+      [
+        "游乐场里的沙堡。",
+        "花花和团团在堆沙堡，一只小鳄鱼从旁边跑过。"
+      ]
+    ],
+    "read_title": "YouTube 故事时间",
+    "read_lede": "每个故事都从头到尾逐页朗读，屏幕上配有文字，刚开始识字的小读者也能跟着看。",
+    "read_note": "朗读视频为英文。",
+    "read_channel": "访问 YouTube 频道",
+    "read_watch": "在 YouTube 观看",
+    "read_part1": "上集",
+    "read_part2": "下集",
+    "read_aria": "在 YouTube 观看《{title}》的英文朗读",
+    "read_channel_card_title": "更多故事时间",
+    "read_channel_card_text": "所有朗读视频，以及分两集的森林故事，都在 Tilly the Tiger 频道。",
+    "read_channel_card_btn": "访问频道",
+    "friends_title": "认识花花和团团",
+    "friends_lede": "一只好奇的小老虎和她温柔的朋友熊猫，带来十个关于成长的暖心故事。",
+    "friend_tilly": "花花是一只心里装着许多感受的小老虎。她戴着一条青绿色围巾，总是一步一步，勇敢地试一试。",
+    "friend_pippa": "团团是花花的好朋友，一只沉静、善良的熊猫，在日子有点摇晃的时候，总会陪在身边。",
+    "values_title": "适合一起读",
+    "values": [
+      [
+        "道理轻轻说",
+        "勇气、善意或安全，都藏在朋友们选择怎么做的小事里。"
+      ],
+      [
+        "为大声朗读而写",
+        "句子短短的，每页一个场景，每个故事还有一段朗读视频。"
+      ],
+      [
+        "温暖的水彩画",
+        "每本书有十二幅整页插画，用水彩和水粉画成。"
+      ]
+    ],
+    "faq_title": "家长关心的事",
+    "faq_lede": "给家长、照护者和老师的一些解答。",
+    "faq": [
+      [
+        "适合多大的孩子？",
+        "4 到 6 岁。故事适合亲子一起大声读，也可以跟着视频边看边读。"
+      ],
+      [
+        "每本书里有什么？",
+        "十二页图画故事，每页一个场景，是为 Apple Books 或 Kindle 制作的固定版式绘本。"
+      ],
+      [
+        "在哪里可以买到？",
+        "十本故事都有简体中文版，可在 Apple Books 购买。英文版也在 Kindle 上；九本英文书已在 Apple Books 上架，第一本《Tilly and Pippa Go to the Dentist》将于 2027 年 2 月初上架。越南语版暂未开售。"
+      ],
+      [
+        "有朗读视频吗？",
+        "有。每个故事在 YouTube 的 Tilly the Tiger 频道都有一段免费朗读视频。视频为英文，逐页朗读并在屏幕上显示文字。"
+      ]
+    ],
+    "langs_title": "用你的语言读花花",
+    "langs_lede": "每种语言都有自己的绘本、封面和页面。",
+    "avail_apple_kindle": "Apple Books 与 Kindle",
+    "avail_apple": "Apple Books",
+    "avail_soon": "暂未开售",
+    "current_label": "当前页面",
+    "close_title": "从一个故事开始",
+    "close_lede": "十个温柔故事，献给 4 到 6 岁的孩子；可在 Apple Books 与 Kindle 阅读，也能在 YouTube 听朗读。",
+    "close_youtube": "YouTube 故事时间",
+    "footer_blurb": "绘本，也适合大声朗读。",
+    "footer_explore": "探索",
+    "footer_languages": "语言",
+    "footer_find": "找到绘本",
+    "footer_credit": "故事与插画：本·赖德",
+    "footer_copyright": "© 2026 本·赖德",
+    "footer_top": "回到顶部",
+    "stores_title": "在哪里可以读到",
+    "hero_alt": "花花、团团和花花的妈妈在洒满阳光的林间小路上摘浆果。",
+    "friends_alt": "花花、团团和家人朋友聚在林间阳光草地上。",
+    "friend_tilly_name": "花花",
+    "friend_pippa_name": "团团"
+  },
+  "ja": {
+    "skip": "本文へ",
+    "meta_title": "トラちゃん | 4〜6さい向けのやさしい絵本と読み聞かせ",
+    "meta_description": "4〜6さいの子ども向け、やさしい絵本10さつ。勇気、友情、ふだんの小さな大きな出来事を描きます。Apple Books で読めて、YouTube で読み聞かせも見られます。",
+    "lang_menu": "ことば",
+    "language_switch_aria": "ことばを選ぶ",
+    "nav_label": "メインメニュー",
+    "nav": {
+      "books": "絵本",
+      "read": "読み聞かせ",
+      "friends": "なかまたち",
+      "grownups": "おうちの方へ"
+    },
+    "brand_tagline": "絵本と、読み聞かせ",
+    "hero_lede": "4〜6さいの子ども向け、やさしい読み聞かせ絵本。ふだんのちょっとした出来事を、あたたかく描いています。",
+    "hero_primary": "絵本を見る",
+    "hero_secondary": "読み聞かせを見る",
+    "hero_facts": [
+      [
+        "10",
+        "さつの絵本"
+      ],
+      [
+        "4〜6",
+        "さい"
+      ],
+      [
+        "無料",
+        "読み聞かせ動画"
+      ]
+    ],
+    "stores_heading_apple": "Apple Books で読む",
+    "stores_note": "10さつとも、日本語版を Apple Books で読めます。",
+    "apple_badge_alt": "Apple Books で入手",
+    "spotlight_meta": "10さつのうち 1さつめ",
+    "spotlight_apple": "Apple Books で読む",
+    "spotlight_watch": "読み聞かせを見る",
+    "spotlight_watch_en": "英語の読み聞かせを見る",
+    "books_title": "ほかの9さつのおはなし",
+    "books_lede": "はじめての学校、ぐらぐらする自転車、にぎやかな町、おとまりの夜。小さな大きな一日に、やさしいおはなしを一つずつ。",
+    "book_n": "絵本 {n}",
+    "book_cover_alt": "『{title}』の表紙",
+    "btn_apple": "Apple Books",
+    "btn_watch": "読み聞かせ動画",
+    "aria_apple": "Apple Books で『{title}』を開く",
+    "aria_watch": "YouTube で『{title}』の英語の読み聞かせを見る",
+    "peek_title": "中をのぞいてみよう",
+    "peek_lede": "どのページにも、大きな水彩画が一つ。ことばを追いやすい、すっきりした余白もあります。",
+    "peek_items": [
+      [
+        "歯医者さんの待合室で待つトラちゃんとパンくん。",
+        "歯医者さんの待合室で、トラちゃんとパンくんが並んで座っています。"
+      ],
+      [
+        "トラちゃんが通りの向こうのおもちゃ屋さんを見つけます。",
+        "歩道でお母さんと手をつなぎ、通りの向こうのおもちゃ屋さんを見つめるトラちゃん。"
+      ],
+      [
+        "こうえんの砂のおしろ。",
+        "トラちゃんとパンくんが砂のおしろを作っていると、小さなワニが走って通りすぎます。"
+      ]
+    ],
+    "read_title": "YouTube の おはなしタイム",
+    "read_lede": "どのおはなしも、さいしょからさいごまで一ページずつ読み聞かせ。ことばが画面に表示されるので、読みはじめのお子さんも一緒に追いかけられます。",
+    "read_note": "読み聞かせ動画は英語です。",
+    "read_channel": "YouTube チャンネルを見る",
+    "read_watch": "YouTube で見る",
+    "read_part1": "前編",
+    "read_part2": "後編",
+    "read_aria": "YouTube で『{title}』の英語の読み聞かせを見る",
+    "read_channel_card_title": "もっとおはなしタイム",
+    "read_channel_card_text": "すべての読み聞かせと、前後編の森のおはなしは、Tilly the Tiger チャンネルにあります。",
+    "read_channel_card_btn": "チャンネルを見る",
+    "friends_title": "トラちゃんとパンくん",
+    "friends_lede": "好奇心いっぱいの小さなトラと、やさしいパンダの友だち。ふたりが主役の、成長を描く10のおはなし。",
+    "friend_tilly": "トラちゃんは、気持ちいっぱいの小さなトラ。青緑のスカーフがお気に入りで、ゆっくり一歩ずつ、がんばります。",
+    "friend_pippa": "パンくんはトラちゃんのパンダの友だち。おだやかでやさしく、ちょっと心細い日もそばにいてくれます。",
+    "values_title": "いっしょに読むために",
+    "values": [
+      [
+        "やさしい教え",
+        "勇気や思いやり、安全の大切さは、なかまたちが選ぶ行動のなかに描かれています。"
+      ],
+      [
+        "読み聞かせにぴったり",
+        "短い文、1ページに1つの場面、そしてどのおはなしにも読み聞かせ動画があります。"
+      ],
+      [
+        "あたたかい水彩画",
+        "どの絵本にも、水彩とガッシュで描いた12枚のページいっぱいの挿し絵があります。"
+      ]
+    ],
+    "faq_title": "おうちの方へ",
+    "faq_lede": "保護者、保育者、先生方からよくある質問。",
+    "faq": [
+      [
+        "対象年齢は？",
+        "4〜6さい向けです。いっしょに声に出して読んだり、動画を見ながら読んだりできます。"
+      ],
+      [
+        "1さつの絵本には何が入っていますか？",
+        "12ページの絵本のおはなし。1ページに1つの場面を描いた、Apple Books や Kindle 向けの固定レイアウト絵本です。"
+      ],
+      [
+        "どこで買えますか？",
+        "日本語版は10さつとも Apple Books で読めます。英語版は Kindle でも読めて、9さつはすでに Apple Books にあり、1さつめの『Tilly and Pippa Go to the Dentist』は2027年2月上旬に Apple Books に登場する予定です。ベトナム語版はまだ発売されていません。"
+      ],
+      [
+        "読み聞かせ動画はありますか？",
+        "はい。どのおはなしにも、YouTube チャンネル「Tilly the Tiger」で無料の読み聞かせ動画を見られます。動画は英語で、一ページずつことばが画面に表示されます。"
+      ]
+    ],
+    "langs_title": "ことばを選んで読む",
+    "langs_lede": "ことばごとに、絵本・表紙・ページがあります。",
+    "avail_apple_kindle": "Apple Books と Kindle",
+    "avail_apple": "Apple Books",
+    "avail_soon": "発売前",
+    "current_label": "表示中",
+    "close_title": "おはなしからはじめよう",
+    "close_lede": "4〜6さい向けのやさしいおはなし10さつ。Apple Books と Kindle で読めて、YouTube でも読み聞かせを見られます。",
+    "close_youtube": "YouTube の おはなしタイム",
+    "footer_blurb": "絵本と、読み聞かせ。",
+    "footer_explore": "見る",
+    "footer_languages": "ことば",
+    "footer_find": "絵本を探す",
+    "footer_credit": "作・絵：ベン・ライダー",
+    "footer_copyright": "© 2026 ベン・ライダー",
+    "footer_top": "ページの先頭へ",
+    "stores_title": "絵本はどこで読めますか",
+    "hero_alt": "トラちゃん、パンくん、お母さんが、陽だまりの森の小道で木の実を摘んでいます。",
+    "friends_alt": "トラちゃん、パンくん、家族や友だちが、森のひらけた場所に集まっています。",
+    "friend_tilly_name": "トラちゃん",
+    "friend_pippa_name": "パンくん"
+  },
+  "vi": {
+    "skip": "Bỏ qua để đến nội dung",
+    "meta_title": "Cô hổ Tí | Sách tranh dịu dàng cho trẻ 4-6 tuổi",
+    "meta_description": "Mười câu chuyện tranh dịu dàng cho trẻ 4 đến 6 tuổi về lòng can đảm, tình bạn và những ngày nhỏ thật lớn. Đọc trên Apple Books và nghe đọc trên YouTube.",
+    "lang_menu": "Ngôn ngữ",
+    "language_switch_aria": "Chọn ngôn ngữ",
+    "nav_label": "Điều hướng chính",
+    "nav": {
+      "books": "Sách",
+      "read": "Đọc to",
+      "friends": "Bạn bè",
+      "grownups": "Dành cho phụ huynh"
+    },
+    "brand_tagline": "Sách tranh, đọc to mỗi ngày",
+    "hero_lede": "Những khoảnh khắc nhỏ thường ngày mà bé thấy thật lớn.",
+    "hero_primary": "Xem các cuốn sách",
+    "hero_secondary": "Xem video đọc truyện",
+    "hero_facts": [
+      [
+        "10",
+        "cuốn sách tranh"
+      ],
+      [
+        "4-6",
+        "tuổi"
+      ],
+      [
+        "Miễn phí",
+        "video đọc truyện"
+      ]
+    ],
+    "stores_heading_apple": "Trên Apple Books",
+    "stores_note_vi": "Ấn bản tiếng Việt chưa được mở bán. Mười câu chuyện bằng tiếng Anh đều có trên Kindle; chín cuốn đã có trên Apple Books và cuốn đầu tiên sẽ lên Apple Books vào đầu tháng 2 năm 2027.",
+    "vi_english_books": "Xem sách tiếng Anh",
+    "spotlight_meta": "Cuốn 1 trong 10",
+    "spotlight_apple": "Xem sách tiếng Anh",
+    "spotlight_watch": "Xem đọc truyện",
+    "spotlight_watch_en": "Xem đọc truyện (tiếng Anh)",
+    "spotlight_vi_note": "Ấn bản tiếng Việt chưa mở bán",
+    "books_title": "Chín câu chuyện nữa về Tí và Bông",
+    "books_lede": "Ngày đầu đi học, chiếc xe đạp chao đảo, con phố nhộn nhịp, một đêm xa nhà: mỗi khoảnh khắc lớn nhỏ đều có một câu chuyện dịu dàng.",
+    "book_n": "Cuốn {n}",
+    "book_cover_alt": "Bìa sách {title}",
+    "btn_apple": "Apple Books",
+    "btn_watch": "Video đọc truyện",
+    "aria_apple": "Mở {title} trên Apple Books",
+    "aria_watch": "Xem video đọc truyện {title} trên YouTube (tiếng Anh)",
+    "card_not_on_sale": "Chưa mở bán",
+    "peek_title": "Xem thử bên trong",
+    "peek_lede": "Mỗi trang là một khung cảnh màu nước toàn trang, có khoảng trống nhẹ nhàng để bé theo dõi từng chữ.",
+    "peek_items": [
+      [
+        "Tí và Bông chờ trong phòng nha sĩ.",
+        "Tí và Bông ngồi cạnh nhau trong phòng chờ của nha sĩ."
+      ],
+      [
+        "Tí nhìn thấy cửa hàng đồ chơi bên kia đường.",
+        "Tí và mẹ nắm tay nhau trên vỉa hè, nhìn cửa hàng đồ chơi bên kia đường."
+      ],
+      [
+        "Tòa lâu đài cát ở sân chơi.",
+        "Tí và Bông đang đắp lâu đài cát, một bạn cá sấu nhỏ chạy ngang qua."
+      ]
+    ],
+    "read_title": "Giờ kể chuyện trên YouTube",
+    "read_lede": "Mỗi câu chuyện đều được đọc to từ đầu đến cuối, từng trang một, với chữ hiện trên màn hình để các bạn nhỏ mới tập đọc theo dõi.",
+    "read_note": "Video đọc truyện bằng tiếng Anh.",
+    "read_channel": "Xem kênh YouTube",
+    "read_watch": "Xem trên YouTube",
+    "read_part1": "Phần 1/2",
+    "read_part2": "Phần 2/2",
+    "read_aria": "Xem video đọc truyện {title} trên YouTube (tiếng Anh)",
+    "read_channel_card_title": "Thêm giờ kể chuyện",
+    "read_channel_card_text": "Tất cả video đọc truyện, cùng câu chuyện rừng xanh gồm hai phần, đều có trên kênh Tilly the Tiger.",
+    "read_channel_card_btn": "Xem kênh",
+    "friends_title": "Gặp gỡ Tí và Bông",
+    "friends_lede": "Một chú hổ con tò mò và người bạn gấu trúc hiền lành, trong mười câu chuyện dịu dàng về hành trình lớn lên.",
+    "friend_tilly": "Tí là một chú hổ nhỏ với những cảm xúc thật lớn. Bạn đeo chiếc khăn quàng màu xanh ngọc và luôn cố gắng từng bước nhỏ thật can đảm.",
+    "friend_pippa": "Bông là bạn gấu trúc của Tí: điềm tĩnh, tốt bụng và luôn ở bên khi một ngày bỗng hơi chao đảo.",
+    "values_title": "Dành cho những giờ đọc cùng nhau",
+    "values": [
+      [
+        "Bài học nhẹ nhàng",
+        "Lòng can đảm, sự tử tế hay cách giữ an toàn hiện lên qua những lựa chọn của các bạn nhỏ."
+      ],
+      [
+        "Viết để đọc to",
+        "Câu ngắn, mỗi trang một khung cảnh, và mỗi câu chuyện đều có video đọc theo."
+      ],
+      [
+        "Tranh màu nước ấm áp",
+        "Mười hai tranh minh họa toàn trang trong mỗi cuốn sách, vẽ bằng màu nước và màu bột."
+      ]
+    ],
+    "faq_title": "Những điều cần biết",
+    "faq_lede": "Vài câu trả lời cho phụ huynh, người chăm sóc và thầy cô.",
+    "faq": [
+      [
+        "Sách dành cho độ tuổi nào?",
+        "Từ 4 đến 6 tuổi. Truyện phù hợp để người lớn đọc to cùng bé, hoặc để bé vừa xem video vừa đọc theo."
+      ],
+      [
+        "Mỗi cuốn sách có gì?",
+        "Mười hai trang truyện có tranh minh họa, mỗi trang một khung cảnh, trong cuốn sách tranh bố cục cố định cho Apple Books hoặc Kindle."
+      ],
+      [
+        "Có thể mua sách ở đâu?",
+        "Ấn bản tiếng Việt chưa được mở bán. Mười câu chuyện bằng tiếng Anh đều có trên Kindle; chín cuốn đã có trên Apple Books và cuốn đầu tiên sẽ lên Apple Books vào đầu tháng 2 năm 2027."
+      ],
+      [
+        "Có video đọc truyện không?",
+        "Có. Mỗi câu chuyện đều có video miễn phí trên kênh YouTube Tilly the Tiger. Video bằng tiếng Anh, đọc từng trang với chữ hiện trên màn hình."
+      ]
+    ],
+    "langs_title": "Đọc Tí bằng ngôn ngữ của bạn",
+    "langs_lede": "Mỗi ngôn ngữ có sách, bìa và trang riêng.",
+    "avail_apple_kindle": "Apple Books và Kindle",
+    "avail_apple": "Apple Books",
+    "avail_soon": "Chưa mở bán",
+    "current_label": "Bạn đang ở đây",
+    "close_title": "Bắt đầu bằng một câu chuyện",
+    "close_lede": "Mười câu chuyện dịu dàng cho trẻ 4 đến 6 tuổi, trên Apple Books và Kindle, và được đọc to trên YouTube.",
+    "close_youtube": "Giờ kể chuyện trên YouTube",
+    "footer_blurb": "Sách tranh, đọc to mỗi ngày.",
+    "footer_explore": "Khám phá",
+    "footer_languages": "Ngôn ngữ",
+    "footer_find": "Tìm sách",
+    "footer_credit": "Lời và tranh: Ben Ryder",
+    "footer_copyright": "© 2026 Ben Ryder",
+    "footer_top": "Lên đầu trang",
+    "stores_title": "Tìm sách ở đâu",
+    "hero_alt": "Tí, Bông và mẹ Tí hái quả mọng trên con đường rừng ngập nắng.",
+    "friends_alt": "Tí, Bông cùng gia đình và bạn bè quây quần trong khoảng rừng đầy nắng.",
+    "friend_tilly_name": "Tí",
+    "friend_pippa_name": "Bông"
+  }
+}

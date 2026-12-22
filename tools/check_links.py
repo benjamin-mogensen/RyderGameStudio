@@ -28,7 +28,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, 'tools', 'sites.json')
-SKIP_DIRS = {'.git', 'tools'}
+SKIP_DIRS = {'.git', 'tools', 'tilly'}
 MAIL_RE = re.compile(r'^mailto:', re.I)
 TEL_RE = re.compile(r'^tel:', re.I)
 

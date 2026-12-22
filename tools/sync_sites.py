@@ -33,7 +33,8 @@ def update_stats(games):
     values = {'games': total, 'live': live}
     touched = []
     for dirpath, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in ('games', '.git', 'assets')]
+        # tilly/ is a self-contained sub-site with its own QA (tilly/tools/check_links.py)
+        dirs[:] = [d for d in dirs if d not in ('games', '.git', 'assets', 'tilly')]
         for name in files:
             if not name.endswith('.html'):
                 continue
