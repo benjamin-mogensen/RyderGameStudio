@@ -256,11 +256,14 @@ def main():
         for page in g['pages']:
             if not os.path.isfile(os.path.join(gdir, page)):
                 problems.append((sites_dir + '/' + slug, 'manifest lists %s but the file is missing' % page))
-        # stale links back to the sibling repo URL instead of the new home
-        legacy = 'https://benjamin-mogensen.github.io/%s/' % g['source']
-        for name, (_p, html, _path) in pages.items():
-            if name.startswith(sites_dir + '/' + slug + '/') and legacy in html:
-                problems.append((name, 'still contains legacy URL %s' % legacy))
+        # stale links back to the retired sibling repo URL instead of the new home
+        # (studio-owned games have no `source`, so there is no legacy prefix to check)
+        source = g.get('source')
+        if source:
+            legacy = 'https://benjamin-mogensen.github.io/%s/' % source
+            for name, (_p, html, _path) in pages.items():
+                if name.startswith(sites_dir + '/' + slug + '/') and legacy in html:
+                    problems.append((name, 'still contains legacy URL %s' % legacy))
 
     # 5. sitemap + robots
     sm_path = os.path.join(ROOT, 'sitemap.xml')

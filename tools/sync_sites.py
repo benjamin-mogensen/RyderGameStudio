@@ -3,16 +3,18 @@
 
 Run from anywhere:  python3 tools/sync_sites.py [--check]
 
-For every game in tools/sites.json it:
+For every game in tools/sites.json that names a sibling repo in `source`, it:
   1. copies the sibling repo (e.g. ../sudoku-site) to games/<slug>/ (no .git, README, .gitignore),
   2. rewrites the old benjamin-mogensen.github.io/<source>/ URLs to <base_url>/games/<slug>/,
   3. injects a small "Ryder Game Studio" return link before </body> on every page,
   4. refreshes the game counts in the main site (<!--rgs:stat:...--> markers),
   5. regenerates sitemap.xml and robots.txt from the manifest.
 
-The sibling repos stay the source of truth for each game's pages; re-run this after
-pulling them. Nothing outside games/<slug>/, sitemap.xml, robots.txt and the stat
-markers is ever modified.
+The sibling repos stay the source of truth for those games' pages; re-run this after
+pulling them. A game with `"source": null` is studio-owned: its pages in games/<slug>/
+are edited directly in this repo, so the sync skips it and never deletes or overwrites
+them, while `--check`, the counters and sitemap.xml still cover it. Nothing outside
+games/<slug>/, sitemap.xml, robots.txt and the stat markers is ever modified.
 """
 import datetime
 import json
@@ -42,6 +44,11 @@ RETURN_TEMPLATE = '''<!-- rgs:return:start -->
 def load_manifest():
     with open(MANIFEST) as f:
         return json.load(f)
+
+
+def is_studio_owned(game):
+    """True when the game's pages live directly in this repo (`"source": null`)."""
+    return game.get('source') is None
 
 
 def mirror_game(game, sites_dir, base_url):
@@ -177,8 +184,12 @@ def main():
     manifest = load_manifest()
     base_url, sites_dir, games = manifest['base_url'], manifest['sites_dir'], manifest['games']
 
-    # sanity: every game must carry at least a marketing page, a privacy page and a support page
+    # sanity: every game must say where its pages come from (`source`: sibling repo name,
+    # or null when the studio owns games/<slug>/ directly) and must carry at least a
+    # marketing page, a privacy page and a support page
     for game in games:
+        if 'source' not in game or game['source'] == '':
+            raise SystemExit('%s: manifest needs a sibling repo in "source" or null for studio-owned pages' % game['slug'])
         for required in ('index.html', 'privacy.html', 'support.html'):
             if required not in game['pages']:
                 raise SystemExit('%s: missing required page %s in manifest' % (game['slug'], required))
@@ -194,9 +205,22 @@ def main():
         print('checked %d games, %d missing pages' % (len(games), problems))
         return 1 if problems else 0
 
+    mirrored_games = 0
     total_pages = total_bytes = total_rewritten = 0
     for game in games:
+        if is_studio_owned(game):
+            dst = os.path.join(ROOT, sites_dir, game['slug'])
+            missing = [p for p in game['pages'] if not os.path.isfile(os.path.join(dst, p))]
+            if missing:
+                raise SystemExit('%s: studio-owned pages missing in %s: %s' % (
+                    game['slug'], os.path.relpath(dst, ROOT), ', '.join(missing)))
+            pages = len(game['pages'])
+            size = sum(os.path.getsize(os.path.join(dp, n)) for dp, _d, fs in os.walk(dst) for n in fs)
+            print('  %-12s <- %-18s %3d pages  %6.1f MB  kept as-is (studio-owned)' % (
+                game['slug'], 'studio-owned', pages, size / 1e6))
+            continue
         dst, pages, rewritten = mirror_game(game, sites_dir, base_url)
+        mirrored_games += 1
         size = sum(os.path.getsize(os.path.join(dp, n)) for dp, _d, fs in os.walk(dst) for n in fs)
         missing = [p for p in game['pages'] if not os.path.isfile(os.path.join(dst, p))]
         note = '' if not missing else '  MISSING: %s' % ', '.join(missing)
@@ -210,7 +234,7 @@ def main():
     rebased = update_base_urls(manifest)
     count = write_sitemap_and_robots(manifest)
     print('mirrored %d games, %d pages, %.1f MB, %d URL rewrites' % (
-        len(games), total_pages, total_bytes / 1e6, total_rewritten))
+        mirrored_games, total_pages, total_bytes / 1e6, total_rewritten))
     print('stats: %s (updated %s)' % (values, ', '.join(touched) or 'nothing'))
     if rebased:
         print('base url: rewrote %s' % ', '.join(rebased))
