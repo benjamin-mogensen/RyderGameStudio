@@ -22,8 +22,7 @@
 <meta name="twitter:title" content="Loopbound — Daily logic, calm and offline">
 <meta name="twitter:description" content="A calm loop puzzle for iPhone, iPhone Duo and iPad. 480 boards, a daily puzzle, free to try and fully offline.">
 <meta name="twitter:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/loopbound/assets/og.jpg">
-<!-- When the App Store listing is live, add:
-     <meta name="apple-itunes-app" content="app-id=6844295580"> -->
+<meta name="apple-itunes-app" content="app-id=6844295580">
 <style>
   /* ============================================================
      Tokens — the game's own palette (Content/tokens.json, Docs/ART_STYLE.md)
@@ -219,7 +218,8 @@
   }
   .topnav a:hover { color: var(--ink); border-bottom-color: var(--coral); }
 
-  .status-pill {
+  /* The App Store pill: an anchor, so it carries the full topnav specificity. */
+  .topnav .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -235,8 +235,9 @@
     line-height: 1.2;
     white-space: nowrap;
     box-shadow: 0 1px 0 rgba(43, 27, 61, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
   }
-  .status-pill::before {
+  .topnav .status-pill::before {
     content: "";
     width: 7px;
     height: 7px;
@@ -244,6 +245,20 @@
     border-radius: 50%;
     background: var(--coral);
     box-shadow: 0 0 0 3px rgba(217, 67, 74, 0.16);
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+  }
+  .topnav .status-pill:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg-top);
+  }
+  .topnav .status-pill:hover::before {
+    background: var(--gold-hi);
+    box-shadow: 0 0 0 3px rgba(244, 197, 108, 0.22);
+  }
+  .topnav .status-pill:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
   }
 
   /* ============================================================
@@ -384,8 +399,6 @@
   }
   a.btn:active { transform: translateY(1px); filter: brightness(0.99); }
   .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-  .btn--soon { cursor: default; }
 
   .quiet-link {
     display: inline-flex;
@@ -810,7 +823,7 @@
 
   .foot-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.4rem; }
 
-  .foot-nav a, .foot-nav .foot-soon {
+  .foot-nav a {
     color: var(--muted-ink);
     font-size: 0.8rem;
     font-weight: 600;
@@ -818,10 +831,9 @@
     text-transform: uppercase;
     border-bottom: 1px solid transparent;
     padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
   }
-  .foot-nav a { transition: color 150ms ease, border-color 150ms ease; }
   .foot-nav a:hover { color: var(--ink); border-bottom-color: var(--coral); }
-  .foot-nav .foot-soon { color: var(--coral-ink); }
 
   .foot-meta .fine { margin: 0.15rem 0; }
 
@@ -864,12 +876,12 @@
 
   @media (max-width: 620px) {
     body { font-size: 1rem; }
-    .band { scroll-margin-top: 5.6rem; }
+    .band { scroll-margin-top: 6.25rem; }
     .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; gap: 0.5rem 1rem; }
     .topnav { gap: 0.55rem 0.6rem; }
     .topnav a { font-size: 0.72rem; letter-spacing: 0.04em; }
-    .status-pill { gap: 0.34rem; padding: 0.34rem 0.6rem; font-size: 0.65rem; letter-spacing: 0.05em; }
-    .status-pill::before { width: 6px; height: 6px; box-shadow: 0 0 0 2.5px rgba(217, 67, 74, 0.16); }
+    .topnav .status-pill { gap: 0.34rem; padding: 0.34rem 0.6rem; font-size: 0.65rem; letter-spacing: 0.05em; }
+    .topnav .status-pill::before { width: 6px; height: 6px; box-shadow: 0 0 0 2.5px rgba(217, 67, 74, 0.16); }
     .ticket .eyebrow { letter-spacing: 0.1em; }
 
     .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 1rem; padding-bottom: 0.5rem; row-gap: 0.2rem; }
@@ -898,17 +910,17 @@
   }
 
   @media (max-width: 380px) {
-    .band { scroll-margin-top: 7.4rem; }
+    .band { scroll-margin-top: 7.75rem; }
     .masthead-inner { gap: 0.45rem 0.8rem; }
     .topnav { gap: 0.5rem 0.55rem; }
     .topnav a { font-size: 0.67rem; letter-spacing: 0.035em; }
-    .status-pill { gap: 0.32rem; padding: 0.32rem 0.55rem; font-size: 0.64rem; letter-spacing: 0.04em; }
+    .topnav .status-pill { gap: 0.32rem; padding: 0.32rem 0.55rem; font-size: 0.64rem; letter-spacing: 0.04em; }
     .brand { font-size: 1.18rem; }
     .eyebrow { letter-spacing: 0.16em; font-size: 0.64rem; }
     .ticket .eyebrow { letter-spacing: 0.07em; }
     .ticket .eyebrow::before { display: none; }
     .hero-actions { gap: 0.85rem 1rem; }
-    .btn { padding: 0.9rem 1.15rem; font-size: 0.92rem; }
+    .btn { padding: 0.9rem 0.95rem; font-size: 0.88rem; }
   }
 
   @media (min-width: 1600px) {
@@ -940,9 +952,7 @@
       <a href="#board">The board</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
-      <!-- PRE-SUBMISSION SWAP (D-084): when the listing is live, replace this pill with
-           <a class="status-pill status-pill--live" href="https://apps.apple.com/app/id6844295580">App Store</a> -->
-      <span class="status-pill">Coming soon</span>
+      <a class="status-pill" href="https://apps.apple.com/app/id6844295580">App Store</a>
     </nav>
   </div>
 </header>
@@ -960,17 +970,7 @@
         continuous loop of yarn along the grid so that every number is satisfied &mdash; one loop, no
         loose ends, and a board that fits in a coffee break.</p>
         <div class="hero-actions">
-          <!-- PRE-SUBMISSION SWAP — prepared, not applied (D-084).
-               Uncomment the <a> and delete the <span class="btn btn--soon"> below in the
-               same window as the build upload, and only when all three hold:
-                 1. the app is approved, so apps.apple.com/app/id6844295580 resolves;
-                 2. the store price still reads US$1.99, matching this page;
-                 3. the screenshots on that listing show the build described here.
-               A live "Coming soon" beside a purchasable app is the same defect as a
-               link to an app that does not exist yet.
           <a class="btn" href="https://apps.apple.com/app/id6844295580">Download on the App Store</a>
-          -->
-          <span class="btn btn--soon">Coming soon to the App Store</span>
           <a class="quiet-link" href="#how">See how a board goes</a>
         </div>
         <p class="fine hero-fine">Free to try. US$1.99 once unlocks every pack. No ads, no
@@ -1192,11 +1192,7 @@
         the first launch, and one US$1.99 purchase opens the other eight packs. The whole game works
         offline, with no ads, no subscription and no account &mdash; just a board, a few numbers and
         a loop waiting to close.</p>
-        <!-- PRE-SUBMISSION SWAP — prepared, not applied (D-084). See the note beside the hero CTA;
-             uncomment the <a> and delete the <span class="btn btn--soon"> below in the same window.
         <a class="btn" href="https://apps.apple.com/app/id6844295580">Download on the App Store</a>
-        -->
-        <span class="btn btn--soon">Coming soon to the App Store</span>
         <p class="fine">Free to try &middot; US$1.99 once &middot; iOS 18 or later &middot; rated 4+
         &middot; portrait first &middot; iPhone, iPad and iPhone Duo</p>
       </div>
@@ -1219,9 +1215,7 @@
       <nav class="foot-nav" aria-label="Footer">
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
-        <!-- PRE-SUBMISSION SWAP (D-084): when the listing is live, replace the span with
-             <a href="https://apps.apple.com/app/id6844295580">App Store</a> -->
-        <span class="foot-soon">Coming soon</span>
+        <a href="https://apps.apple.com/app/id6844295580">App Store</a>
         <a href="mailto:support@rydergamestudio.com">Email</a>
       </nav>
       <div class="foot-meta">

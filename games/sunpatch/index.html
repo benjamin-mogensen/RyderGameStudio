@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sunpatch — A cosy pet by the window">
-<meta name="twitter:description" content="A small sunroom, one soft friend, and the real sky outside the window. A calm, portrait pet game for iPhone — coming soon to the App Store.">
+<meta name="twitter:description" content="A small sunroom, one soft friend, and the real sky outside the window. A calm, portrait pet game for iPhone — available now on the App Store.">
 <style>
   /* ============================================================
      Tokens — Sunpatch's sunroom palette (game UI: cream walls,
@@ -201,8 +201,8 @@
   }
   .topnav a:hover { color: var(--ink); border-bottom-color: rgba(140, 71, 40, 0.6); }
 
-  /* Non-link status pill, used in the masthead and footer. */
-  .status-pill {
+  /* Live App Store pill in the masthead: a sun dot on cream, warming to terracotta on hover. */
+  .topnav .store-link {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -211,15 +211,14 @@
     border-radius: 999px;
     background: rgba(255, 251, 242, 0.72);
     color: var(--terracotta-deep);
-    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     line-height: 1.3;
-    text-transform: uppercase;
     white-space: nowrap;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
-  .status-pill::before {
+  .topnav .store-link::before {
     content: "";
     width: 6px;
     height: 6px;
@@ -227,7 +226,18 @@
     border-radius: 50%;
     background: var(--terracotta);
     box-shadow: 0 0 0 3px rgba(176, 98, 60, 0.18);
+    transition: background-color 160ms ease, box-shadow 160ms ease;
   }
+  .topnav .store-link:hover {
+    background: var(--terracotta-deep);
+    border-color: var(--terracotta-deep);
+    color: var(--paper);
+  }
+  .topnav .store-link:hover::before {
+    background: var(--gold-soft);
+    box-shadow: 0 0 0 3px rgba(255, 251, 242, 0.22);
+  }
+  .topnav .store-link:focus-visible { outline: 2px solid var(--terracotta-deep); outline-offset: 3px; }
 
   /* ============================================================
      Hero
@@ -331,9 +341,7 @@
     font-weight: 600;
     letter-spacing: 0.012em;
     line-height: 1.2;
-    cursor: default;
-    -webkit-user-select: none;
-    user-select: none;
+    text-align: center;
     box-shadow:
       inset 0 1px 0 rgba(255, 236, 214, 0.40),
       inset 0 -1px 0 rgba(74, 36, 16, 0.45),
@@ -361,6 +369,7 @@
       0 18px 32px -12px rgba(110, 62, 32, 0.70);
   }
   .btn:active { transform: translateY(0); filter: brightness(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--terracotta-deep); outline-offset: 3px; }
 
   .quiet-link {
     display: inline-flex;
@@ -730,12 +739,22 @@
 
   .ticket .btn {
     margin-top: 1.75rem;
+    border-color: rgba(255, 240, 214, 0.30);
     box-shadow:
       inset 0 1px 0 rgba(255, 236, 214, 0.40),
       inset 0 -1px 0 rgba(74, 36, 16, 0.45),
       0 0 0 1px rgba(255, 240, 214, 0.24),
       0 16px 30px -12px rgba(0, 0, 0, 0.65);
   }
+  .ticket .btn:hover {
+    color: var(--paper);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 214, 0.45),
+      inset 0 -1px 0 rgba(74, 36, 16, 0.45),
+      0 0 0 1px rgba(255, 240, 214, 0.34),
+      0 20px 34px -12px rgba(0, 0, 0, 0.70);
+  }
+  .ticket .btn:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
 
   .ticket .fine {
     margin-top: 1.15rem;
@@ -791,11 +810,6 @@
   }
   .foot-nav a:hover { color: var(--terracotta-deep); border-bottom-color: rgba(140, 71, 40, 0.55); }
 
-  .foot-nav .status-pill {
-    font-size: 0.64rem;
-    padding: 0.3rem 0.7rem;
-  }
-
   .foot-meta .fine { margin: 0.15rem 0; color: var(--ink-soft); }
 
   /* ============================================================
@@ -827,7 +841,7 @@
     .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
     .topnav { width: 100%; justify-content: space-between; gap: 0.45rem 0.6rem; }
     .topnav a { font-size: 0.76rem; letter-spacing: 0.05em; }
-    .status-pill { font-size: 0.64rem; letter-spacing: 0.1em; padding: 0.36rem 0.72rem; }
+    .topnav .store-link { letter-spacing: 0.1em; padding: 0.36rem 0.72rem; }
     .brand { font-size: 1.22rem; }
     .eyebrow { font-size: 0.64rem; letter-spacing: 0.22em; }
 
@@ -855,7 +869,6 @@
     .foot-aside { align-items: flex-start; text-align: left; }
     .foot-nav { justify-content: flex-start; gap: 0.55rem 0.7rem; }
     .foot-nav a { font-size: 0.72rem; letter-spacing: 0.05em; }
-    .foot-nav .status-pill { font-size: 0.58rem; padding: 0.26rem 0.58rem; }
 
     .ticket .eyebrow { font-size: 0.6rem; letter-spacing: 0.16em; gap: 0.55rem; }
     .ticket .eyebrow::before { width: 1.25rem; }
@@ -867,7 +880,7 @@
     .brand { font-size: 1.14rem; }
     .topnav { gap: 0.4rem 0.45rem; }
     .topnav a { font-size: 0.68rem; letter-spacing: 0.04em; }
-    .status-pill { font-size: 0.58rem; letter-spacing: 0.08em; padding: 0.3rem 0.56rem; }
+    .topnav .store-link { letter-spacing: 0.08em; padding: 0.3rem 0.56rem; }
     .eyebrow { font-size: 0.6rem; letter-spacing: 0.2em; }
     .hero-actions { gap: 0.8rem 1rem; }
     .btn { padding: 0.82rem 1.05rem; font-size: 0.86rem; gap: 0.5rem; }
@@ -905,8 +918,7 @@
       <a href="#room">The room</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
-      <!-- Pre-submission: replace this status pill with the App Store link once Sunpatch is live. -->
-      <span class="status-pill">Coming soon</span>
+      <a class="store-link" href="https://apps.apple.com/app/id6837695865">App Store</a>
     </nav>
   </div>
 </header>
@@ -924,9 +936,7 @@
         through five quiet stages. The room stays the same; the sky outside follows the real
         weather.</p>
         <div class="hero-actions">
-          <!-- Pre-submission: once Sunpatch is approved and live, swap this status button for an
-               anchor button (.btn) pointing at the App Store product page titled "Download on the App Store". -->
-          <span class="btn">Coming soon to the App Store</span>
+          <a class="btn" href="https://apps.apple.com/app/id6837695865">Download on the App Store</a>
           <a class="quiet-link" href="#how">See how a day goes</a>
         </div>
         <p class="fine hero-fine">Free &middot; iPhone, iOS 18+ &middot; portrait &middot; no ads, no in-app purchases</p>
@@ -1122,9 +1132,8 @@
         <p class="eyebrow">A small room by the window</p>
         <h2 id="closing-title">A small room that is glad you came back.</h2>
         <p>Adopt a kitten or a puppy, keep the bowls filled and the tray clean, and watch the real sky
-        outside the window. Sunpatch is coming soon to the App Store for iPhone.</p>
-        <!-- Pre-submission: replace this status button (and the masthead pill and footer item) with the real App Store link once Sunpatch is live. -->
-        <span class="btn">Coming soon to the App Store</span>
+        outside the window. Sunpatch is available on the App Store for iPhone.</p>
+        <a class="btn" href="https://apps.apple.com/app/id6837695865">Download on the App Store</a>
         <p class="fine">Free &middot; iOS 18+ &middot; 4+ &middot; portrait &middot; iPhone only &middot; no ads, no in-app purchases</p>
       </div>
     </div>
@@ -1146,7 +1155,7 @@
       <nav class="foot-nav" aria-label="Footer">
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
-        <span class="status-pill">Coming soon</span>
+        <a href="https://apps.apple.com/app/id6837695865">App Store</a>
         <a href="mailto:support@rydergamestudio.com">Email</a>
       </nav>
       <div class="foot-meta">

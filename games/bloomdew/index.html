@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloomdew — A calm flower puzzle for iPhone</title>
 <meta name="description" content="A calm one-tap flower puzzle for iPhone. Send the bees around the loop and every matching petal blooms in their colour. Five gardens, 250 levels; the first garden is free. No ads.">
-<!-- When the App Store listing is live, add (replacing YOUR_APP_STORE_ID):
-     <meta name="apple-itunes-app" content="app-id=YOUR_APP_STORE_ID"> -->
+<meta name="apple-itunes-app" content="app-id=6849320148">
 <meta name="theme-color" content="#FBF3E1">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -218,7 +217,7 @@
   }
   .topnav a:hover { color: var(--ink); border-bottom-color: var(--amber); }
 
-  /* Store pill: a status while the listing is pending; becomes an <a> on launch. */
+  /* Store pill: a link to the App Store listing in the masthead. */
   .topnav .store-link {
     display: inline-flex;
     align-items: center;
@@ -392,7 +391,6 @@
   }
   a.btn:active { transform: translateY(0); filter: brightness(0.98); }
   .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .btn--soon { cursor: default; }
 
   .quiet-link {
     display: inline-flex;
@@ -839,36 +837,16 @@
     gap: 0.5rem 1.4rem;
   }
 
-  .foot-nav a,
-  .foot-status {
+  .foot-nav a {
     color: var(--muted);
     font-size: 0.8rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     padding-bottom: 2px;
-  }
-  .foot-nav a {
     border-bottom: 1px solid transparent;
     transition: color 150ms ease, border-color 150ms ease;
   }
   .foot-nav a:hover { color: var(--ink); border-bottom-color: var(--amber); }
-  .foot-aside .foot-status,
-  .foot-nav .foot-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--amber-deep);
-    padding-bottom: 0;
-  }
-  .foot-status::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--amber);
-    box-shadow: 0 0 0 3px rgba(201, 122, 18, 0.16);
-  }
 
   .foot-meta .fine { margin: 0.15rem 0; }
 
@@ -977,10 +955,7 @@
       <a href="#plates">The plate</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
-      <!-- PRE-SUBMISSION SWAP — the status pill: when the listing is live, replace this span with
-           <a class="store-link" href="https://apps.apple.com/app/idYOUR_APP_STORE_ID">App Store</a>
-           (see the full note in the hero). -->
-      <span class="store-link">Coming soon</span>
+      <a class="store-link" href="https://apps.apple.com/app/id6849320148">App Store</a>
     </nav>
   </div>
 </header>
@@ -997,21 +972,7 @@
         in their colour. A calm flower puzzle for iPhone &mdash; portrait only, made for one thumb,
         and a level or two fits in a coffee break.</p>
         <div class="hero-actions">
-          <!-- PRE-SUBMISSION SWAP — prepared, not applied: the App Store ID is not assigned yet.
-               When the listing is live:
-                 1. add the apple-itunes-app meta tag in <head> (see the comment above);
-                 2. replace this <span class="btn btn--soon"> with:
-                    <a class="btn" href="https://apps.apple.com/app/idYOUR_APP_STORE_ID">Download on the App Store</a>
-                 3. replace the "Coming soon" status pill in the masthead with:
-                    <a class="store-link" href="https://apps.apple.com/app/idYOUR_APP_STORE_ID">App Store</a>
-                 4. replace the matching <span class="btn btn--soon"> in the closing ticket with the same App Store link.
-               Do all of this only when all three hold:
-                 1. the app is approved, so the apps.apple.com link resolves;
-                 2. the price on the listing still reads US$1.99, matching this page;
-                 3. the screenshots on that listing show the build described here.
-               Also update the "App Store listing" note in support.html.
-          -->
-          <span class="btn btn--soon">Coming soon to the App Store</span>
+          <a class="btn" href="https://apps.apple.com/app/id6849320148">Download on the App Store</a>
           <a class="quiet-link" href="#how">See how a level goes</a>
         </div>
         <p class="fine hero-fine">Free download &middot; 50 levels free, then US$1.99 once for the other four gardens &middot; iPhone, portrait, iOS 17+ &middot; no ads, no lives, no account</p>
@@ -1230,8 +1191,7 @@
         <p>The whole first garden &mdash; fifty levels &mdash; and a fresh Daily Bloom are free. One
         US$1.99 unlock opens Lavender Ridge, Lotus Pond, Sunflower Field and Moon Garden: two hundred
         more levels, with no ads, no lives and no timers.</p>
-        <!-- PRE-SUBMISSION SWAP: replace this span with the App Store link — see the note in the hero. -->
-        <span class="btn btn--soon">Coming soon to the App Store</span>
+        <a class="btn" href="https://apps.apple.com/app/id6849320148">Download on the App Store</a>
         <p class="fine">Free download &middot; US$1.99 once unlocks the other four gardens &middot; iPhone, portrait, iOS 17+ &middot; 4+</p>
       </div>
     </div>
@@ -1253,7 +1213,7 @@
       <nav class="foot-nav" aria-label="Footer">
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
-        <span class="foot-status">Coming soon</span>
+        <a href="https://apps.apple.com/app/id6849320148">App Store</a>
         <a href="mailto:support@rydergamestudio.com">Email</a>
       </nav>
       <div class="foot-meta">

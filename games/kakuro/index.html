@@ -6,8 +6,7 @@
 <title>Kakuro – No Ads! — A calm number crossword</title>
 <meta name="description" content="A calm number crossword for iPhone and iPad. 500 validated Kakuro puzzles across five difficulties, with notes, three hint levels and automatic save — fully offline, no ads.">
 <meta name="theme-color" content="#F4EFDF">
-<!-- When the App Store listing is live, add:
-     <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
+<meta name="apple-itunes-app" content="app-id=6843150946">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/kakuro/">
@@ -226,7 +225,7 @@
   }
   .topnav a:hover { color: var(--ink); border-bottom-color: rgba(168, 127, 53, 0.65); }
 
-  .status-pill {
+  .topnav .store-link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -238,19 +237,31 @@
     font-size: 0.77rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
+    line-height: 1.2;
     white-space: nowrap;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
-
-  .status-dot {
+  .topnav .store-link::before {
+    content: "";
     width: 6px;
     height: 6px;
     flex: none;
     border-radius: 50%;
     background: var(--gold);
     box-shadow: 0 0 0 2px rgba(168, 127, 53, 0.22);
+    transition: background-color 160ms ease, box-shadow 160ms ease;
   }
+  .topnav .store-link:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--hi);
+  }
+  .topnav .store-link:hover::before {
+    background: var(--gold-hi);
+    box-shadow: 0 0 0 2px rgba(227, 193, 126, 0.25);
+  }
+  .topnav .store-link:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
 
   /* ============================================================
      Hero
@@ -388,18 +399,6 @@
       0 2px 3px rgba(29, 44, 67, 0.28),
       0 16px 28px -14px rgba(29, 44, 67, 0.55);
     transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
-  }
-
-  .btn--soon { cursor: default; }
-
-  .btn--soon::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--gold-hi);
-    box-shadow: 0 0 0 2px rgba(227, 193, 126, 0.25);
   }
 
   a.btn:hover {
@@ -796,7 +795,6 @@
       0 2px 3px rgba(8, 14, 24, 0.35),
       0 18px 30px -14px rgba(8, 14, 24, 0.65);
   }
-  .ticket .btn--soon::before { background: var(--ink); box-shadow: none; opacity: 0.72; }
   .ticket .btn:focus-visible { outline-color: var(--gold-hi); }
   .ticket a.btn:hover {
     color: var(--ink);
@@ -861,25 +859,6 @@
   }
   .foot-nav a:hover { color: var(--ink); border-bottom-color: rgba(168, 127, 53, 0.65); }
 
-  .foot-soon {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--gold-ink);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .foot-soon::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
   .foot-meta .fine { margin: 0.15rem 0; }
 
   /* ============================================================
@@ -922,7 +901,7 @@
     .brand { font-size: 1.2rem; }
     .topnav { gap: 0.75rem 0.95rem; }
     .topnav a { font-size: 0.78rem; letter-spacing: 0.05em; }
-    .status-pill { font-size: 0.72rem; padding: 0.38rem 0.8rem 0.38rem 0.7rem; }
+    .topnav .store-link { font-size: 0.72rem; letter-spacing: 0.07em; padding: 0.36rem 0.78rem 0.36rem 0.68rem; gap: 0.42rem; }
     .band, .closing { scroll-margin-top: 6.25rem; }
 
     .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0.9rem; padding-bottom: 0.6rem; row-gap: 0.2rem; }
@@ -967,7 +946,7 @@
     .brand { font-size: 1.12rem; gap: 0.5rem; }
     .topnav { gap: 0.6rem 0.8rem; }
     .topnav a { font-size: 0.74rem; }
-    .status-pill { font-size: 0.68rem; padding: 0.32rem 0.68rem 0.32rem 0.6rem; gap: 0.4rem; }
+    .topnav .store-link { font-size: 0.68rem; letter-spacing: 0.06em; padding: 0.3rem 0.66rem 0.3rem 0.58rem; gap: 0.36rem; }
     .eyebrow { letter-spacing: 0.2em; font-size: 0.63rem; gap: 0.55rem; }
     .eyebrow::before { width: 1.25rem; }
     .hero-actions { gap: 0.8rem 1.1rem; }
@@ -1005,7 +984,7 @@
       <a href="#plates">Plates</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
-      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Coming soon</span>
+      <a class="store-link" href="https://apps.apple.com/app/id6843150946">App Store</a>
     </nav>
   </div>
 </header>
@@ -1024,9 +1003,7 @@
         validated puzzles across five difficulties, with notes, three hint levels and automatic save,
         playable entirely offline.</p>
         <div class="hero-actions">
-          <!-- Replace with the live listing, e.g.
-               <a class="btn" href="https://apps.apple.com/app/idXXXXXXXXXX">Download on the App Store</a> -->
-          <span class="btn btn--soon">Coming soon to the App Store</span>
+          <a class="btn" href="https://apps.apple.com/app/id6843150946">Download on the App Store</a>
           <a class="quiet-link" href="#how">See how a puzzle goes</a>
         </div>
         <p class="fine hero-fine">US$1.99 &middot; one-time purchase &middot; iPhone and iPad &middot; iOS 17 or later &middot; no ads, no in-app purchases</p>
@@ -1241,11 +1218,9 @@
         <p class="eyebrow">For iPhone and iPad</p>
         <h2 id="closing-title">Pay once. Play offline.</h2>
         <p>Five hundred validated cross-sum puzzles, five difficulties, notes and three hint levels
-        &mdash; all bundled, all offline. Kakuro – No Ads! is coming to the App Store at US$1.99, with
+        &mdash; all bundled, all offline. Kakuro – No Ads! is on the App Store at US$1.99, with
         nothing else to buy.</p>
-        <!-- Replace with the live listing, e.g.
-             <a class="btn" href="https://apps.apple.com/app/idXXXXXXXXXX">Download on the App Store</a> -->
-        <span class="btn btn--soon">Coming soon to the App Store</span>
+        <a class="btn" href="https://apps.apple.com/app/id6843150946">Download on the App Store</a>
         <p class="fine">US$1.99 &middot; iOS 17+ &middot; 4+ &middot; portrait &middot; iPhone and iPad</p>
       </div>
     </div>
@@ -1267,7 +1242,7 @@
       <nav class="foot-nav" aria-label="Footer">
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
-        <span class="foot-soon">Coming soon</span>
+        <a href="https://apps.apple.com/app/id6843150946">App Store</a>
         <a href="mailto:support@rydergamestudio.com">Email</a>
       </nav>
       <div class="foot-meta">

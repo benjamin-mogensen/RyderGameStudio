@@ -383,16 +383,8 @@
       inset 0 -1px 0 rgba(8, 60, 56, 0.35),
       0 2px 3px rgba(0, 0, 0, 0.35),
       0 16px 30px -14px rgba(53, 214, 197, 0.55);
+    text-decoration: none;
     transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
-  }
-  .btn--soon { cursor: default; }
-  .btn-dot {
-    width: 7px;
-    height: 7px;
-    flex: none;
-    border-radius: 50%;
-    background: #05201E;
-    box-shadow: 0 0 0 3px rgba(5, 32, 30, 0.18);
   }
   a.btn:hover {
     color: #05201E;
@@ -857,19 +849,16 @@
 
   .foot-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.4rem; }
 
-  .foot-nav a, .foot-nav .foot-soon {
+  .foot-nav a {
     font-size: 0.82rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     padding-bottom: 2px;
-  }
-  .foot-nav a {
     color: var(--ink-soft);
     border-bottom: 1px solid transparent;
     transition: color 150ms ease, border-color 150ms ease;
   }
   .foot-nav a:hover { color: var(--ink); border-bottom-color: rgba(53, 214, 197, 0.55); }
-  .foot-nav .foot-soon { color: var(--accent); }
 
   .foot-meta .fine { margin: 0.15rem 0; }
 
@@ -990,7 +979,7 @@
       <a href="#plates">The board</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
-      <span class="store-link">Coming soon</span>
+      <a class="store-link" href="https://apps.apple.com/app/id6844984415">App Store</a>
     </nav>
   </div>
 </header>
@@ -1008,9 +997,8 @@
         hides at the top of the board, and every guess answers with two counts &mdash; right colour in the
         right place, right colour in the wrong place &mdash; never saying which peg matched which. That
         gap is the puzzle.</p>
-        <!-- Coming soon: when the App Store listing is live, swap this status pill for the App Store link. -->
         <div class="hero-actions">
-          <span class="btn btn--soon"><span class="btn-dot" aria-hidden="true"></span>Coming soon to the App Store</span>
+          <a class="btn" href="https://apps.apple.com/app/id6844984415">Download on the App Store</a>
           <a class="quiet-link" href="#plates">See the board</a>
         </div>
         <p class="fine hero-fine">Ten boards free for good &middot; one optional unlock for the other 300
@@ -1257,7 +1245,7 @@
           <span class="peg peg--blue peg--diamond"></span>
           <span class="peg peg--violet peg--hex"></span>
         </div>
-        <span class="btn btn--soon"><span class="btn-dot" aria-hidden="true"></span>Coming soon to the App Store</span>
+        <a class="btn" href="https://apps.apple.com/app/id6844984415">Download on the App Store</a>
         <p class="fine">Free download &middot; iOS 26+ &middot; iPhone, iPhone Duo and iPad</p>
       </div>
     </div>
@@ -1279,7 +1267,7 @@
       <nav class="foot-nav" aria-label="Footer">
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
-        <span class="foot-soon">Coming soon</span>
+        <a href="https://apps.apple.com/app/id6844984415">App Store</a>
         <a href="mailto:support@rydergamestudio.com">Email</a>
       </nav>
       <div class="foot-meta">

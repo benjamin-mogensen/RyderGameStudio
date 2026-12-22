@@ -196,7 +196,7 @@
   }
 
   .topnav a,
-  .topnav .status-pill {
+  .topnav .store-link {
     font-size: 0.86rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -210,26 +210,23 @@
   }
   .topnav a:hover { color: var(--ink); border-bottom-color: rgba(59, 111, 176, 0.6); }
 
-  .topnav .status-pill {
+  .topnav .store-link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1.05rem;
-    border: 1px solid rgba(59, 111, 176, 0.42);
+    border: 1px solid rgba(59, 111, 176, 0.45);
     border-radius: 999px;
     background: rgba(59, 111, 176, 0.08);
     color: var(--cobalt-deep);
     letter-spacing: 0.04em;
     white-space: nowrap;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
-  .topnav .status-pill::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--terracotta);
-    box-shadow: 0 0 0 3px rgba(200, 114, 78, 0.18);
+  .topnav .store-link:hover {
+    background: rgba(59, 111, 176, 0.15);
+    border-color: var(--cobalt-deep);
+    color: var(--ink);
   }
 
   /* ============================================================
@@ -404,10 +401,6 @@
   .btn:active { transform: translateY(0); filter: brightness(0.98); }
   .btn:focus-visible { outline: 2px solid var(--cobalt-deep); outline-offset: 3px; }
 
-  /* Status button: a real button shape, never a dead link. */
-  .btn--soon { cursor: default; }
-  .btn--soon:hover, .btn--soon:active { transform: none; filter: none; }
-
   /* Paper button for the dark closing ticket. */
   .btn--paper {
     border: 1px solid rgba(44, 42, 51, 0.32);
@@ -424,9 +417,10 @@
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.9),
       inset 0 -1px 0 rgba(120, 96, 60, 0.28),
-      0 2px 3px rgba(8, 14, 24, 0.35),
-      0 14px 28px -12px rgba(8, 14, 24, 0.6);
+      0 3px 4px rgba(8, 14, 24, 0.35),
+      0 18px 34px -12px rgba(8, 14, 24, 0.6);
   }
+  .btn--paper:focus-visible { outline: 2px solid #F8F1E2; outline-offset: 3px; }
 
   .quiet-link {
     display: inline-flex;
@@ -829,34 +823,16 @@
 
   .foot-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1.4rem; }
 
-  .foot-nav a,
-  .foot-nav .foot-status {
+  .foot-nav a {
     color: var(--text-2-deep);
     font-size: 0.82rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-  }
-
-  .foot-nav a {
     border-bottom: 1px solid transparent;
     padding-bottom: 2px;
     transition: color 150ms ease, border-color 150ms ease;
   }
   .foot-nav a:hover { color: var(--ink); border-bottom-color: rgba(59, 111, 176, 0.55); }
-
-  .foot-nav .foot-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-  .foot-nav .foot-status::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--terracotta);
-  }
 
   .foot-meta .fine { margin: 0.15rem 0; }
 
@@ -902,8 +878,8 @@
     .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
     .topnav { gap: 0.9rem; }
     .topnav a,
-    .topnav .status-pill { font-size: 0.78rem; letter-spacing: 0.05em; }
-    .topnav .status-pill { padding: 0.42rem 0.85rem; }
+    .topnav .store-link { font-size: 0.78rem; letter-spacing: 0.05em; }
+    .topnav .store-link { padding: 0.42rem 0.85rem; }
     .band { scroll-margin-top: 8rem; }
 
     .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 1.1rem; padding-bottom: 0.6rem; row-gap: 0.2rem; }
@@ -932,8 +908,8 @@
     .band { scroll-margin-top: 10rem; }
     .topnav { gap: 0.7rem; }
     .topnav a,
-    .topnav .status-pill { font-size: 0.74rem; }
-    .topnav .status-pill { padding: 0.38rem 0.7rem; }
+    .topnav .store-link { font-size: 0.74rem; }
+    .topnav .store-link { padding: 0.38rem 0.7rem; }
     .brand { font-size: 1.18rem; }
     .eyebrow { letter-spacing: 0.22em; font-size: 0.64rem; }
     .hero-actions { gap: 0.75rem 1rem; }
@@ -969,7 +945,7 @@
       <a href="#plates">Plates</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
-      <span class="status-pill">Coming soon</span>
+      <a class="store-link" href="https://apps.apple.com/app/id6843289534">App Store</a>
     </nav>
   </div>
 </header>
@@ -992,7 +968,7 @@
         and let it click into place: when the last edge meets the outline, the shape settles, and you
         can breathe out. No ads, no tracking, no account, and it plays with the Wi-Fi off.</p>
         <div class="hero-actions">
-          <span class="btn btn--soon">Coming soon to the App Store</span>
+          <a class="btn" href="https://apps.apple.com/app/id6843289534">Download on the App Store</a>
           <a class="quiet-link" href="#how">See how a puzzle goes <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
         <p class="fine hero-fine">Free &middot; iPhone and iPad &middot; iOS 18+ &middot; no ads, no tracking &middot; one optional $2.99 unlock</p>
@@ -1202,10 +1178,10 @@
              alt="The Tangram – No Ads! app icon: seven coloured tangram pieces arranged into a diamond on cream paper.">
         <p class="eyebrow">The Printed Atlas</p>
         <h2 id="closing-title">Pick up a piece. Let it click.</h2>
-        <p>Tangram – No Ads! is coming soon to the App Store for iPhone and iPad. Begin with First
+        <p>Tangram – No Ads! is out now on the App Store for iPhone and iPad. Begin with First
         Steps and Menagerie, try today's Daily, or open Studio and make something of your own &mdash;
         with no ads, no account and no timer in the way.</p>
-        <span class="btn btn--paper btn--soon">Coming soon to the App Store</span>
+        <a class="btn btn--paper" href="https://apps.apple.com/app/id6843289534">Download on the App Store</a>
         <p class="fine">Free &middot; iOS 18+ &middot; 4+ &middot; iPhone and iPad<br>$2.99 one-time Unlock All, no subscription</p>
       </div>
     </div>
@@ -1227,7 +1203,7 @@
       <nav class="foot-nav" aria-label="Footer">
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy</a>
-        <span class="foot-status">Coming soon</span>
+        <a href="https://apps.apple.com/app/id6843289534">App Store</a>
         <a href="mailto:support@rydergamestudio.com">Email</a>
       </nav>
       <div class="foot-meta">

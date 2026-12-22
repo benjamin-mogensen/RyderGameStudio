@@ -1,7 +1,7 @@
 {
   "base_url": "https://benjamin-mogensen.github.io/RyderGameStudio",
   "sites_dir": "games",
-  "note": "Single source of truth for the sibling game sites mirrored under games/. Change base_url, then run `python3 tools/sync_sites.py` to update canonical/OG URLs in the mirrored copies, sitemap.xml and robots.txt.",
+  "note": "Single source of truth for the sibling game sites mirrored under games/. Change base_url, then run `python3 tools/sync_sites.py` to update canonical/OG URLs in the mirrored copies, sitemap.xml and robots.txt. Order here matches the catalogue order on the studio pages.",
   "games": [
     {
       "slug": "tradecrest",
@@ -18,6 +18,14 @@
       "name": "Sudoku – No Ads!",
       "status": "live",
       "app_store": "https://apps.apple.com/app/id6842625247",
+      "pages": ["index.html", "support.html", "privacy.html"]
+    },
+    {
+      "slug": "tangram",
+      "source": "tangram-site",
+      "name": "Tangram – No Ads!",
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6843289534",
       "pages": ["index.html", "support.html", "privacy.html"]
     },
     {
@@ -40,32 +48,32 @@
       "slug": "codebreaker",
       "source": "codebreaker-site",
       "name": "Codebreaker – No Ads!",
-      "status": "soon",
-      "app_store": null,
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6844984415",
       "pages": ["index.html", "support.html", "privacy.html"]
     },
     {
       "slug": "word-search",
       "source": "word-search-site",
       "name": "Word Search – No Ads!",
-      "status": "soon",
-      "app_store": null,
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6843500156",
       "pages": ["index.html", "support.html", "privacy.html"]
     },
     {
       "slug": "loopbound",
       "source": "loopbound-site",
       "name": "Loopbound",
-      "status": "soon",
-      "app_store": null,
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6844295580",
       "pages": ["index.html", "support.html", "privacy.html"]
     },
     {
       "slug": "kakuro",
       "source": "kakuro-site",
       "name": "Kakuro – No Ads!",
-      "status": "soon",
-      "app_store": null,
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6843150946",
       "pages": ["index.html", "support.html", "privacy.html"]
     },
     {
@@ -80,24 +88,16 @@
       "slug": "bloomdew",
       "source": "bloomdew-site",
       "name": "Bloomdew",
-      "status": "soon",
-      "app_store": null,
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6849320148",
       "pages": ["index.html", "support.html", "privacy.html"]
     },
     {
       "slug": "sunpatch",
       "source": "sunpatch-site",
       "name": "Sunpatch",
-      "status": "soon",
-      "app_store": null,
-      "pages": ["index.html", "support.html", "privacy.html"]
-    },
-    {
-      "slug": "tangram",
-      "source": "tangram-site",
-      "name": "Tangram – No Ads!",
-      "status": "soon",
-      "app_store": null,
+      "status": "live",
+      "app_store": "https://apps.apple.com/app/id6837695865",
       "pages": ["index.html", "support.html", "privacy.html"]
     }
   ]

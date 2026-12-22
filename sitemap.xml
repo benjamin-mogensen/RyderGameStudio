@@ -76,6 +76,21 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/index.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/support.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/privacy.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://benjamin-mogensen.github.io/RyderGameStudio/games/pebblefield/index.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
@@ -207,21 +222,6 @@
   </url>
   <url>
     <loc>https://benjamin-mogensen.github.io/RyderGameStudio/games/sunpatch/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/index.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/support.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/privacy.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.4</priority>
   </url>

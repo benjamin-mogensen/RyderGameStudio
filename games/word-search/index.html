@@ -240,9 +240,8 @@
   .topnav .store-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.48rem 1rem;
-    border: 1px solid var(--rule);
+    padding: 0.46rem 1rem;
+    border: 1px solid rgba(168, 55, 26, 0.42);
     border-radius: 999px;
     background: var(--card);
     color: var(--ink);
@@ -252,18 +251,15 @@
     line-height: 1.2;
     text-transform: uppercase;
     white-space: nowrap;
-    cursor: default;
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 4px 10px -6px rgba(31, 58, 77, 0.3);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
-  .topnav .store-link::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--tomato);
-    box-shadow: 0 0 0 3px rgba(228, 87, 46, 0.18);
+  .topnav a.store-link:hover {
+    background: #FFF3DE;
+    border-color: var(--tomato-deep);
+    color: var(--ink);
   }
+  .topnav a.store-link:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
 
   /* ============================================================
      Hero
@@ -413,15 +409,6 @@
       0 2px 3px rgba(31, 58, 77, 0.22),
       0 14px 26px -14px rgba(31, 58, 77, 0.45);
     transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
-  }
-  .btn--soon { cursor: default; }
-  .btn-dot {
-    width: 7px;
-    height: 7px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--tomato-deep);
-    box-shadow: 0 0 0 3px rgba(255, 251, 242, 0.5);
   }
   a.btn:hover {
     color: var(--ink);
@@ -918,7 +905,7 @@
     color: #CFC4B0;
   }
 
-  .ticket :focus-visible { outline-color: var(--mustard); }
+  .ticket :focus-visible, .ticket a.btn:focus-visible { outline-color: var(--mustard); }
 
   /* ============================================================
      Footer
@@ -969,25 +956,6 @@
   }
   .foot-nav a:hover { color: var(--ink); border-bottom-color: var(--tomato); }
 
-  .foot-soon {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--tomato-deep);
-  }
-  .foot-soon::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--tomato);
-  }
-
   .foot-meta .fine { margin: 0.15rem 0; }
 
   /* ============================================================
@@ -1023,7 +991,7 @@
     .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
     .topnav { gap: 0.45rem 0.7rem; }
     .topnav a { font-size: 0.74rem; letter-spacing: 0.035em; }
-    .topnav .store-link { padding: 0.36rem 0.62rem; font-size: 0.68rem; letter-spacing: 0.05em; gap: 0.4rem; }
+    .topnav .store-link { padding: 0.36rem 0.62rem; font-size: 0.68rem; letter-spacing: 0.05em; }
     .band, .closing { scroll-margin-top: 6.75rem; }
 
     .device { max-width: min(19rem, 78vw); }
@@ -1063,8 +1031,7 @@
     .masthead-inner { padding-top: 0.6rem; padding-bottom: 0.6rem; gap: 0.45rem 1rem; }
     .topnav { gap: 0.4rem 0.55rem; }
     .topnav a { font-size: 0.69rem; letter-spacing: 0.02em; }
-    .topnav .store-link { padding: 0.3rem 0.5rem; font-size: 0.63rem; letter-spacing: 0.03em; gap: 0.32rem; }
-    .topnav .store-link::before { width: 6px; height: 6px; }
+    .topnav .store-link { padding: 0.3rem 0.5rem; font-size: 0.63rem; letter-spacing: 0.03em; }
     .brand { font-size: 1.16rem; }
     .eyebrow { letter-spacing: 0.2em; font-size: 0.63rem; }
     .hero-actions { gap: 0.75rem 1rem; }
@@ -1103,7 +1070,7 @@
       <a href="#plates">Screens</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
-      <span class="store-link">Coming soon</span>
+      <a class="store-link" href="https://apps.apple.com/app/id6843500156">App Store</a>
     </nav>
   </div>
 </header>
@@ -1120,9 +1087,8 @@
         <p class="hero-lede">Twelve illustrated categories and 300 boards in each of English and Spanish,
         from a quick 8&times;8 to a Giant 20&times;20. Warm paper, real words, and no ads, no accounts
         or tracking in the way.</p>
-        <!-- Coming soon: when the App Store listing is live, swap this status pill for the App Store link. -->
         <div class="hero-actions">
-          <span class="btn btn--soon"><span class="btn-dot" aria-hidden="true"></span>Coming soon to the App Store</span>
+          <a class="btn" href="https://apps.apple.com/app/id6843500156">Download on the App Store</a>
           <a class="quiet-link" href="#how">See how a board goes <span aria-hidden="true">&darr;</span></a>
         </div>
         <p class="fine hero-fine">Free download &middot; 10 boards free in each language &middot; one-time
@@ -1375,8 +1341,7 @@
         <h2 id="closing-title">Nothing between you and the page.</h2>
         <p>Ten boards in each language are free to play, and a single All Boards purchase opens the
         other 580 in English and Spanish. Warm paper, real words, and no ads in the way.</p>
-        <!-- Coming soon: when the App Store listing is live, swap this status pill for the App Store link. -->
-        <span class="btn btn--soon"><span class="btn-dot" aria-hidden="true"></span>Coming soon to the App Store</span>
+        <a class="btn" href="https://apps.apple.com/app/id6843500156">Download on the App Store</a>
         <p class="fine">Free download &middot; iOS 17+ &middot; 10 free boards in each language, one-time
         unlock &middot; iPhone, iPad and Mac-class wide windows</p>
       </div>
@@ -1400,7 +1365,7 @@
       <nav class="foot-nav" aria-label="Footer">
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
-        <span class="foot-soon">Coming soon</span>
+        <a href="https://apps.apple.com/app/id6843500156">App Store</a>
         <a href="mailto:support@rydergamestudio.com">Email</a>
       </nav>
       <div class="foot-meta">
