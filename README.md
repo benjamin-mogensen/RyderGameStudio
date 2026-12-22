@@ -33,14 +33,14 @@ Base URL: `https://rydergamestudio.com` (set in `tools/sites.json`).
 | Sudoku – No Ads! | `sudoku` | `…/games/sudoku/` | `…/games/sudoku/privacy.html` | `…/games/sudoku/support.html` | [id6842625247](https://apps.apple.com/app/id6842625247) |
 | Pebblefield – No Ads! | `pebblefield` | `…/games/pebblefield/` | `…/games/pebblefield/privacy.html` | `…/games/pebblefield/support.html` | [id6842894784](https://apps.apple.com/app/id6842894784) |
 | Nonogram – No Ads! | `nonogram` | `…/games/nonogram/` | `…/games/nonogram/privacy.html` | `…/games/nonogram/support.html` | [id6842966939](https://apps.apple.com/app/id6842966939) |
-| Codebreaker – No Ads! | `codebreaker` | `…/games/codebreaker/` | `…/games/codebreaker/privacy.html` | `…/games/codebreaker/support.html` | Coming soon |
-| Word Search – No Ads! | `word-search` | `…/games/word-search/` | `…/games/word-search/privacy.html` | `…/games/word-search/support.html` | Coming soon |
-| Loopbound | `loopbound` | `…/games/loopbound/` | `…/games/loopbound/privacy.html` | `…/games/loopbound/support.html` | Coming soon |
-| Kakuro – No Ads! | `kakuro` | `…/games/kakuro/` | `…/games/kakuro/privacy.html` | `…/games/kakuro/support.html` | Coming soon |
+| Codebreaker – No Ads! | `codebreaker` | `…/games/codebreaker/` | `…/games/codebreaker/privacy.html` | `…/games/codebreaker/support.html` | [id6844984415](https://apps.apple.com/app/id6844984415) |
+| Word Search – No Ads! | `word-search` | `…/games/word-search/` | `…/games/word-search/privacy.html` | `…/games/word-search/support.html` | [id6843500156](https://apps.apple.com/app/id6843500156) |
+| Loopbound | `loopbound` | `…/games/loopbound/` | `…/games/loopbound/privacy.html` | `…/games/loopbound/support.html` | [id6844295580](https://apps.apple.com/app/id6844295580) |
+| Kakuro – No Ads! | `kakuro` | `…/games/kakuro/` | `…/games/kakuro/privacy.html` | `…/games/kakuro/support.html` | [id6843150946](https://apps.apple.com/app/id6843150946) |
 | Spellbrew | `spellbrew` | `…/games/spellbrew/` | `…/games/spellbrew/privacy.html` | `…/games/spellbrew/support.html` | Coming soon |
-| Bloomdew | `bloomdew` | `…/games/bloomdew/` | `…/games/bloomdew/privacy.html` | `…/games/bloomdew/support.html` | Coming soon |
-| Sunpatch | `sunpatch` | `…/games/sunpatch/` | `…/games/sunpatch/privacy.html` | `…/games/sunpatch/support.html` | Coming soon |
-| Tangram – No Ads! | `tangram` | `…/games/tangram/` | `…/games/tangram/privacy.html` | `…/games/tangram/support.html` | Coming soon |
+| Bloomdew | `bloomdew` | `…/games/bloomdew/` | `…/games/bloomdew/privacy.html` | `…/games/bloomdew/support.html` | [id6849320148](https://apps.apple.com/app/id6849320148) |
+| Sunpatch | `sunpatch` | `…/games/sunpatch/` | `…/games/sunpatch/privacy.html` | `…/games/sunpatch/support.html` | [id6837695865](https://apps.apple.com/app/id6837695865) |
+| Tangram – No Ads! | `tangram` | `…/games/tangram/` | `…/games/tangram/privacy.html` | `…/games/tangram/support.html` | [id6843289534](https://apps.apple.com/app/id6843289534) |
 
 Tradecrest also has `press.html`, `press-es.html`, `support-es.html` and `privacy-es.html` under
 `games/tradecrest/`. The older per-game sites (`…/sudoku-site/`, `…/tradewinds-site/` …) are still
