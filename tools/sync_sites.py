@@ -105,7 +105,7 @@ def update_stats(games):
     values = {'games': total, 'live': live}
     touched = []
     for dirpath, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in ('games', 'Art', '.git', 'assets')]
+        dirs[:] = [d for d in dirs if d not in ('games', '.git', 'assets')]
         for name in files:
             if not name.endswith('.html'):
                 continue
