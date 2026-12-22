@@ -15,7 +15,7 @@ no cookies and no analytics.
 | `support.html` | Support hub — direct email plus a per-game support/privacy index |
 | `privacy.html` | Website privacy statement (static site, no data collected) + links to every game's policy |
 | `404.html` | Not-found page (uses absolute URLs so it works at any missing path) |
-| `games/<slug>/` | Each game's mini-site (marketing, support, privacy; Tradecrest also has press kits and media). Mirrored from its sibling repo, except studio-owned Spellbrew, whose pages live here |
+| `games/<slug>/` | Each game's mini-site (marketing, support, privacy; Tradecrest also has press kits and media). All pages are owned and edited directly in this repo |
 | `assets/css/site.css` | The one stylesheet for the studio pages, with all colours and fonts as `:root` tokens (the game sites keep their own styles) |
 | `assets/brand/` | RGS logo lockups (SVG/PNG), favicons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`), `og.png`, `rgs-studio-logo-pack.zip` (root `favicon.ico` is the fallback) |
 | `assets/games/icons/<slug>.png` | 256 px icon for each game, used on the studio pages |
@@ -43,46 +43,34 @@ Base URL: `https://rydergamestudio.com` (set in `tools/sites.json`).
 | Tangram – No Ads! | `tangram` | `…/games/tangram/` | `…/games/tangram/privacy.html` | `…/games/tangram/support.html` | [id6843289534](https://apps.apple.com/app/id6843289534) |
 
 Tradecrest also has `press.html`, `press-es.html`, `support-es.html` and `privacy-es.html` under
-`games/tradecrest/`. The older per-game sites (`…/sudoku-site/`, `…/tradewinds-site/` …) are still
-published and untouched; the copies here are the ones to use going forward. `games/spellbrew/` is
-studio-owned: those pages are edited here directly and have no sibling site repo.
+`games/tradecrest/`. Every game mini-site now lives in this repo and is the source of truth. The
+older per-game repositories are being decommissioned once App Store Connect metadata points here.
 
 ## How it is put together
 
 - **No build step.** Every page is hand-editable static HTML. Only relative links are used inside the
   studio pages, so the site works at a user-site root (`https://<user>.github.io/`) or a project
   sub-path (`https://<user>.github.io/RyderGameStudio/`).
-- **Most game mini-sites are mirrors.** For every game with a sibling repository (`../sudoku-site`,
-  `../tradecrest-site`, …), that repository stays the source of truth for its pages. `source` in
-  `tools/sites.json` is the legacy repo name and URL prefix; the optional `source_dir` names a
-  differently-named local checkout (Tradecrest: `tradecrest-site` ↔ `tradewinds-site`).
-  `tools/sync_sites.py` copies them into `games/<slug>/` and, in the copies only:
-  1. drops `.git`, `README.md`, `.gitignore`, `.nojekyll`, `.DS_Store`;
-  2. rewrites the old `https://benjamin-mogensen.github.io/<repo>/` URLs to `<base_url>/games/<slug>/`;
-  3. injects a small theme-agnostic **"Ryder Game Studio"** return link before `</body>`
-     (`<!-- rgs:return:start --> … <!-- rgs:return:end -->`, next to the home link `../../index.html`);
-  4. refreshes the game counters on the studio pages (`<!--rgs:stat:games-->`, `<!--rgs:stat:live-->`);
-  5. rewrites `sitemap.xml` and `robots.txt`.
-  Nothing in the sibling repos is modified, and only `games/<slug>/`, `sitemap.xml`, `robots.txt`
-  and the stat markers are ever touched here.
-- **Studio-owned mini-sites live here.** A game with `"source": null` in `tools/sites.json`
-  (currently Spellbrew) has no sibling repo: `games/<slug>/` is the source of truth and is edited
-  directly. `tools/sync_sites.py` skips those games and never deletes or overwrites their pages,
-  while `--check`, the counters, `tools/check_links.py` and `sitemap.xml` still cover them.
-- **One manifest.** `tools/sites.json` lists every game (slug, source repo or `null` when
-  studio-owned, status, App Store link, pages) and the single `base_url`. Change `base_url` there
-  and run the sync: the copies, the canonical/OG URLs in the studio pages (tracked by
-  `<meta name="rgs:base">`), `404.html`, `sitemap.xml` and `robots.txt` all follow.
+- **Every game mini-site lives here.** The pages under `games/<slug>/` are owned and edited
+  directly in this repo; no sibling repository is read, copied or overwritten. Each game page
+  carries a small theme-agnostic **"Ryder Game Studio"** return link before `</body>`
+  (`<!-- rgs:return:start --> … <!-- rgs:return:end -->`, next to the home link `../../index.html`).
+- **One manifest.** `tools/sites.json` lists every game (slug, status, App Store link, pages) and
+  the single `base_url`. `tools/sync_sites.py` never touches game pages; it refreshes the game
+  counters on the studio pages (`<!--rgs:stat:games-->`, `<!--rgs:stat:live-->`) and regenerates
+  `sitemap.xml` and `robots.txt`. Change `base_url` there and run it: the canonical/OG URLs in the
+  studio pages (tracked by `<meta name="rgs:base">`), `404.html`, `sitemap.xml` and `robots.txt`
+  all follow.
 - **Excluded on purpose:** `tilly-the-tiger-uploads` (a private YouTube upload tool, not a game) and
   `koka` (a fan page, not a studio product).
 
 ## Everyday commands
 
 ```sh
-# re-mirror every sibling-owned game, skip studio-owned pages, refresh sitemap/robots/stats
+# verify manifest pages exist, then refresh stats, sitemap.xml and robots.txt
 python3 tools/sync_sites.py
 
-# quick integrity check of the manifest and the game page copies
+# quick integrity check of the manifest against the game pages
 python3 tools/sync_sites.py --check
 
 # QA the whole site: local links, anchors, alt text, stale URLs, return links, sitemap
@@ -110,16 +98,16 @@ deliberately uses absolute URLs (GitHub Pages serves it for missing paths at any
   custom property in `:root` in `assets/css/site.css`; a game card is themed with a `tint--<slug>`
   class that sets `--ga` (gradient tint) and `--gb` (ground colour) from those tokens, and every
   phone tile holds a real screenshot. Do not add literal colours to selectors — add or use a token.
-- **A game's own pages:** edit them in the sibling repo, then run `python3 tools/sync_sites.py`.
-  For a studio-owned game (`"source": null`, currently Spellbrew) edit `games/<slug>/` directly —
-  the sync skips it and leaves its pages untouched.
+- **A game's own pages:** edit them directly under `games/<slug>/`. `tools/sync_sites.py` never
+  overwrites game pages; run it only after changing the manifest or `base_url`.
 - **Screenshots on the home page:** the studio pages use their own copies in
   `assets/games/shots/<slug>-game.jpg` (720 px wide, prepared from each game's newest captures), so
-  the studio pages do not depend on the mirrored game folders. To refresh one, replace that JPG with
+  the studio pages do not depend on the game folders. To refresh one, replace that JPG with
   the same crop; the `width` / `height` attributes in the HTML stay 720×1564 (1565 for Spellbrew).
-  Tradecrest still points at its mirrored `games/tradecrest/assets/shot-map-city.jpg`.
+  Tradecrest still points at `games/tradecrest/assets/shot-map-city.jpg`.
 - **Status changes:** set `"status": "live"` and add the `app_store` URL in `tools/sites.json`, then
-  update the chip and link in `index.html` and `games/index.html`; the sync keeps the counters right.
+  update the chip and link in `index.html` and `games/index.html`; run the script to keep the
+  counters and sitemap right.
 
 ## Publishing (GitHub Pages)
 

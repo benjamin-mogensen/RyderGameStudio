@@ -11,7 +11,7 @@ Checks, across every HTML file on the site:
   * every <img> has an alt attribute,
   * absolute canonical / og:url / og:image URLs use base_url from tools/sites.json,
   * every game in tools/sites.json is linked from the home page, the catalogue and the footer,
-  * every mirrored game page carries the Ryder Game Studio return link pointing at the site root,
+  * every game page carries the Ryder Game Studio return link pointing at the site root,
   * sitemap.xml entries map to real files and robots.txt names the sitemap.
 
 With --external, http(s) links and images are also requested (HEAD, falling back to GET)
@@ -155,7 +155,7 @@ def main():
 
     for name, (p, html, path) in pages.items():
         here = os.path.dirname(path)
-        is_game_copy = name.startswith(sites_dir + '/') and name.count('/') >= 2
+        is_game_page = name.startswith(sites_dir + '/') and name.count('/') >= 2
 
         # duplicate ids
         seen = set()
@@ -224,8 +224,8 @@ def main():
             if 'canonical' in rel_ and not href.startswith(base):
                 problems.append((name, 'canonical uses %s (expected %s)' % (href, base)))
 
-        # mirrored game pages: return link present and resolving to the site root index.html
-        if is_game_copy:
+        # game pages: return link present and resolving to the site root index.html
+        if is_game_page:
             m = re.search(r'<!-- rgs:return:start -->(.*?)<!-- rgs:return:end -->', html, re.S)
             if not m:
                 problems.append((name, 'missing Ryder Game Studio return link block'))
@@ -248,7 +248,7 @@ def main():
         slug = g['slug']
         gdir = os.path.join(ROOT, sites_dir, slug)
         if not os.path.isdir(gdir):
-            problems.append((sites_dir + '/' + slug, 'directory missing — run tools/sync_sites.py'))
+            problems.append((sites_dir + '/' + slug, 'directory missing'))
             continue
         for required in ('index.html', 'privacy.html', 'support.html'):
             if not os.path.isfile(os.path.join(gdir, required)):
@@ -256,14 +256,6 @@ def main():
         for page in g['pages']:
             if not os.path.isfile(os.path.join(gdir, page)):
                 problems.append((sites_dir + '/' + slug, 'manifest lists %s but the file is missing' % page))
-        # stale links back to the retired sibling repo URL instead of the new home
-        # (studio-owned games have no `source`, so there is no legacy prefix to check)
-        source = g.get('source')
-        if source:
-            legacy = 'https://benjamin-mogensen.github.io/%s/' % source
-            for name, (_p, html, _path) in pages.items():
-                if name.startswith(sites_dir + '/' + slug + '/') and legacy in html:
-                    problems.append((name, 'still contains legacy URL %s' % legacy))
 
     # 5. sitemap + robots
     sm_path = os.path.join(ROOT, 'sitemap.xml')
