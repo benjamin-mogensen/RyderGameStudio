@@ -3,99 +3,1239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pebblefield – No Ads!</title>
-<meta name="description" content="A gentle Minesweeper-style garden puzzle for iPhone and iPad. Clear every safe tile — no ads, no accounts, no tracking.">
-<link rel="icon" href="images/icon.png">
+<title>Pebblefield – No Ads! — A gentle garden puzzle</title>
+<meta name="description" content="A gentle Minesweeper-style garden puzzle for iPhone and iPad. Five gardens, a first tap that is always safe and a save after every move — no ads, no tracking, offline.">
+<meta name="theme-color" content="#FFF6E5">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/pebblefield/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pebblefield – No Ads!">
+<meta property="og:title" content="Pebblefield – No Ads! — A gentle garden puzzle">
+<meta property="og:description" content="Minesweeper redrawn as a sunny garden: five gardens from 8 × 8 to 14 × 9, a first tap that is always safe, and a save after every move. Pay once, play offline, no ads.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/pebblefield/">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/pebblefield/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pebblefield – No Ads! — A gentle garden puzzle">
+<meta name="twitter:description" content="A gentle Minesweeper-style garden puzzle for iPhone and iPad. Five gardens, a safe first tap, a save after every move — no ads, no tracking, offline.">
 <style>
+  /* ============================================================
+     Tokens — the game's own palette (sunny garden board UI)
+     ============================================================ */
   :root {
-    color-scheme: light dark;
-    --ink: #2f3b33;
-    --ink-soft: #5c6b5f;
-    --paper: #fff6e5;
-    --card: #fffdf7;
-    --sage: #afc6a5;
-    --forest: #496b55;
-    --butter: #f0d47a;
+    color-scheme: light;
+
+    --ground-top: #FFF6E5;
+    --ground-mid: #FBF1DC;
+    --ground-bottom: #E4D6B6;
+
+    --paper: #FFFBF0;
+    --card: #FFFDF7;
+
+    --ink: #2F3B33;
+    --ink-soft: #5C6B5F;
+    --muted: #4D5B51;
+
+    --moss: #496B55;
+    --moss-deep: #36513F;
+    --moss-ink: #3B5A46;
+    --sage: #AFC6A5;
+    --sage-pale: #DCE8D5;
+    --butter: #F0D47A;
+    --clay: #D96A57;
+
+    --hairline: #C7B98F;
+    --hairline-soft: rgba(199, 185, 143, 0.52);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
+    --measure: 34rem;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #eef3ea;
-      --ink-soft: #b8c4b6;
-      --paper: #1d2620;
-      --card: #26312a;
-      --sage: #6f8a68;
-      --forest: #a7c8ac;
-      --butter: #e6c97a;
-    }
-  }
-  * { box-sizing: border-box; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--ground-bottom); scroll-behavior: smooth; }
+
   body {
     margin: 0;
-    background: var(--paper);
+    overflow-x: hidden;
     color: var(--ink);
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 400 1.0625rem/1.72 var(--sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  .wrap { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; text-align: center; }
-  .icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 10px 24px rgba(47,59,51,.18); }
-  h1 { font-size: 2.1rem; line-height: 1.15; margin: 1.25rem 0 .5rem; letter-spacing: -.02em; }
-  .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 34rem; margin: 0 auto; }
-  .promise {
-    display: inline-block; margin-top: 1.25rem; padding: .5rem 1rem;
-    border-radius: 999px; background: color-mix(in srgb, var(--sage) 45%, transparent);
-    font-size: .95rem; font-weight: 600; letter-spacing: .01em;
+
+  /* The garden: warm cream ground, a sage light, a low sun and a grain of shadow. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(72% 52% at 10% -4%, rgba(255, 251, 240, 0.92), transparent 64%),
+      radial-gradient(58% 48% at 94% 6%, rgba(240, 212, 122, 0.30), transparent 64%),
+      radial-gradient(85% 60% at 102% 42%, rgba(175, 198, 165, 0.28), transparent 66%),
+      radial-gradient(120% 80% at 50% 112%, rgba(199, 185, 143, 0.36), transparent 64%),
+      linear-gradient(180deg, var(--ground-top) 0%, var(--ground-mid) 48%, var(--ground-bottom) 100%);
   }
-  .shots {
-    display: flex; gap: 1rem; justify-content: center; margin: 2.75rem auto 0;
-    max-width: 100%; overflow-x: auto; padding: 0 0 .75rem;
-    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+
+  ::selection { background: rgba(73, 107, 85, 0.24); color: var(--ink); }
+
+  a { color: var(--moss-ink); text-decoration: none; }
+  a:hover { color: var(--ink); }
+
+  p a, li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(73, 107, 85, 0.45);
   }
-  .shots img {
-    flex: 0 0 auto; width: 30%; max-width: 240px; height: auto; border-radius: 22px;
-    box-shadow: 0 12px 30px rgba(47,59,51,.16); scroll-snap-align: center;
+  p a:hover, li a:hover { text-decoration-color: var(--moss); }
+
+  :focus-visible {
+    outline: 2px solid var(--moss-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
-  body { overflow-x: hidden; }
-  .links { margin-top: 2.75rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
-  a { color: var(--forest); }
-  .links a { font-weight: 600; text-decoration: none; border-bottom: 2px solid color-mix(in srgb, var(--forest) 35%, transparent); }
-  footer { margin-top: 3.5rem; font-size: .9rem; color: var(--ink-soft); }
-  .store {
-    display: inline-block; margin-top: 2.25rem; padding: .9rem 1.75rem; border-radius: 999px;
-    background: #3f6b52; color: #fff; font-weight: 700; font-size: 1.05rem;
-    text-decoration: none; box-shadow: 0 8px 20px rgba(47,59,51,.22);
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
-  .store:hover, .store:focus { background: #345a44; }
-  .store-note { margin: .8rem 0 0; font-size: .95rem; color: var(--ink-soft); }
-  @media (max-width: 480px) {
-    .shots { justify-content: flex-start; }
-    .shots img { width: 62%; }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
+  }
+  .skip:focus { left: 0; top: 0; }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ============================================================
+     Masthead
+     ============================================================ */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 246, 229, 0.84);
+    border-bottom: 1px solid var(--hairline-soft);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.004em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand:hover { color: var(--ink); }
+  .brand-sub {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--moss-ink);
+  }
+
+  /* A single covered garden tile, cut small. */
+  .brand-mark {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    border-radius: 4px;
+    transform: rotate(-6deg);
+    background: linear-gradient(145deg, #C3DAB8 0%, var(--sage) 28%, var(--moss) 68%, #35523F 100%);
+    box-shadow: 0 0 0 1px rgba(47, 59, 51, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 4px rgba(47, 59, 51, 0.22);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.84rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--ink); border-bottom-color: rgba(73, 107, 85, 0.55); }
+
+  .topnav .store-link {
+    padding: 0.5rem 1.05rem;
+    border: 1px solid rgba(73, 107, 85, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 251, 240, 0.72);
+    color: var(--moss-ink);
+    letter-spacing: 0.04em;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .topnav .store-link:hover {
+    background: var(--moss);
+    border-color: var(--moss-deep);
+    color: var(--paper);
+  }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.75rem, 6.5vw, 5.5rem) 0 clamp(3rem, 7vw, 6rem);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(46% 58% at 76% 46%, rgba(175, 198, 165, 0.36), transparent 68%),
+      radial-gradient(36% 42% at 92% 10%, rgba(240, 212, 122, 0.42), transparent 70%),
+      radial-gradient(64% 54% at 8% 6%, rgba(255, 251, 240, 0.95), transparent 72%),
+      linear-gradient(180deg, rgba(255, 251, 240, 0.4) 0%, transparent 64%);
+  }
+
+  /* Soft garden-bed dots fading up from the foot of the hero. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image: radial-gradient(rgba(73, 107, 85, 0.22) 1.3px, transparent 1.4px);
+    background-size: 21px 21px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 88%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 88%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.15rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--moss-ink);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(73, 107, 85, 0.12), var(--moss));
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(3rem, 6.4vw, 5.2rem);
+    line-height: 0.94;
+    letter-spacing: -0.024em;
+    color: var(--ink);
+  }
+  .h1-name { display: block; }
+  .h1-tag {
+    display: block;
+    margin-top: 0.14em;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 0.56em;
+    letter-spacing: -0.008em;
+    color: var(--moss-ink);
+  }
+
+  .hero-line {
+    margin: 1.25rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.22rem, 2.1vw, 1.6rem);
+    line-height: 1.35;
+    color: var(--moss-ink);
+    max-width: 26rem;
+  }
+
+  .hero-lede {
+    margin: 1.15rem 0 0;
+    max-width: 31rem;
+    color: var(--ink-soft);
+    font-size: 1.0125rem;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* Garden-green button: soft top light, deep moss body, quiet shadow. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.92rem 1.55rem;
+    border-radius: 12px;
+    border: 1px solid rgba(30, 48, 37, 0.55);
+    background: linear-gradient(180deg, #5C8269 0%, #4F745D 26%, #456852 62%, #375340 100%);
+    color: var(--paper);
+    font-size: 0.97rem;
+    font-weight: 600;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 rgba(18, 34, 24, 0.4),
+      0 2px 3px rgba(47, 59, 51, 0.24),
+      0 14px 28px -14px rgba(47, 59, 51, 0.68);
+    transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+  .btn:hover {
+    color: var(--paper);
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(18, 34, 24, 0.4),
+      0 3px 4px rgba(47, 59, 51, 0.24),
+      0 18px 34px -14px rgba(47, 59, 51, 0.7);
+  }
+  .btn:active { transform: translateY(0); filter: brightness(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--moss-ink); outline-offset: 3px; }
+
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: var(--moss-ink);
+    border-bottom: 1px solid rgba(73, 107, 85, 0.4);
+    padding-bottom: 3px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .quiet-link:hover { color: var(--ink); border-bottom-color: var(--moss); }
+
+  .fine {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-fine { margin-top: 1rem; }
+
+  /* ---- The device: a warm porcelain bezel around a real capture ---- */
+  .device {
+    margin: 0;
+    position: relative;
+    z-index: 0;
+    justify-self: center;
+    width: 100%;
+    max-width: 21.5rem;
+  }
+
+  /* A lavender pebble and a sage leaf resting behind the phone. */
+  .device::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -1.5rem;
+    right: -2.3rem;
+    width: 6.2rem;
+    height: 6.2rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #EAE3F5 0%, #CFC4E4 56%, #AC9EC9 100%);
+    box-shadow: inset -7px -9px 16px rgba(92, 79, 124, 0.2), 0 16px 28px -16px rgba(47, 59, 51, 0.42);
+  }
+  .device::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -2.9rem;
+    bottom: 3.4rem;
+    width: 4.8rem;
+    height: 2.5rem;
+    border-radius: 0 88% 0 88%;
+    transform: rotate(-26deg);
+    background: linear-gradient(145deg, #B4CEA6 0%, var(--sage) 34%, var(--moss) 92%);
+    box-shadow: 0 10px 20px -12px rgba(47, 59, 51, 0.4);
+    opacity: 0.92;
+  }
+
+  .device-body {
+    position: relative;
+    padding: clamp(8px, 0.85vw, 11px);
+    border-radius: clamp(34px, 3.3vw, 44px);
+    background: linear-gradient(152deg, #FCF7EA 0%, #E0D3B2 16%, #BBA981 52%, #DBCEAC 84%, #F6EFDD 100%);
+    transform: rotate(-1.4deg);
+    box-shadow:
+      0 0 0 1px rgba(47, 59, 51, 0.24),
+      inset 0 0 0 1px rgba(255, 251, 240, 0.6),
+      0 30px 50px -20px rgba(47, 59, 51, 0.38),
+      0 70px 110px -46px rgba(73, 107, 85, 0.42);
+  }
+
+  .device-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 24%, transparent 46%);
+  }
+
+  .device-screen {
+    overflow: hidden;
+    border-radius: clamp(26px, 2.6vw, 35px);
+    background: #DCEBF5;
+    box-shadow: inset 0 0 0 1px rgba(47, 59, 51, 0.26);
+  }
+
+  .device-screen img { display: block; width: 100%; height: auto; }
+
+  /* ============================================================
+     Section frame
+     ============================================================ */
+  main > section + section { border-top: 1px solid var(--hairline-soft); }
+
+  .band { padding: clamp(3.5rem, 7.5vw, 6.5rem) 0; scroll-margin-top: 4.75rem; }
+
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .section-head h2 {
+    margin: 0;
+    max-width: 17ch;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 33rem;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .section-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .section-head--split h2 { max-width: 15ch; }
+
+  /* ============================================================
+     Spec band
+     ============================================================ */
+  .spec { padding: 0; }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--hairline);
+    margin: 0 auto;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+    max-width: var(--shell);
+  }
+
+  .spec-item { padding: 0 1.5rem; }
+  .spec-item:first-child { padding-left: 0; }
+  .spec-item + .spec-item { border-left: 1px solid var(--hairline-soft); }
+
+  .spec-item dt {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .spec-item dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .spec-note {
+    display: block;
+    margin-top: 0.34rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* ============================================================
+     The garden — a framed set of screens
+     ============================================================ */
+  .plate {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.6rem, 3vw, 2.6rem) clamp(1.1rem, 2.4vw, 2rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .plate-item { margin: 0; min-width: 0; }
+  .plate-item--lead { grid-column: 1 / -1; }
+
+  .plate-mat {
+    padding: clamp(6px, 0.6vw, 9px);
+    border-radius: 24px;
+    border: 1px solid var(--hairline);
+    background: linear-gradient(180deg, rgba(255, 253, 247, 0.96) 0%, rgba(247, 236, 214, 0.86) 100%);
+    box-shadow:
+      0 28px 46px -30px rgba(47, 59, 51, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .plate-item--lead .plate-mat {
+    max-width: 37rem;
+    margin: 0 auto;
+    border-radius: 22px;
+  }
+
+  .plate-mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 17px;
+    background: #E7F1F8;
+  }
+
+  .plate-item--lead .plate-mat img { border-radius: 14px; }
+
+  .plate-item figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin-top: 0.85rem;
+    max-width: 46ch;
+    font-size: 0.855rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .plate-item--lead figcaption {
+    max-width: 37rem;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.89rem;
+  }
+
+  .plate-no {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--moss-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     How a puzzle goes
+     ============================================================ */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+  }
+
+  .step {
+    border-top: 1px solid rgba(73, 107, 85, 0.42);
+    padding-top: 1.1rem;
+  }
+
+  .step-no {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    color: var(--moss-ink);
+  }
+
+  .step h3 {
+    margin: 0.7rem 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.24rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 33ch;
+  }
+
+  /* ============================================================
+     In detail — a ledger of six cells
+     ============================================================ */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 0;
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+
+  .ledger > div {
+    padding: 1.9rem 0 2.1rem;
+    border-top: 1px solid var(--hairline-soft);
+  }
+
+  .ledger h3 {
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.16rem;
+    line-height: 1.3;
+    letter-spacing: -0.004em;
+    color: var(--ink);
+  }
+
+  .ledger p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 42ch;
+  }
+
+  /* ============================================================
+     Closing — the deep-moss garden ticket
+     ============================================================ */
+  .closing { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); scroll-margin-top: 4.75rem; }
+
+  .ticket {
+    position: relative;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.4rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: 24px;
+    text-align: center;
+    color: var(--paper);
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(175, 198, 165, 0.28), transparent 58%),
+      radial-gradient(90% 110% at 100% 108%, rgba(20, 38, 28, 0.6), transparent 62%),
+      radial-gradient(60% 60% at 6% 0%, rgba(240, 212, 122, 0.14), transparent 64%),
+      linear-gradient(168deg, #4A6D57 0%, #3C5C48 48%, #2C4637 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 251, 240, 0.22),
+      0 30px 60px -28px rgba(47, 59, 51, 0.6),
+      0 2px 6px rgba(47, 59, 51, 0.18);
+  }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 17px;
+    border: 1px solid rgba(240, 212, 122, 0.32);
+    pointer-events: none;
+  }
+
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: radial-gradient(rgba(255, 251, 240, 0.16) 1.2px, transparent 1.4px);
+    background-size: 19px 19px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 56%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 56%);
+  }
+
+  .ticket > * { position: relative; z-index: 1; }
+
+  .ticket :focus-visible { outline-color: var(--paper); }
+
+  .ticket .icon {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1.5rem;
+    border-radius: 18px;
+    box-shadow:
+      0 12px 24px -8px rgba(15, 28, 20, 0.7),
+      0 0 0 1px rgba(240, 212, 122, 0.45);
+  }
+
+  .ticket .eyebrow { justify-content: center; color: #F8E9BB; }
+  .ticket .eyebrow::before { background: linear-gradient(90deg, rgba(248, 233, 187, 0.06), #F8E9BB); }
+
+  .ticket h2 {
+    margin: 0 auto;
+    color: var(--paper);
+    font-size: clamp(1.85rem, 3.5vw, 2.7rem);
+  }
+
+  .ticket p {
+    margin: 1rem auto 0;
+    max-width: 31rem;
+    font-size: 0.99rem;
+    line-height: 1.72;
+    color: rgba(255, 251, 240, 0.9);
+  }
+
+  .ticket .btn {
+    margin-top: 1.75rem;
+    border-color: rgba(47, 59, 51, 0.45);
+    background: linear-gradient(180deg, #FBF1D2 0%, #F6E3A8 24%, var(--butter) 62%, #DBBB62 100%);
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -1px 0 rgba(122, 94, 30, 0.35),
+      0 2px 3px rgba(15, 28, 20, 0.3),
+      0 14px 28px -12px rgba(15, 28, 20, 0.6);
+  }
+  .ticket .btn:hover {
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      inset 0 -1px 0 rgba(122, 94, 30, 0.35),
+      0 3px 4px rgba(15, 28, 20, 0.3),
+      0 18px 34px -12px rgba(15, 28, 20, 0.62);
+  }
+
+  .ticket .fine {
+    margin-top: 1.1rem;
+    color: rgba(255, 251, 240, 0.8);
+  }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .foot {
+    border-top: 1px solid var(--hairline-soft);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 26rem; }
+  .foot-brand .brand { font-size: 1.15rem; }
+  .foot-brand .fine { margin-top: 0.7rem; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.4rem; }
+
+  .foot-nav a {
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--ink); border-bottom-color: rgba(73, 107, 85, 0.55); }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero-inner { grid-template-columns: 1fr; gap: clamp(2.75rem, 7vw, 3.75rem); max-width: 46rem; }
+    .hero-copy { max-width: 34rem; }
+    .device { max-width: 21.5rem; }
+    .device-body { transform: rotate(-1.1deg); }
+    .section-head--split { grid-template-columns: 1fr; gap: 1.1rem; align-items: start; }
+    .section-head--split h2 { max-width: 20ch; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .foot-inner { gap: 1.75rem 2rem; }
+  }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 1.1rem 0 1.4rem; border-top: 1px solid var(--hairline-soft); }
+    .step:first-child { border-top-color: rgba(73, 107, 85, 0.42); }
+    .step p { max-width: 46ch; }
+    .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plate-item--lead { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 1rem; }
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .topnav { gap: 0.9rem; }
+    .topnav a { font-size: 0.77rem; letter-spacing: 0.05em; }
+    .topnav .store-link { padding: 0.42rem 0.85rem; }
+
+    .hero { padding-top: 2.25rem; }
+    .device { max-width: 19rem; }
+    .device::before { width: 4.4rem; height: 4.4rem; top: -1.1rem; right: -0.7rem; }
+    .device::after { width: 3.4rem; height: 1.8rem; left: -0.8rem; bottom: 2.6rem; }
+
+    .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 1.1rem; padding-bottom: 0.6rem; row-gap: 0.2rem; }
+    .spec-item { padding: 0.7rem 0; }
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item + .spec-item { border-left: 0; }
+    .spec-item:nth-child(even) { border-left: 1px solid var(--hairline-soft); padding-left: 1.1rem; }
+    .spec-item:nth-child(n + 3) { border-top: 1px solid var(--hairline-soft); }
+    .spec-item dd { font-size: 1.45rem; }
+
+    .plate { grid-template-columns: 1fr; gap: 1.9rem; }
+    .plate-item--lead { grid-column: auto; }
+    .plate-item--lead .plate-mat { border-radius: 18px; }
+    .plate-item figcaption { font-size: 0.82rem; }
+    .plate-item--lead figcaption { font-size: 0.84rem; }
+
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div { padding: 1.5rem 0 1.7rem; }
+    .ledger p { max-width: 46ch; }
+
+    .ticket { border-radius: 20px; }
+    .ticket::before { inset: 7px; border-radius: 13px; }
+
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .topnav { gap: 0.7rem; }
+    .topnav a { font-size: 0.72rem; }
+    .brand { font-size: 1.14rem; }
+    h1 { font-size: 2.72rem; }
+    .eyebrow { letter-spacing: 0.21em; font-size: 0.63rem; }
+    .hero-actions { gap: 0.75rem 1rem; }
+    .btn { padding: 0.85rem 1.25rem; font-size: 0.93rem; }
+    .device::before { right: 0; }
+    .device::after { left: -0.4rem; }
+    .spec-item { padding-right: 0.75rem; }
+    .spec-item:nth-child(even) { padding-left: 0.85rem; }
+    .ticket { padding-left: 1.15rem; padding-right: 1.15rem; }
+    .ticket .eyebrow { letter-spacing: 0.16em; }
+    .ticket .eyebrow::before { width: 1.25rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    .btn:hover { transform: none; }
   }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <img class="icon" src="images/icon.png" alt="Pebblefield – No Ads! app icon" width="112" height="112">
-    <h1>Pebblefield – No Ads!</h1>
-    <p class="lede">A gentle Minesweeper-style garden puzzle for iPhone and iPad. Reveal the safe tiles, read the
-    numbers, and never disturb a sleeping pebble.</p>
-    <p class="promise">No ads · No accounts · No tracking · Works offline</p>
 
-    <div class="shots" aria-label="Screenshots">
-      <img src="images/menu.jpg" alt="Main menu with five difficulty cards" loading="lazy" width="720" height="1565">
-      <img src="images/board.jpg" alt="A beginner board with revealed numbers" loading="lazy" width="720" height="1565">
-      <img src="images/pause.jpg" alt="The pause card: your garden is safe" loading="lazy" width="720" height="1565">
-    </div>
+<a class="skip" href="#main">Skip to content</a>
 
-    <a class="store" href="https://apps.apple.com/app/id6842894784">Download on the App Store</a>
-    <p class="store-note">US$1.99, one-time purchase · iPhone and iPad · iOS 17 or later</p>
-
-    <nav class="links">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Pebblefield <span class="brand-sub">– No Ads!</span>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#plates">The garden</a>
       <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy Policy</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="store-link" href="https://apps.apple.com/app/id6842894784">App Store</a>
     </nav>
+  </div>
+</header>
 
-    <footer>© 2026 Benjamin Mogensen</footer>
-  </main>
+<main id="main">
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Garden Minesweeper, offline</p>
+        <h1 id="page-title"><span class="h1-name">Pebblefield</span> <span class="h1-tag">– No Ads!</span></h1>
+        <p class="hero-line">A gentle garden puzzle, with nothing to interrupt it.</p>
+        <p class="hero-lede">Minesweeper redrawn as a sunny garden: five gardens from Beginner&rsquo;s 8 × 8
+        to Expert&rsquo;s 14 × 9, numbers that count the pebbles in the eight tiles around them, and a
+        first tap that is always safe. Pay once, play offline, and let nothing interrupt the puzzle.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://apps.apple.com/app/id6842894784">Download on the App Store</a>
+          <a class="quiet-link" href="#how">See how a puzzle goes</a>
+        </div>
+        <p class="fine hero-fine">$1.99 &middot; one-time purchase, pay once and play forever &middot; iPhone and iPad &middot; iOS 17+</p>
+      </div>
+
+      <figure class="device">
+        <div class="device-body">
+          <div class="device-screen">
+            <img src="images/hero-device.jpg" width="900" height="1955" fetchpriority="high" decoding="async"
+                 alt="Pebblefield – No Ads! on iPhone: a Beginner 8 × 8 garden mid-game, with one raised green tile marked by a coral pennant, revealed tiles showing 1s, 2s and 3s, the timer at 00:02 with nine flags left, and Reveal and Flag controls beneath the board.">
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="sr-only">Pebblefield – No Ads! at a glance</h2>
+    <dl class="spec-list shell">
+      <div class="spec-item">
+        <dt>Gardens</dt>
+        <dd>5 <span class="spec-note">Beginner to Expert</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Pebbles</dt>
+        <dd>10&ndash;35 <span class="spec-note">across the five gardens</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Price</dt>
+        <dd>$1.99 <span class="spec-note">one-time purchase</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Ads, accounts, tracking</dt>
+        <dd>0 <span class="spec-note">no network access at all</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="plates" aria-labelledby="plates-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The garden</p>
+          <h2 id="plates-title">Look inside the garden</h2>
+        </div>
+        <p class="lede">Every screen is the shipped game: the menu where you choose a garden, a board
+        mid-play on iPhone and iPad, the pause card that keeps your place, the scoreboard and the
+        how-to-play guide.</p>
+      </div>
+
+      <div class="plate">
+        <figure class="plate-item plate-item--lead">
+          <div class="plate-mat">
+            <img src="images/shot-ipad.jpg" width="1100" height="1467" loading="lazy" decoding="async"
+                 alt="Pebblefield – No Ads! on iPad in landscape: a Beginner 8 × 8 garden mid-play with one tile flagged, one revealed 1 outlined by a focus ring, a 00:02 timer and nine flags remaining above the board, and the Reveal and Flag dock below.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">01</span>
+            A Beginner 8 × 8 garden mid-play on iPad, where the board turns to any orientation and
+            scales to the window.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-01.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Pebblefield – No Ads! main menu: a title card reading “A gentle garden puzzle. Clear every safe tile.” above five difficulty cards — Beginner 8 × 8 · 10 pebbles, Easy 10 × 8 · 15 pebbles, Medium 11 × 9 · 20 pebbles, Hard 12 × 9 · 27 pebbles and Expert 14 × 9 · 35 pebbles — with Beginner selected, How to Play and Scoreboard buttons, and a green New Game bar.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">02</span>
+            The main menu: five gardens, from Beginner&rsquo;s 8 × 8 with 10 pebbles to Expert&rsquo;s
+            14 × 9 with 35, each marked with leaves.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-02.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The same main menu with Expert selected and all five leaves filled in green, and the bar at the bottom reading “New Game — Expert · 14 × 9 · 35 pebbles”.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">03</span>
+            Expert chosen: 14 × 9 with 35 pebbles, with a fresh garden waiting behind the New Game
+            bar.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-03.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="A new Expert board at 00:00 with 35 flags to place: a 14-by-9 grid of raised pale-green tiles, a small opened corner showing 1s and 2s, and Reveal selected in the dock below.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">04</span>
+            A fresh Expert garden at 00:00: 35 pebbles hidden under raised tiles and 35 flags ready
+            to place.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-04.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The pause card over a softly blurred board: a sleeping lavender pebble with closed eyes and a small leaf beneath three rising z&rsquo;s, the heading “Paused”, the line “The timer is stopped. Your garden is safe.”, an Expert pill, and Resume and Main Menu buttons.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">05</span>
+            Paused: the timer stops, the garden is safe, and Resume returns you to the same board,
+            flags and time.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-05.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Scoreboard screen under a pill reading “Offline · saved on this device”: All gardens with zero games played, wins, current streak and longest streak, then Beginner and Easy cards each showing no best time yet, zero wins, losses and attempts, and empty average and last-win fields.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">06</span>
+            Personal records, kept offline on this device: best time, average of the last ten wins,
+            wins, losses, win rate and streak for every garden.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-06.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The How to Play screen: five numbered steps covering tapping a tile to reveal it, numbers counting nearby pebbles including diagonals, flagging by mode or press-and-hold, clearing every safe tile to win, and the first tile always being safe, with a Going faster card on chording below.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">07</span>
+            How to Play: five short steps, plus chording and optional question marks once the basics
+            click.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The loop</p>
+          <h2 id="how-title">How a puzzle goes</h2>
+        </div>
+        <p class="lede">One tap at a time, against no clock but your own. A garden is a small, complete
+        loop: open, read, mark and finish.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">I</span>
+          <h3>Open a safe tile</h3>
+          <p>Tap any raised tile to reveal it. Your first tap is always safe: the pebbles are placed
+          afterwards, never under that tile or its eight neighbours, so the opening move always
+          clears a patch.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">II</span>
+          <h3>Read the numbers</h3>
+          <p>Each number counts the pebbles in the eight tiles around it, diagonals included. Opening
+          an empty patch floods the whole safe area at once, and when a number&rsquo;s flags match
+          it, a tap opens its other neighbours.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">III</span>
+          <h3>Flag and finish</h3>
+          <p>Mark a suspected pebble with a little pennant: switch to Flag mode under the board or
+          press and hold a tile. You win when no safe tile is left hidden. Leave whenever you like
+          &mdash; the timer stops and every move is saved.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="detail" aria-labelledby="detail-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">In detail</p>
+          <h2 id="detail-title">What a garden keeps</h2>
+        </div>
+        <p class="lede">Five sizes with a safe opening, tools that stay out of the way, and records
+        that never leave your device.</p>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>Five gardens to clear</h3>
+          <p>Beginner is 8 × 8 with 10 pebbles, Easy 10 × 8 with 15, Medium 11 × 9 with 20, Hard
+          12 × 9 with 27 and Expert 14 × 9 with 35. Every board is generated fresh on your device
+          when you start &mdash; no daily puzzle to miss, no season to keep up with and no leaderboard
+          to chase.</p>
+        </div>
+        <div>
+          <h3>A first tap that is always safe</h3>
+          <p>Pebbles are placed only after your first tap, never under that tile or its eight
+          neighbours, so the opening move always gives you room to think. That is the only guarantee:
+          later in a board you may still have to make a judgement call, exactly as in the puzzle this
+          is built on.</p>
+        </div>
+        <div>
+          <h3>Reveal, flag and chord</h3>
+          <p>Empty patches open whole with a flood reveal. Switch between Reveal and Flag under the
+          board or press and hold a covered tile, and turn on optional question marks for tiles you
+          are still deciding about. Tap a revealed number once its flags match to open its other
+          neighbours. The hidden hazards are friendly pebbles and the flag is a little pennant
+          &mdash; no war imagery, no explosions, no jump scares.</p>
+        </div>
+        <div>
+          <h3>A timer that behaves</h3>
+          <p>The clock starts on your first reveal and stops when you pause, leave the game, lock the
+          screen or take a call. There is no countdown, no lives and no penalty for thinking, and
+          keeping the screen awake is a setting, not a default. The board, your flags and your
+          elapsed time are saved after every move, so Continue returns you exactly where you were.
+          Your scoreboard keeps the best time, the average of your last ten wins, wins, losses, win
+          rate and current streak for each garden, plus a combined record across all five &mdash;
+          stored on this device only.</p>
+        </div>
+        <div>
+          <h3>Comforts that stay set</h3>
+          <p>Sound effects, background music and haptics each switch on their own. Choose the warm
+          Garden palette or follow your device&rsquo;s System appearance, turn on high contrast and
+          colour-friendly numbers, and use VoiceOver, Dynamic Type and Reduce Motion throughout.
+          The board never relies on colour alone to tell you anything.</p>
+        </div>
+        <div>
+          <h3>Quiet by design</h3>
+          <p>No ads, no in-app purchases, no subscriptions, no account, no tracking, no analytics and
+          no network access at all. It works in aeroplane mode, on a train or in a tunnel, requests
+          no iOS permissions, and nothing is ever uploaded. One purchase, pay once and play forever;
+          deleting the app deletes its local saves and scores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="shell">
+      <div class="ticket">
+        <img class="icon" src="images/apple-touch-icon.png" width="180" height="180" loading="lazy" decoding="async"
+             alt="The Pebblefield – No Ads! app icon: a grid of pale green garden tiles on a deep forest green square, with a blue 1, a green 2, a red 3, a coral pennant flag and a smiling lavender pebble.">
+        <p class="eyebrow">A quiet five minutes</p>
+        <h2 id="closing-title">Clear the garden.</h2>
+        <p>Five gardens, a first tap that is always safe and a save after every move. Pay once, and
+        let nothing interrupt the puzzle &mdash; no ads, no tracking, no accounts, no network.</p>
+        <a class="btn" href="https://apps.apple.com/app/id6842894784">Download on the App Store</a>
+        <p class="fine">$1.99 &middot; iOS 17+ &middot; 4+ &middot; iPhone and iPad</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Pebblefield <span class="brand-sub">– No Ads!</span>
+      </a>
+      <p class="fine">A gentle Minesweeper-style garden puzzle for iPhone and iPad. Five gardens, a
+      safe first tap and a save after every move &mdash; no ads, no tracking, offline.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://apps.apple.com/app/id6842894784">App Store</a>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <!-- rgs:return:start -->
 <style>
 .rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}

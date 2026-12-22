@@ -6,6 +6,7 @@
     {
       "slug": "tradecrest",
       "source": "tradewinds-site",
+      "source_dir": "tradecrest-site",
       "name": "Tradecrest",
       "status": "live",
       "app_store": "https://apps.apple.com/app/id6832769112",

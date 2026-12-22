@@ -4,166 +4,1234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loopbound — Daily logic, calm and offline</title>
-<meta name="description" content="A cozy loop puzzle for iPhone, iPhone Duo and iPad. Draw one continuous loop along the grid so every number is satisfied. Free to try, one small unlock, fully offline.">
+<meta name="description" content="A calm, cosy loop puzzle for iPhone, iPhone Duo and iPad. Draw one continuous loop of yarn so every number is satisfied — 480 boards, a daily puzzle, free to try, one US$1.99 unlock, fully offline.">
+<meta name="theme-color" content="#FFF3DC">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/loopbound/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loopbound">
+<meta property="og:title" content="Loopbound — Daily logic, calm and offline">
+<meta property="og:description" content="Draw the loop, crack the clues. Pull one continuous loop of yarn along the grid so every number is satisfied — 480 boards and a daily puzzle, free to try on iPhone, iPhone Duo and iPad.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/loopbound/">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/loopbound/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Loopbound app icon beside a cream title card reading Loopbound and Draw the loop, crack the clues, with two phone screenshots.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loopbound — Daily logic, calm and offline">
+<meta name="twitter:description" content="A calm loop puzzle for iPhone, iPhone Duo and iPad. 480 boards, a daily puzzle, free to try and fully offline.">
+<meta name="twitter:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/loopbound/assets/og.jpg">
 <!-- When the App Store listing is live, add:
      <meta name="apple-itunes-app" content="app-id=6844295580"> -->
 <style>
+  /* ============================================================
+     Tokens — the game's own palette (Content/tokens.json, Docs/ART_STYLE.md)
+     ============================================================ */
   :root {
-    color-scheme: light dark;
-    --bg: #FFF3DC;
-    --surface: #FBF8EF;
+    color-scheme: light;
+
+    --bg-top: #FFF3DC;
+    --bg-mid: #F7E8CB;
+    --bg-bottom: #EAD7B6;
+
+    --highlight: #FFFBF2;
+    --mat: #FBF3E2;
+
     --ink: #2B1B3D;
+    --ink-soft: #3B2A4C;
+    --plum-deep: #1E1230;
+    --plum-soft: #3A2552;
+
     --muted: #6B5A7B;
-    --accent: #FF5A5F;
-    --teal: #00B8A9;
-    --line: #E4D5B8;
+    --muted-ink: #5A496B;
+
+    --coral: #D9434A;
+    --coral-ink: #A82D34;
+    --gold: #E2A23B;
+    --gold-hi: #F4C56C;
+    --gold-ink: #7A4E10;
+
+    --line: #D4C09E;
+    --line-strong: #BFA77E;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1E1230;
-      --surface: #2B1B3D;
-      --ink: #FFF3DC;
-      --muted: #C3B2D2;
-      --accent: #FF8A8D;
-      --teal: #4FD8CB;
-      --line: #4A3358;
-    }
-  }
-  * { box-sizing: border-box; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--bg-bottom); scroll-behavior: smooth; }
+
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    color: var(--ink-soft);
+    font: 400 1.0625rem/1.72 var(--sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
-  .hero { text-align: center; }
-  .icon { width: 104px; height: 104px; border-radius: 24px; display: block; margin: 0 auto 1.4rem; }
-  h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -0.01em; }
-  .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.6rem; }
-  .lede { font-size: 1.05rem; max-width: 34rem; margin: 0 auto 1.2rem; }
-  .badges { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.4rem 0 1.8rem; }
-  .badge {
-    font-size: .82rem; font-weight: 600; letter-spacing: .02em;
-    border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem;
-    color: var(--muted); background: var(--surface);
+
+  /* Warm paper ground: three soft washes (gold, mint, coral) over a cream gradient. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 10% 0%, rgba(226, 162, 59, 0.16), transparent 62%),
+      radial-gradient(52% 42% at 94% 6%, rgba(0, 184, 169, 0.08), transparent 66%),
+      radial-gradient(70% 50% at 90% 100%, rgba(217, 67, 74, 0.07), transparent 64%),
+      radial-gradient(100% 70% at 50% 112%, rgba(190, 160, 120, 0.22), transparent 62%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
   }
-  .store {
-    display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
-    background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none;
-    border: 1px solid var(--ink);
+
+  ::selection { background: rgba(226, 162, 59, 0.38); color: var(--ink); }
+
+  a { color: var(--coral-ink); text-decoration: none; }
+  a:hover { color: var(--ink); }
+
+  p a, li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(168, 45, 52, 0.45);
   }
-  .store-note { font-size: .88rem; color: var(--muted); margin-top: .8rem; }
-  .shots {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
-    margin: 3rem 0 0; align-items: start;
+  p a:hover, li a:hover { text-decoration-color: var(--ink); }
+
+  :focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
-  .shots img {
-    width: 100%; height: auto; border-radius: 18px; display: block;
-    border: 1px solid var(--line); background: var(--surface);
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
-  .shots img:only-child { grid-column: 2 / 3; }
-  @media (max-width: 640px) {
-    .shots { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; }
-    .shots img:only-child { grid-column: auto; }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--ink);
+    color: var(--bg-top);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
   }
-  section { margin-top: 3.5rem; }
-  h2 { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; margin: 0; padding: 0; list-style: none; }
-  @media (max-width: 640px) { .features { grid-template-columns: 1fr; } }
-  .features li { padding-left: 1.1rem; position: relative; }
-  .features li::before {
-    content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem;
-    border-radius: 50%; background: var(--accent);
+  .skip:focus { left: 0; top: 0; }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
   }
-  .features strong { display: block; font-weight: 600; }
-  .features span { color: var(--muted); font-size: .95rem; }
-  .promise {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 18px; padding: 1.4rem 1.5rem;
+
+  /* ============================================================
+     Masthead
+     ============================================================ */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 243, 220, 0.84);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    backdrop-filter: blur(14px) saturate(1.08);
   }
-  .promise p { margin: 0 0 .7rem; }
-  .promise p:last-child { margin-bottom: 0; }
-  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
-  a { color: inherit; text-underline-offset: .18em; }
-  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
-  .muted { color: var(--muted); }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.78rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.72rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.32rem;
+    letter-spacing: 0.004em;
+    color: var(--ink);
+  }
+  .brand:hover { color: var(--ink); }
+
+  /* The app icon in miniature: a coral loop pegged at its four corners. */
+  .brand-mark {
+    position: relative;
+    width: 17px;
+    height: 17px;
+    flex: none;
+    border: 3.5px solid var(--coral);
+    border-radius: 6px;
+  }
+  .brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    background:
+      radial-gradient(circle 2.4px at 3px 3px, var(--ink) 96%, transparent 100%),
+      radial-gradient(circle 2.4px at calc(100% - 3px) 3px, var(--ink) 96%, transparent 100%),
+      radial-gradient(circle 2.4px at 3px calc(100% - 3px), var(--ink) 96%, transparent 100%),
+      radial-gradient(circle 2.4px at calc(100% - 3px) calc(100% - 3px), var(--ink) 96%, transparent 100%);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--ink); border-bottom-color: var(--coral); }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.48rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--highlight);
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(43, 27, 61, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+  .status-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 0 0 0 3px rgba(217, 67, 74, 0.16);
+  }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.6rem, 6.5vw, 5.6rem) 0 clamp(3rem, 7vw, 5.8rem);
+  }
+
+  /* Pegboard dots, fading in behind the device like a board on a table. */
+  .hero-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: radial-gradient(circle at 1.5px 1.5px, rgba(43, 27, 61, 0.14) 1.5px, transparent 1.8px) 0 0 / 27px 27px;
+    -webkit-mask-image: linear-gradient(104deg, transparent 30%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.85) 86%, transparent 100%);
+    mask-image: linear-gradient(104deg, transparent 30%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.85) 86%, transparent 100%);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(44% 60% at 79% 42%, rgba(255, 251, 242, 0.95), transparent 70%),
+      radial-gradient(38% 46% at 4% 12%, rgba(226, 162, 59, 0.24), transparent 68%),
+      radial-gradient(32% 40% at 100% 2%, rgba(0, 184, 169, 0.11), transparent 72%),
+      radial-gradient(32% 38% at 90% 98%, rgba(217, 67, 74, 0.10), transparent 70%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.1rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--coral-ink);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(168, 45, 52, 0.15), var(--coral));
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(3.1rem, 6.6vw, 5.4rem);
+    line-height: 0.94;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .hero-line {
+    margin: 1.05rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.22rem, 2.1vw, 1.6rem);
+    line-height: 1.35;
+    color: var(--coral-ink);
+    max-width: 26rem;
+  }
+
+  .hero-lede {
+    margin: 1.15rem 0 0;
+    max-width: 31rem;
+    color: var(--ink-soft);
+    font-size: 1.0125rem;
+    line-height: 1.74;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* Chunky coral button: matte fill, hard plum ledge, no bounce. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    max-width: 100%;
+    padding: 0.95rem 1.6rem;
+    border-radius: 16px;
+    border: 1px solid rgba(43, 27, 61, 0.42);
+    background: linear-gradient(180deg, #FF9EA0 0%, #F98488 34%, #EE7177 72%, #E4656C 100%);
+    color: var(--ink);
+    font-size: 0.97rem;
+    font-weight: 700;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -2px 0 rgba(150, 40, 48, 0.22),
+      0 3px 0 rgba(43, 27, 61, 0.30),
+      0 16px 26px -16px rgba(43, 27, 61, 0.55);
+  }
+
+  a.btn { transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease; }
+  a.btn:hover {
+    color: var(--ink);
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -2px 0 rgba(150, 40, 48, 0.22),
+      0 4px 0 rgba(43, 27, 61, 0.30),
+      0 20px 30px -16px rgba(43, 27, 61, 0.58);
+  }
+  a.btn:active { transform: translateY(1px); filter: brightness(0.99); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .btn--soon { cursor: default; }
+
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+    border-bottom: 1px solid rgba(168, 45, 52, 0.45);
+    padding-bottom: 3px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .quiet-link:hover { color: var(--coral-ink); border-bottom-color: var(--coral); }
+
+  .fine {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--muted-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-fine { margin-top: 1.05rem; max-width: 30rem; }
+
+  /* ---- The device: a CSS bezel around a real portrait capture ---- */
+  .device {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    justify-self: center;
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  /* A single oversized loop drawn behind the phone. */
+  .device::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 9% -15%;
+    border: 2px solid rgba(217, 67, 74, 0.22);
+    border-radius: 4.5rem;
+    transform: rotate(-3.6deg);
+    pointer-events: none;
+  }
+
+  .device-body {
+    position: relative;
+    padding: clamp(8px, 0.85vw, 11px);
+    border-radius: clamp(38px, 4.4vw, 48px);
+    background: linear-gradient(152deg, #4C3863 0%, #2B1B3D 20%, #1C102C 60%, #33224A 88%, #4A3760 100%);
+    transform: rotate(1.5deg);
+    box-shadow:
+      0 0 0 1px rgba(255, 251, 242, 0.38),
+      0 0 0 2px rgba(30, 18, 48, 0.55),
+      inset 0 0 0 1px rgba(15, 8, 25, 0.9),
+      0 30px 52px -22px rgba(43, 27, 61, 0.55),
+      0 70px 110px -48px rgba(43, 27, 61, 0.45);
+  }
+
+  .device-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 24%, transparent 46%);
+  }
+
+  .device-screen {
+    overflow: hidden;
+    border-radius: clamp(29px, 3.5vw, 38px);
+    background: var(--bg-top);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.72);
+  }
+
+  .device-screen img { display: block; width: 100%; height: auto; }
+
+  /* ============================================================
+     Section frame
+     ============================================================ */
+  main > section + section { border-top: 1px solid var(--line); }
+
+  .band { padding: clamp(3.5rem, 7.5vw, 6.5rem) 0; scroll-margin-top: 4.75rem; }
+
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .section-head h2 { margin: 0; max-width: 17ch; }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 33rem;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .section-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .section-head--split h2 { max-width: 15ch; }
+
+  /* ============================================================
+     Spec band
+     ============================================================ */
+  .spec { padding: 0; }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+    margin: 0 auto;
+    padding-top: 1.7rem;
+    padding-bottom: 1.7rem;
+    max-width: var(--shell);
+  }
+
+  .spec-item { padding: 0 1.5rem; }
+  .spec-item:first-child { padding-left: 0; }
+  .spec-item + .spec-item { border-left: 1px solid var(--line); }
+
+  .spec-item dt {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+
+  .spec-item dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ============================================================
+     The board — a curated gallery of framed captures
+     ============================================================ */
+  .plate {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(2.2rem, 4vw, 3.2rem) clamp(1.25rem, 2.6vw, 2rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .plate-item { margin: 0; grid-column: span 2; }
+  .plate-item--lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3.75rem);
+    align-items: center;
+  }
+  .plate-item:nth-of-type(5) { grid-column: 2 / span 2; }
+  .plate-item:nth-of-type(6) { grid-column: 4 / span 2; }
+
+  .plate-mat {
+    padding: clamp(6px, 0.6vw, 9px);
+    border-radius: 24px;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(180deg, var(--highlight), var(--mat));
+    box-shadow:
+      0 26px 46px -30px rgba(43, 27, 61, 0.55),
+      0 2px 5px rgba(43, 27, 61, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .plate-mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 17px;
+    background: var(--bg-top);
+    border: 1px solid rgba(43, 27, 61, 0.08);
+  }
+
+  .plate-item figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.95rem;
+    max-width: 44ch;
+    font-size: 0.87rem;
+    line-height: 1.58;
+    color: var(--muted-ink);
+  }
+
+  .plate-no {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--coral-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plate-item--lead figcaption {
+    display: block;
+    margin-top: 0;
+    max-width: 23rem;
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 1.65vw, 1.45rem);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .plate-item--lead .plate-no {
+    display: block;
+    margin-bottom: 0.65rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+  }
+
+  /* ============================================================
+     How a board goes
+     ============================================================ */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+  }
+
+  .step {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1.15rem;
+  }
+
+  .step-no {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--gold-ink);
+  }
+
+  .step h3 {
+    margin: 0.7rem 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.28rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--muted-ink);
+    max-width: 34ch;
+  }
+
+  /* ============================================================
+     In detail — a ledger of six cells
+     ============================================================ */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ledger > div {
+    padding: 1.9rem 0 2.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .ledger h3 {
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.16rem;
+    line-height: 1.3;
+    letter-spacing: -0.004em;
+    color: var(--ink);
+  }
+
+  .ledger p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--muted-ink);
+    max-width: 42ch;
+  }
+
+  /* ============================================================
+     Closing — the plum ticket
+     ============================================================ */
+  .closing { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); }
+
+  .ticket {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: clamp(2.1rem, 5vw, 3.5rem) clamp(1.4rem, 4vw, 3.2rem);
+    border-radius: 26px;
+    text-align: center;
+    color: #F3E4CD;
+    background:
+      radial-gradient(110% 80% at 50% -12%, rgba(244, 197, 108, 0.20), transparent 58%),
+      radial-gradient(80% 90% at 104% 108%, rgba(217, 67, 74, 0.22), transparent 62%),
+      linear-gradient(164deg, #3A2552 0%, #2B1B3D 46%, #1E1230 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 243, 220, 0.16),
+      0 34px 64px -30px rgba(30, 18, 48, 0.65),
+      0 3px 8px rgba(43, 27, 61, 0.22);
+  }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    z-index: -1;
+    border-radius: 17px;
+    border: 1px solid rgba(244, 197, 108, 0.28);
+    pointer-events: none;
+  }
+
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.55;
+    background: radial-gradient(circle at 1.5px 1.5px, rgba(255, 243, 220, 0.10) 1.4px, transparent 1.6px) 0 0 / 24px 24px;
+    -webkit-mask-image: radial-gradient(85% 80% at 50% 40%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(85% 80% at 50% 40%, #000 20%, transparent 78%);
+  }
+
+  .ticket .icon {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1.5rem;
+    border-radius: 19px;
+    background: var(--bg-top);
+    box-shadow:
+      0 12px 24px -10px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(244, 197, 108, 0.45),
+      0 0 0 5px rgba(255, 243, 220, 0.06);
+  }
+
+  .ticket .eyebrow { justify-content: center; color: var(--gold-hi); font-size: 0.72rem; letter-spacing: 0.17em; }
+  .ticket .eyebrow::before { background: linear-gradient(90deg, rgba(244, 197, 108, 0.15), var(--gold-hi)); }
+
+  .ticket h2 {
+    margin: 0 auto;
+    max-width: 16ch;
+    color: #FFF6E5;
+    font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  }
+
+  .ticket p {
+    margin: 1rem auto 0;
+    max-width: 33rem;
+    font-size: 1rem;
+    line-height: 1.74;
+    color: #DCCDBC;
+  }
+
+  .ticket .btn { margin-top: 1.75rem; }
+
+  .ticket .fine { margin-top: 1.15rem; color: #CBBBAE; }
+
+  .ticket :focus-visible { outline-color: var(--gold-hi); }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .foot {
+    border-top: 1px solid var(--line);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 25rem; }
+  .foot-brand .brand { font-size: 1.15rem; }
+  .foot-brand .fine { margin-top: 0.75rem; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.4rem; }
+
+  .foot-nav a, .foot-nav .foot-soon {
+    color: var(--muted-ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .foot-nav a { transition: color 150ms ease, border-color 150ms ease; }
+  .foot-nav a:hover { color: var(--ink); border-bottom-color: var(--coral); }
+  .foot-nav .foot-soon { color: var(--coral-ink); }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero-inner { grid-template-columns: 1fr; gap: clamp(2.5rem, 6vw, 3.5rem); max-width: 46rem; }
+    .hero-copy { max-width: 35rem; }
+    .device { max-width: 21rem; }
+    .device-body { transform: rotate(1deg); }
+    .hero-ground {
+      background-position: center;
+      -webkit-mask-image: linear-gradient(180deg, transparent 4%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.75) 76%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 4%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.75) 76%, transparent 100%);
+    }
+    .section-head--split { grid-template-columns: 1fr; gap: 1.1rem; align-items: start; }
+    .section-head--split h2 { max-width: 20ch; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .plate-item--lead { grid-template-columns: 1fr; gap: 0; }
+    .plate-item--lead .plate-mat { max-width: 34rem; margin-inline: auto; }
+    .plate-item--lead figcaption { margin: 1.15rem auto 0; max-width: 34rem; font-size: 1.15rem; }
+    .foot-inner { gap: 1.75rem 2rem; }
+  }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 1.1rem 0 1.4rem; border-top: 1px solid var(--line); }
+    .step:first-child { border-top-color: var(--line-strong); }
+    .step p { max-width: 46ch; }
+    .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+    .plate-item,
+    .plate-item--lead,
+    .plate-item:nth-of-type(5),
+    .plate-item:nth-of-type(6) { grid-column: auto; }
+    .plate-item--lead { grid-column: 1 / -1; }
+    .plate-item--lead .plate-mat { max-width: 30rem; }
+    .plate-item--lead figcaption { max-width: 30rem; }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 1rem; }
+    .band { scroll-margin-top: 5.6rem; }
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; gap: 0.5rem 1rem; }
+    .topnav { gap: 0.55rem 0.6rem; }
+    .topnav a { font-size: 0.72rem; letter-spacing: 0.04em; }
+    .status-pill { gap: 0.34rem; padding: 0.34rem 0.6rem; font-size: 0.65rem; letter-spacing: 0.05em; }
+    .status-pill::before { width: 6px; height: 6px; box-shadow: 0 0 0 2.5px rgba(217, 67, 74, 0.16); }
+    .ticket .eyebrow { letter-spacing: 0.1em; }
+
+    .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 1rem; padding-bottom: 0.5rem; row-gap: 0.2rem; }
+    .spec-item { padding: 0.75rem 0; }
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item + .spec-item { border-left: 0; }
+    .spec-item:nth-child(even) { border-left: 1px solid var(--line); padding-left: 1.1rem; }
+    .spec-item:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .spec-item dd { font-size: 1.45rem; }
+
+    .plate { grid-template-columns: 1fr; max-width: 25rem; margin-left: auto; margin-right: auto; gap: 2.2rem; }
+    .plate-item--lead .plate-mat,
+    .plate-item--lead figcaption { max-width: 100%; }
+    .plate-item figcaption { font-size: 0.83rem; }
+
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div { padding: 1.5rem 0 1.7rem; }
+    .ledger p { max-width: 46ch; }
+
+    .ticket { border-radius: 20px; }
+    .ticket::before { inset: 7px; border-radius: 13px; }
+
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .band { scroll-margin-top: 7.4rem; }
+    .masthead-inner { gap: 0.45rem 0.8rem; }
+    .topnav { gap: 0.5rem 0.55rem; }
+    .topnav a { font-size: 0.67rem; letter-spacing: 0.035em; }
+    .status-pill { gap: 0.32rem; padding: 0.32rem 0.55rem; font-size: 0.64rem; letter-spacing: 0.04em; }
+    .brand { font-size: 1.18rem; }
+    .eyebrow { letter-spacing: 0.16em; font-size: 0.64rem; }
+    .ticket .eyebrow { letter-spacing: 0.07em; }
+    .ticket .eyebrow::before { display: none; }
+    .hero-actions { gap: 0.85rem 1rem; }
+    .btn { padding: 0.9rem 1.15rem; font-size: 0.92rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    a.btn:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="hero">
-    <img class="icon" src="assets/icon.png" alt="Loopbound app icon: a coral loop of yarn on a cream pegboard" width="104" height="104">
-    <h1>Loopbound</h1>
-    <p class="tagline">Draw the loop, crack the clues.</p>
-    <p class="lede">Pull one continuous loop of yarn along the grid so that every
-    number is satisfied. A calm, tactile loop puzzle for iPhone, iPhone Duo and
-    iPad — a puzzle fits in a coffee break.</p>
 
-    <div class="badges">
-      <span class="badge">480 puzzles</span>
-      <span class="badge">Daily puzzle</span>
-      <span class="badge">Works offline</span>
-      <span class="badge">Free to try</span>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- PRE-SUBMISSION SWAP — prepared, not applied (D-084).
-         Uncomment the <a> and delete the <span> below in the same window as the
-         build upload, and only when all three hold:
-           1. the app is approved, so apps.apple.com/app/id6844295580 resolves;
-           2. the store price still reads US$1.99, matching this page;
-           3. the screenshots on that listing show the build described here.
-         A live "Coming soon" beside a purchasable app is the same defect as a
-         link to an app that does not exist yet.
-    <a class="store" href="https://apps.apple.com/app/id6844295580">Download on the App Store</a>
-    -->
-    <span class="store">Coming soon to the App Store</span>
-    <p class="store-note">Free to try. US$1.99 once unlocks everything. No ads, no subscription, no account. iOS 18 or later.</p>
-  </div>
-
-  <!-- Wave 4 adds game.png and victory.png at the same 300px grid width. -->
-  <div class="shots">
-    <img src="assets/home.png" alt="The Loopbound home screen: the logo, the tagline and the Unlock Everything button">
-  </div>
-
-  <section>
-    <h2>What you get</h2>
-    <ul class="features">
-      <li><strong>480 puzzles</strong><span>Every one checked by two independent counters to have exactly one solution.</span></li>
-      <li><strong>Five original generators</strong><span>Meanders, organic blobs, mirrors, silhouettes and every-dot loops — no two boards in a pack draw the same loop.</span></li>
-      <li><strong>A daily board</strong><span>A different 7×7 at each local midnight. Three boards take turns, so a familiar one comes back round, and nothing counts the days you miss.</span></li>
-      <li><strong>Silhouettes</strong><span>The loop you close is the picture: a cat, a key, a mushroom.</span></li>
-      <li><strong>Made for a finger</strong><span>Tap to draw, drag to paint a run, cross out what cannot be a line.</span></li>
-      <li><strong>Automatic save</strong><span>Close the app mid-puzzle and continue exactly where you stopped.</span></li>
-      <li><strong>Accessible by design</strong><span>Dynamic Type, a colour-blind-safe palette and Reduce Motion. VoiceOver reads every control and status line; the board is a single element and is drawn by hand.</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>The promise</h2>
-    <div class="promise">
-      <p><strong>Free to try. Pay once. Play offline.</strong></p>
-      <p>The Meadow pack and the daily board are free — 43 boards to start. One
-      US$1.99 purchase unlocks the other eight packs: 440 more boards, sizes from
-      5×5 to 20×10, Easy through Expert, both Silhouette packs, Mirrors, Every
-      Dot, Big Boards and every colour theme. No ads, no subscription, no
-      accounts, no energy timers and no streak pressure.</p>
-      <p class="muted">The only network use is Apple's StoreKit for that purchase and
-      for restoring it. No analytics, no tracking, no third-party SDKs. Progress and
-      settings stay on your device. Audio and haptics can each be turned off. iPhone
-      and iPad, portrait first.</p>
-    </div>
-    <div class="links">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Loopbound
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#board">The board</a>
       <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy Policy</a>
+      <a href="privacy.html">Privacy</a>
+      <!-- PRE-SUBMISSION SWAP (D-084): when the listing is live, replace this pill with
+           <a class="status-pill status-pill--live" href="https://apps.apple.com/app/id6844295580">App Store</a> -->
+      <span class="status-pill">Coming soon</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-ground" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">A calm loop puzzle</p>
+        <h1 id="page-title">Loopbound</h1>
+        <p class="hero-line">Draw the loop, crack the clues.</p>
+        <p class="hero-lede">A calm, tactile loop puzzle for iPhone, iPhone Duo and iPad. Pull one
+        continuous loop of yarn along the grid so that every number is satisfied &mdash; one loop, no
+        loose ends, and a board that fits in a coffee break.</p>
+        <div class="hero-actions">
+          <!-- PRE-SUBMISSION SWAP — prepared, not applied (D-084).
+               Uncomment the <a> and delete the <span class="btn btn--soon"> below in the
+               same window as the build upload, and only when all three hold:
+                 1. the app is approved, so apps.apple.com/app/id6844295580 resolves;
+                 2. the store price still reads US$1.99, matching this page;
+                 3. the screenshots on that listing show the build described here.
+               A live "Coming soon" beside a purchasable app is the same defect as a
+               link to an app that does not exist yet.
+          <a class="btn" href="https://apps.apple.com/app/id6844295580">Download on the App Store</a>
+          -->
+          <span class="btn btn--soon">Coming soon to the App Store</span>
+          <a class="quiet-link" href="#how">See how a board goes</a>
+        </div>
+        <p class="fine hero-fine">Free to try. US$1.99 once unlocks every pack. No ads, no
+        subscription, no account. iPhone, iPad and iPhone Duo, iOS 18 or later.</p>
+      </div>
+
+      <figure class="device">
+        <div class="device-body">
+          <div class="device-screen">
+            <img src="assets/hero-device.jpg" width="900" height="1955" fetchpriority="high" decoding="async"
+                 alt="Loopbound on iPhone: Puzzle 40 from the Meadow pack, a 5×5 Easy board solved with one continuous teal yarn loop threaded through every dot, satisfied clue tiles ringed in mint, and the status line 'Every clue is met and the loop is closed.'">
+          </div>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <footer>
-    <p>&copy; 2026 Benjamin Mogensen. Loopbound is an independent puzzle game.</p>
-  </footer>
+  <section class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="sr-only">Loopbound at a glance</h2>
+    <dl class="spec-list shell">
+      <div class="spec-item">
+        <dt>Boards</dt>
+        <dd>480</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Free boards</dt>
+        <dd>43</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Generators</dt>
+        <dd>5</dd>
+      </div>
+      <div class="spec-item">
+        <dt>One-time unlock</dt>
+        <dd>US$1.99</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="board" aria-labelledby="board-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The board</p>
+          <h2 id="board-title">A board, a few numbers, one loop</h2>
+        </div>
+        <p class="lede">No countdown and no clutter: a felt panel, a grid of dots, a handful of
+        numbers and your finger as the yarn. Here is what a board looks like, from the first lesson
+        to the last segment.</p>
+      </div>
+
+      <div class="plate">
+        <figure class="plate-item plate-item--lead">
+          <div class="plate-mat">
+            <img src="assets/shot-ipad.jpg" width="1100" height="1467" loading="lazy" decoding="async"
+                 alt="Loopbound on iPad: Puzzle 10 from Silhouettes I, a 12×12 Medium board filled with a closed pink yarn loop that outlines a hidden picture, satisfied clue tiles ringed in mint, zero tiles left empty, and the status line 'Every clue is met and the loop is closed.'">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">01</span>
+            On iPad, a 12×12 Silhouette board: the pink yarn closes into one loop, every clue is met,
+            and the picture is complete.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-01.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="A 20×10 Medium board from the Big Boards pack on iPhone: a long loop threads through dozens of clue tiles from 0 to 3, each satisfied tile ringed in teal, with the status line 'Every clue is met and the loop is closed.'">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">02</span>
+            Big Boards: a 20×10 grid of long, careful deduction. The long boards want an iPad or an
+            iPhone Duo.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-02.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="Puzzle 1 from the Meadow pack on iPhone with the first-run lesson open: a 5×5 Easy board of numbered tiles above a card titled 'One loop, no loose ends', explaining that two loops is not a win, with Next and Skip buttons.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">03</span>
+            The first-run lesson, taught over Meadow's first board one card at a time &mdash; and
+            skippable whenever you like.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-03.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Daily on iPhone: Puzzle 1 of an unsolved 7×7 Medium board with tiles numbered 0 to 3, the hint 'Tap a side to draw yarn, again for a cross.' and Reset, Undo, Redo, Cross and Check controls along the bottom.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">04</span>
+            The Daily: a different 7×7 at each local midnight, drawn in turn from three boards.
+            Nothing counts the days you miss.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-04.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Maze Garden pack screen on iPhone: '0 of 60 solved' above a grid of sixty numbered tiles from 1 to 60, with tile 1 highlighted in coral and the header 'Maze Garden · 8×8 · 10×10 · Medium–Hard'.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">05</span>
+            Maze Garden: sixty boards in one pack, numbered 1 to 60, on 8×8 and 10×10 grids at
+            Medium–Hard difficulty.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-05.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The victory summary on iPhone: the heading 'Loop complete!' above the solved 5×5 Meadow Puzzle 40 with its teal loop on a teal card, a 'New best' badge, a time of 2:14 and best of 2:01, and buttons for Next puzzle and Back to Home.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">06</span>
+            Loop complete: the closed loop on its card, your time and the best for the board, and
+            one tap to the next puzzle.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The loop</p>
+          <h2 id="how-title">How a board goes</h2>
+        </div>
+        <p class="lede">The whole rule fits in a sentence: draw one continuous loop so that every
+        number counts its sides. Everything else is deduction, and the board answers back as you
+        go.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">I</span>
+          <h3>Read the numbers</h3>
+          <p>Each number counts how many of its square's four sides carry yarn, not the dots at its
+          corners. A 0 takes none of its sides, which can tell you as much as a 3; a square with no
+          number asks for nothing.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">II</span>
+          <h3>Draw the yarn</h3>
+          <p>Tap a side to cycle it from unknown to yarn to cross, or drag along a row to paint a run
+          in one stroke. Crosses are only notes to yourself and never count as yarn; Cross mode lets
+          you paint them, and Auto-cross marks a dot's spare sides once two lines meet there.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">III</span>
+          <h3>Close the loop</h3>
+          <p>A clue pops and rings itself as soon as its number is met, and the board closes only
+          when the yarn is one loop with no loose ends and no branches. Then the last segment snaps
+          shut and the loop becomes a card &mdash; or, in a Silhouette pack, a picture.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="detail" aria-labelledby="detail-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">In detail</p>
+          <h2 id="detail-title">What is inside</h2>
+        </div>
+        <p class="lede">Nine packs, one free Daily, five generators and a single purchase. Every
+        pack adds its own character without changing the rule.</p>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>480 boards across nine packs</h3>
+          <p>Nine packs of 40 or 60 boards, 480 in all. Meadow, the first of them, and the Daily are
+          free; Sprout, Orchard, Maze Garden, Silhouettes I and II, Mirrors, Every Dot and Big Boards
+          come with one unlock. Grids run from 5×5 to 12×12, plus long boards up to 20×10 for iPad
+          and iPhone Duo. Every board was checked by two independent counters to have exactly one
+          solution.</p>
+        </div>
+        <div>
+          <h3>Five original generators</h3>
+          <p>Meanders, organic blobs, mirrors, silhouettes and every-dot loops: five original
+          generators built the set, so no two boards in a pack draw the same loop.</p>
+        </div>
+        <div>
+          <h3>A daily board, no streak</h3>
+          <p>A different 7×7 Medium board at each local midnight. Three boards take turns, so a
+          familiar one comes round again, and nothing counts the days you miss. There is no archive
+          and no streak to keep.</p>
+        </div>
+        <div>
+          <h3>Pictures, mirrors and every dot</h3>
+          <p>In the two Silhouette packs the loop you close is the picture &mdash; a cat, a key, a
+          mushroom &mdash; filling in one flat colour when you finish. Mirrors and Every Dot each
+          build their boards around a single idea, and Big Boards stretches the grid to 20×10.</p>
+        </div>
+        <div>
+          <h3>Made for hands and easy to read</h3>
+          <p>Tap to draw, drag to paint a run, cross out what cannot be a line; on boards 8×8 and
+          larger, pinch to zoom and pan. Dynamic Type, Reduce Motion, and high-contrast and
+          colour-blind-safe palettes are built in, with state carried by shape as well as colour.
+          VoiceOver reads the controls and status lines, though the board itself is a single element
+          and cannot yet be solved with VoiceOver.</p>
+        </div>
+        <div>
+          <h3>Quiet by design</h3>
+          <p>Free to try: the Meadow pack and the Daily are yours from the first launch, 43 boards in
+          all, and one US$1.99 purchase unlocks the other eight packs for good. No ads, no
+          subscription, no account, no coins, no streak pressure. The whole game works offline; the
+          only network use is Apple's StoreKit, for that purchase and for restoring it. No analytics,
+          no tracking and no third-party SDKs, and sound and haptics can each be turned off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="shell">
+      <div class="ticket">
+        <img class="icon" src="assets/apple-touch-icon.png" width="180" height="180" loading="lazy" decoding="async"
+             alt="The Loopbound app icon: a coral loop of yarn pegged at its four corners on a cream background.">
+        <p class="eyebrow">Daily logic, calm and offline</p>
+        <h2 id="closing-title">One loop, no loose ends.</h2>
+        <p>Free to try on iPhone, iPhone Duo and iPad. The Meadow pack and the Daily are yours from
+        the first launch, and one US$1.99 purchase opens the other eight packs. The whole game works
+        offline, with no ads, no subscription and no account &mdash; just a board, a few numbers and
+        a loop waiting to close.</p>
+        <!-- PRE-SUBMISSION SWAP — prepared, not applied (D-084). See the note beside the hero CTA;
+             uncomment the <a> and delete the <span class="btn btn--soon"> below in the same window.
+        <a class="btn" href="https://apps.apple.com/app/id6844295580">Download on the App Store</a>
+        -->
+        <span class="btn btn--soon">Coming soon to the App Store</span>
+        <p class="fine">Free to try &middot; US$1.99 once &middot; iOS 18 or later &middot; rated 4+
+        &middot; portrait first &middot; iPhone, iPad and iPhone Duo</p>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Loopbound
+      </a>
+      <p class="fine">A calm loop puzzle for iPhone, iPhone Duo and iPad: one continuous loop, every
+      number satisfied, and nothing to keep up with.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <!-- PRE-SUBMISSION SWAP (D-084): when the listing is live, replace the span with
+             <a href="https://apps.apple.com/app/id6844295580">App Store</a> -->
+        <span class="foot-soon">Coming soon</span>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <!-- rgs:return:start -->
 <style>
 .rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}

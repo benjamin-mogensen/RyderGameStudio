@@ -3,120 +3,1209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sudoku – No Ads!</title>
-<meta name="description" content="A calm, complete Sudoku game for iPhone and iPad. 20,000 checked puzzles, five difficulties, hints that teach, a daily puzzle at every level with a 30-day archive, and statistics — no ads, no accounts, no tracking.">
-<link rel="icon" href="images/icon.png">
+<title>Sudoku – No Ads! — Offline Sudoku for iPhone and iPad</title>
+<meta name="description" content="A calm, complete Sudoku game for iPhone and iPad: 20,000 checked puzzles across five difficulties, a daily puzzle at every level with a 30-day archive, hints that teach and statistics that add up — with no ads, no accounts and no tracking.">
+<meta name="theme-color" content="#F6F2E9">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/sudoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudoku – No Ads!">
+<meta property="og:title" content="Sudoku – No Ads! — Offline Sudoku for iPhone and iPad">
+<meta property="og:description" content="20,000 checked puzzles, five difficulties, a daily puzzle at every level with a 30-day archive, hints that teach and statistics that add up. No ads, no accounts, no tracking.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/sudoku/">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/sudoku/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sudoku – No Ads! — Offline Sudoku for iPhone and iPad">
+<meta name="twitter:description" content="A calm, complete Sudoku game for iPhone and iPad. 20,000 puzzles, five difficulties, daily puzzles and a 30-day archive — offline, ad-free, one purchase.">
 <style>
+  /* ============================================================
+     Tokens — the game's own Light theme (warm paper ground,
+     slate ink, brass accent; Core/DesignSystem/AppColors.swift)
+     ============================================================ */
   :root {
-    color-scheme: light dark;
-    --ink: #23364A;
-    --ink-soft: #4E6379;
-    --paper: #F6F2E9;
-    --card: #FFFDF8;
-    --blue: #7896AD;
-    --link: #3D5A73;
-    --ochre: #D9B66F;
-    --rule: rgba(35, 54, 74, .14);
-    --shadow: rgba(35, 54, 74, .16);
+    color-scheme: light;
+
+    --ground-top: #F6F2E9;
+    --ground-mid: #EFE7D8;
+    --ground-bottom: #E2D7C0;
+    --paper: #FBF8F1;
+
+    --ink: #22364A;
+    --ink-deep: #16283A;
+    --body: #33485E;
+    --muted: #53677D;
+
+    --brass: #A9792B;
+    --brass-deep: #7A5618;
+    --brass-hi: #DDB56A;
+    --brass-lo: #6E4E15;
+
+    --hairline: #C9B78F;
+    --rule: rgba(154, 128, 78, 0.38);
+    --rule-soft: rgba(154, 128, 78, 0.22);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #EDF1F5;
-      --ink-soft: #AFBDCB;
-      --paper: #16212C;
-      --card: #1E2C3A;
-      --blue: #7896AD;
-      --link: #A8C3D8;
-      --ochre: #D9B66F;
-      --rule: rgba(237, 241, 245, .14);
-      --shadow: rgba(0, 0, 0, .45);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--ground-bottom); scroll-behavior: smooth; }
+
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    color: var(--body);
+    font: 400 1.0625rem/1.72 var(--sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  .wrap { max-width: 56rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; text-align: center; }
-  .icon {
-    width: 112px; height: 112px; border-radius: 25px;
-    box-shadow: 0 10px 24px var(--shadow);
-    display: inline-block; vertical-align: middle;
+
+  /* Warm paper: one vertical wash, two low-alpha lights, a soft foot. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(80% 55% at 90% 2%, rgba(169, 121, 43, 0.13), transparent 62%),
+      radial-gradient(62% 48% at 2% 28%, rgba(83, 103, 125, 0.10), transparent 66%),
+      radial-gradient(100% 70% at 50% 106%, rgba(178, 152, 102, 0.24), transparent 64%),
+      linear-gradient(180deg, var(--ground-top) 0%, var(--ground-mid) 48%, var(--ground-bottom) 100%);
   }
-  h1 { font-size: 2.1rem; line-height: 1.15; margin: 1.25rem 0 .5rem; letter-spacing: -.02em; }
-  .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 36rem; margin: 0 auto; }
-  .promise {
-    display: inline-block; margin-top: 1.5rem; padding: .55rem 1.1rem;
-    border-radius: 999px; border: 1px solid var(--rule);
-    background: color-mix(in srgb, var(--blue) 22%, transparent);
-    font-size: .95rem; font-weight: 600; letter-spacing: .01em;
+
+  ::selection { background: rgba(169, 121, 43, 0.28); color: var(--ink-deep); }
+
+  a { color: var(--brass-deep); text-decoration: none; }
+  a:hover { color: var(--ink); }
+
+  p a, li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(169, 121, 43, 0.5);
   }
-  .shots {
-    display: flex; gap: 1rem; justify-content: center; align-items: flex-start;
-    margin: 2.75rem 0 0; flex-wrap: nowrap; overflow-x: auto;
-    padding-bottom: .75rem; scroll-snap-type: x mandatory;
+  p a:hover, li a:hover { text-decoration-color: var(--brass); }
+
+  :focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
-  .shots img {
-    width: min(30%, 240px); min-width: 150px; height: auto; border-radius: 22px;
-    box-shadow: 0 12px 30px var(--shadow); scroll-snap-align: center;
-    background: var(--card);
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
-  .cta { margin: 2.25rem auto 0; }
-  .store {
-    display: inline-block; padding: .8rem 1.65rem; border-radius: 999px;
-    background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none;
-    box-shadow: 0 10px 24px var(--shadow);
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
   }
-  .store:hover, .store:focus-visible { background: var(--link); color: var(--paper); }
-  .links { margin-top: 2.5rem; display: flex; gap: 1.75rem; justify-content: center; flex-wrap: wrap; }
-  a { color: var(--link); }
-  .links a {
-    font-weight: 600; text-decoration: none;
-    border-bottom: 2px solid color-mix(in srgb, var(--ochre) 70%, transparent);
-    padding-bottom: 1px;
+  .skip:focus { left: 0; top: 0; color: var(--paper); }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
   }
-  .links a:hover, .links a:focus-visible { border-bottom-color: var(--ochre); }
-  :focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
-  footer { margin-top: 3.5rem; font-size: .9rem; color: var(--ink-soft); }
-  @media (max-width: 480px) {
-    .wrap { padding-top: 2.5rem; }
-    .shots { justify-content: flex-start; }
-    .shots img { width: 62%; }
-    .promise { font-size: .9rem; }
+
+  /* ============================================================
+     Masthead
+     ============================================================ */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246, 242, 233, 0.84);
+    border-bottom: 1px solid var(--rule-soft);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    backdrop-filter: blur(14px) saturate(1.08);
   }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.32rem;
+    letter-spacing: 0.002em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .brand:hover { color: var(--ink-deep); }
+
+  /* A tiny three-by-three grid with one brass entry. */
+  .brand-mark {
+    position: relative;
+    width: 19px;
+    height: 19px;
+    flex: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background-image:
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(var(--ink), var(--ink)),
+      linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-size: 1px 100%, 1px 100%, 100% 1px, 100% 1px;
+    background-position: 33.33% 0, 66.66% 0, 0 33.33%, 0 66.66%;
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    right: 2.5px;
+    bottom: 2.5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 1px;
+    background: var(--brass);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--ink); border-bottom-color: rgba(169, 121, 43, 0.65); }
+
+  .topnav .store-link {
+    padding: 0.5rem 1.05rem;
+    border: 1px solid rgba(169, 121, 43, 0.6);
+    border-radius: 999px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .topnav .store-link:hover {
+    background: rgba(169, 121, 43, 0.12);
+    border-color: var(--brass);
+    color: var(--ink-deep);
+  }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.75rem, 6.5vw, 5.25rem);
+  }
+
+  /* A faint ruled grid, like the board, fading out from the device. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(34, 54, 74, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 54, 74, 0.05) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    -webkit-mask-image: radial-gradient(62% 78% at 74% 46%, #000 0%, rgba(0, 0, 0, 0.55) 44%, transparent 78%);
+    mask-image: radial-gradient(62% 78% at 74% 46%, #000 0%, rgba(0, 0, 0, 0.55) 44%, transparent 78%);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(50% 62% at 80% 40%, rgba(169, 121, 43, 0.17), transparent 68%),
+      radial-gradient(46% 58% at 8% 4%, rgba(120, 150, 173, 0.20), transparent 70%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.1rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    color: var(--brass-deep);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(169, 121, 43, 0.12), var(--brass));
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.85rem, 5.6vw, 4.9rem);
+    line-height: 0.97;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .hero-line {
+    margin: 1.15rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.22rem, 2.1vw, 1.58rem);
+    line-height: 1.35;
+    color: var(--brass-deep);
+    max-width: 29rem;
+  }
+
+  .hero-lede {
+    margin: 1.1rem 0 0;
+    max-width: 30rem;
+    color: var(--body);
+    font-size: 1.0125rem;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* Slate button: a lit top edge, a firm base, no bounce. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.92rem 1.55rem;
+    border-radius: 10px;
+    border: 1px solid rgba(14, 28, 42, 0.72);
+    background: linear-gradient(180deg, #3B5975 0%, #2A455F 40%, #1E3349 74%, #17293C 100%);
+    color: var(--paper);
+    font-size: 0.97rem;
+    font-weight: 600;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1px 0 rgba(6, 14, 24, 0.45),
+      0 2px 3px rgba(34, 54, 74, 0.30),
+      0 14px 26px -12px rgba(34, 54, 74, 0.58);
+    transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+  .btn:hover {
+    color: var(--paper);
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(6, 14, 24, 0.45),
+      0 3px 4px rgba(34, 54, 74, 0.30),
+      0 18px 32px -12px rgba(34, 54, 74, 0.62);
+  }
+  .btn:active { transform: translateY(0); filter: brightness(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    border-bottom: 1px solid rgba(169, 121, 43, 0.55);
+    padding-bottom: 3px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .quiet-link:hover { color: var(--brass-deep); border-bottom-color: var(--brass); }
+
+  .fine {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-fine { margin-top: 1.1rem; }
+
+  /* ---- The device: a CSS bezel around a real portrait capture ---- */
+  .device {
+    margin: 0;
+    position: relative;
+    z-index: 0;
+    justify-self: center;
+    width: 100%;
+    max-width: 20rem;
+  }
+
+  /* A sheet of paper set behind the phone at a slight angle. */
+  .device::before {
+    content: "";
+    position: absolute;
+    inset: 6% -6% -4% 7%;
+    z-index: -1;
+    border-radius: clamp(26px, 3vw, 36px);
+    border: 1px solid var(--hairline);
+    background: rgba(251, 248, 241, 0.6);
+    box-shadow: 0 20px 40px -30px rgba(34, 54, 74, 0.35);
+    transform: rotate(-3deg);
+  }
+
+  .device-body {
+    position: relative;
+    padding: clamp(7px, 0.75vw, 10px);
+    border-radius: clamp(30px, 3.6vw, 44px);
+    background: linear-gradient(152deg, #5C6B7A 0%, #2C3E51 14%, #152435 56%, #23364A 86%, #4A5A6B 100%);
+    transform: rotate(1.2deg);
+    box-shadow:
+      0 0 0 1px rgba(34, 54, 74, 0.38),
+      inset 0 0 0 1px rgba(10, 20, 32, 0.9),
+      0 26px 46px -20px rgba(34, 54, 74, 0.55),
+      0 56px 100px -44px rgba(34, 54, 74, 0.55);
+  }
+
+  .device-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(116deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.035) 24%, transparent 46%);
+  }
+
+  .device-screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: clamp(22px, 2.8vw, 34px);
+    background: #F5F2EB;
+    box-shadow: inset 0 0 0 1px rgba(10, 20, 32, 0.55);
+  }
+
+  /* Dynamic Island, sized against the 900 × 1955 capture. */
+  .device-screen::before {
+    content: "";
+    position: absolute;
+    top: 1.5%;
+    left: 50%;
+    width: 21%;
+    height: 2.8%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #0B1420;
+    z-index: 1;
+  }
+
+  .device-screen img { display: block; width: 100%; height: auto; }
+
+  /* ============================================================
+     Section frame
+     ============================================================ */
+  main > section + section { border-top: 1px solid var(--rule-soft); }
+
+  .band { padding: clamp(3.25rem, 7vw, 6.25rem) 0; scroll-margin-top: 4.75rem; }
+
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .section-head h2 { margin: 0; max-width: 17ch; }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 33rem;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.75;
+    color: var(--body);
+  }
+
+  .section-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .section-head--split h2 { max-width: 15ch; }
+
+  /* ============================================================
+     Spec band
+     ============================================================ */
+  .spec { padding: 0; }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule-soft);
+    margin: 0 auto;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+    max-width: var(--shell);
+  }
+
+  .spec-item { padding: 0 1.5rem; }
+  .spec-item:first-child { padding-left: 0; }
+  .spec-item + .spec-item { border-left: 1px solid var(--rule-soft); }
+
+  .spec-item dt {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .spec-item dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ============================================================
+     The plates — framed screenshots
+     ============================================================ */
+  .plate { margin-top: clamp(2.25rem, 4.5vw, 3.5rem); }
+
+  .plate-item { margin: 0; }
+
+  .plate-lead .plate-mat { max-width: 38rem; margin: 0 auto; }
+  .plate-lead figcaption { max-width: 38rem; margin: 0.95rem auto 0; }
+
+  .plate-mat {
+    padding: clamp(6px, 0.6vw, 9px);
+    border-radius: 18px;
+    border: 1px solid var(--hairline);
+    background: linear-gradient(180deg, #FDFBF6 0%, #F4ECDD 100%);
+    box-shadow:
+      0 26px 48px -32px rgba(34, 54, 74, 0.5),
+      0 2px 4px rgba(34, 54, 74, 0.08),
+      inset 0 1px 0 #FFFFFF;
+  }
+
+  .plate-mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #F1ECE0;
+    box-shadow: 0 0 0 1px rgba(34, 54, 74, 0.08);
+  }
+
+  .plate-phones {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3.4vw, 2.75rem) clamp(1.25rem, 2.4vw, 2rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .plate-phones .plate-item { grid-column: span 2; }
+  /* Five phones: three across on the first row, the last two centred below. */
+  .plate-phones .plate-item:nth-child(4) { grid-column: 2 / span 2; }
+
+  .plate-phones .plate-mat { max-width: 19.5rem; margin: 0 auto; }
+  .plate-phones figcaption { max-width: 20.5rem; margin: 0.85rem auto 0; }
+
+  .plate-item figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    max-width: 46ch;
+    font-size: 0.855rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .plate-no {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--brass-deep);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     How a puzzle goes
+     ============================================================ */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+  }
+
+  .step {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.1rem;
+  }
+
+  .step-no {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    color: var(--brass-deep);
+  }
+
+  .step h3 {
+    margin: 0.7rem 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.24rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 33ch;
+  }
+
+  /* ============================================================
+     In detail — a ledger of six cells
+     ============================================================ */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .ledger > div {
+    padding: 1.9rem 0 2.1rem;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .ledger h3 {
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.14rem;
+    line-height: 1.3;
+    letter-spacing: -0.004em;
+    color: var(--ink);
+  }
+
+  .ledger p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 42ch;
+  }
+
+  /* ============================================================
+     Closing — the slate ticket
+     ============================================================ */
+  .closing { padding: clamp(3.25rem, 7vw, 6rem) 0 clamp(2.75rem, 6vw, 5rem); border-top: 0; }
+
+  .ticket {
+    position: relative;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.4rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: 22px;
+    text-align: center;
+    color: #F4EDDF;
+    background:
+      radial-gradient(110% 85% at 50% -10%, rgba(120, 150, 173, 0.30), transparent 58%),
+      radial-gradient(85% 95% at 100% 108%, rgba(169, 121, 43, 0.18), transparent 62%),
+      linear-gradient(168deg, #2B4259 0%, #22364A 52%, #172838 100%);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.14) inset,
+      0 30px 60px -30px rgba(34, 54, 74, 0.75),
+      0 2px 6px rgba(34, 54, 74, 0.22);
+  }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 15px;
+    border: 1px solid rgba(201, 183, 143, 0.36);
+    pointer-events: none;
+  }
+
+  /* Faint nine-column ruling, a nod to the grid. */
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(201, 183, 143, 0.055) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(0deg, rgba(201, 183, 143, 0.055) 0 1px, transparent 1px 44px);
+  }
+
+  .ticket > * { position: relative; z-index: 1; }
+
+  .ticket .icon {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1.5rem;
+    border-radius: 18px;
+    box-shadow: 0 10px 22px -8px rgba(6, 14, 24, 0.65), 0 0 0 1px rgba(201, 183, 143, 0.45);
+  }
+
+  .ticket .eyebrow { justify-content: center; margin-bottom: 1rem; color: var(--brass-hi); }
+  .ticket .eyebrow::before { background: linear-gradient(90deg, rgba(221, 181, 106, 0.1), var(--brass-hi)); }
+
+  .ticket h2 {
+    margin: 0 auto;
+    color: #FBF6EB;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  }
+
+  .ticket p:not(.eyebrow):not(.fine) {
+    margin: 1rem auto 0;
+    max-width: 31rem;
+    font-size: 0.99rem;
+    line-height: 1.72;
+    color: rgba(244, 237, 223, 0.86);
+  }
+
+  .ticket .btn {
+    margin-top: 1.75rem;
+    border-color: rgba(58, 40, 10, 0.6);
+    background: linear-gradient(180deg, #EBD095 0%, #D6AD62 24%, #BB8B3B 62%, #9C7026 100%);
+    color: #1D1508;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(74, 52, 12, 0.4),
+      0 2px 3px rgba(8, 16, 26, 0.45),
+      0 16px 28px -12px rgba(8, 16, 26, 0.65);
+  }
+  .ticket .btn:hover { color: #1D1508; }
+  .ticket .btn:focus-visible { outline-color: var(--brass-hi); }
+
+  .ticket .fine {
+    margin-top: 1.1rem;
+    color: rgba(244, 237, 223, 0.72);
+  }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .foot {
+    border-top: 1px solid var(--rule-soft);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 25rem; }
+  .foot-brand .brand { font-size: 1.15rem; }
+  .foot-brand .fine { margin-top: 0.7rem; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.4rem; }
+
+  .foot-nav a {
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--ink); border-bottom-color: rgba(169, 121, 43, 0.6); }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: clamp(2.5rem, 6vw, 3.5rem);
+      max-width: 42rem;
+    }
+    .hero-copy { max-width: 34rem; }
+    .device { max-width: 19rem; }
+    .device-body { transform: rotate(0.8deg); }
+    .hero::before {
+      -webkit-mask-image: radial-gradient(70% 46% at 50% 78%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 80%);
+      mask-image: radial-gradient(70% 46% at 50% 78%, #000 0%, rgba(0, 0, 0, 0.5) 46%, transparent 80%);
+    }
+    .section-head--split { grid-template-columns: 1fr; gap: 1.1rem; align-items: start; }
+    .section-head--split h2 { max-width: 20ch; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .foot-inner { gap: 1.75rem 2rem; }
+  }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 1.1rem 0 1.4rem; border-top: 1px solid var(--rule-soft); }
+    .step:first-child { border-top-color: var(--rule); }
+    .step p { max-width: 46ch; }
+
+    .plate-lead .plate-mat, .plate-lead figcaption { max-width: 32rem; }
+    .plate-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plate-phones .plate-item,
+    .plate-phones .plate-item:nth-child(4) { grid-column: auto; }
+    .plate-phones .plate-item:last-child { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 1rem; }
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .topnav { gap: 0.9rem; }
+    .topnav a { font-size: 0.78rem; letter-spacing: 0.05em; }
+    .topnav .store-link { padding: 0.42rem 0.85rem; }
+    .eyebrow { letter-spacing: 0.24em; font-size: 0.66rem; }
+
+    .device { max-width: 17.5rem; }
+    .device::before { inset: 5% -4% -3% 5%; }
+
+    .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 1.1rem; padding-bottom: 0.6rem; row-gap: 0.2rem; }
+    .spec-item { padding: 0.7rem 0; }
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item + .spec-item { border-left: 0; }
+    .spec-item:nth-child(even) { border-left: 1px solid var(--rule-soft); padding-left: 1.1rem; }
+    .spec-item:nth-child(n + 3) { border-top: 1px solid var(--rule-soft); }
+    .spec-item dd { font-size: 1.45rem; }
+
+    .band { scroll-margin-top: 4.5rem; }
+
+    .plate-phones { grid-template-columns: 1fr; gap: 1.9rem; }
+    .plate-phones .plate-item:last-child { grid-column: auto; }
+    .plate-phones .plate-mat { max-width: 20rem; }
+    .plate-lead .plate-mat, .plate-lead figcaption { max-width: 100%; }
+    .plate-item figcaption { font-size: 0.82rem; }
+
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div { padding: 1.5rem 0 1.7rem; }
+    .ledger p { max-width: 46ch; }
+
+    .ticket { border-radius: 18px; }
+    .ticket::before { inset: 7px; border-radius: 12px; }
+
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .brand { font-size: 1.16rem; gap: 0.5rem; }
+    .brand-mark { width: 17px; height: 17px; }
+    .topnav { gap: 0.6rem; }
+    .topnav a { font-size: 0.72rem; letter-spacing: 0.04em; }
+    .topnav .store-link { padding: 0.36rem 0.7rem; }
+    .eyebrow { letter-spacing: 0.12em; font-size: 0.6rem; gap: 0.5rem; }
+    .eyebrow::before { width: 1.05rem; }
+    h1 { font-size: 2.6rem; }
+    .hero-actions { gap: 0.75rem 1rem; }
+    .btn { padding: 0.85rem 1.2rem; font-size: 0.92rem; }
+    .device { max-width: 16rem; }
+    .spec-item dd { font-size: 1.32rem; }
+    .spec-item:nth-child(even) { padding-left: 0.85rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    * { scroll-behavior: auto; }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    .btn:hover { transform: none; }
   }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <img class="icon" src="images/icon.png" alt="Sudoku – No Ads! app icon" width="112" height="112">
-    <h1>Sudoku – No Ads!</h1>
-    <p class="lede">A calm, complete Sudoku game for iPhone and iPad. 20,000 checked puzzles,
-    five difficulties, hints that explain the next step, a daily puzzle at every level with a
-    30-day archive, and clear statistics — nothing between you and the grid.</p>
-    <p class="promise">No ads · No accounts · No tracking · One purchase · Play offline</p>
 
-    <div class="shots" aria-label="Screenshots from the game">
-      <img src="images/01-game.png" alt="A puzzle in progress with a selected cell, matching digits, pencil marks and the Notes, Hint, Erase, Undo and Redo toolbar" loading="lazy" width="900" height="1957">
-      <img src="images/02-home.png" alt="The home screen with the five difficulty tiers, a Start button and today's daily puzzle card with a level menu, Play daily and Daily archive, and today's completion status" loading="lazy" width="900" height="1957">
-      <img src="images/04-statistics.png" alt="Statistics screen showing puzzle-bank progress out of 20,000, current and best streaks, a 12-week activity grid and daily puzzles by level" loading="lazy" width="900" height="1957">
-    </div>
+<a class="skip" href="#main">Skip to content</a>
 
-    <p class="cta"><a class="store" href="https://apps.apple.com/app/id6842625247">Get Sudoku – No Ads! on the App Store</a></p>
-
-    <nav class="links" aria-label="Site">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Sudoku – No Ads!
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#plates">Plates</a>
       <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy Policy</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="store-link" href="https://apps.apple.com/app/id6842625247">App Store</a>
     </nav>
+  </div>
+</header>
 
-    <footer>© 2026 Benjamin Mogensen</footer>
-  </main>
+<main id="main">
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Offline Sudoku for iPhone &amp; iPad</p>
+        <h1 id="page-title">Sudoku&nbsp;&ndash; No&nbsp;Ads!</h1>
+        <p class="hero-line">One quiet grid, twenty thousand puzzles.</p>
+        <p class="hero-lede">A calm, complete Sudoku game for iPhone and iPad: 20,000 checked puzzles
+        across five difficulties, a daily puzzle at every level with a 30-day archive, hints that
+        explain the next step, and statistics that add up. Nothing between you and the grid.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://apps.apple.com/app/id6842625247">Get it on the App Store</a>
+          <a class="quiet-link" href="#plates">See the plates</a>
+        </div>
+        <p class="fine hero-fine">$1.99 &middot; iPhone and iPad &middot; no ads, no in-app purchases</p>
+      </div>
+
+      <figure class="device">
+        <div class="device-body">
+          <div class="device-screen">
+            <img src="images/hero-device.jpg" width="900" height="1955" fetchpriority="high" decoding="async"
+                 alt="Sudoku – No Ads! on iPhone in Easy: a 9×9 grid with the top-left 7 selected and its row, column and box tinted, givens in black and placed digits in blue, pencil marks left in a few cells, and the digit pad with remaining counts above Notes, Hint, Erase, Undo and Redo.">
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="sr-only">The game at a glance</h2>
+    <dl class="spec-list shell">
+      <div class="spec-item">
+        <dt>Puzzles</dt>
+        <dd>20,000</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Difficulties</dt>
+        <dd>5</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Per level</dt>
+        <dd>4,000</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Daily archive</dt>
+        <dd>30 days</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="plates" aria-labelledby="plates-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The plates</p>
+          <h2 id="plates-title">A quiet board, seen up close</h2>
+        </div>
+        <p class="lede">Warm paper, slate digits and a brass accent, the same on iPhone and iPad. Every
+        screen below is the shipped app: home, a puzzle in play, the solved sheet, statistics, the
+        daily archive and settings.</p>
+      </div>
+
+      <div class="plate">
+        <figure class="plate-item plate-lead">
+          <div class="plate-mat">
+            <img src="images/shot-ipad.jpg" width="1100" height="1467" loading="lazy" decoding="async"
+                 alt="Sudoku – No Ads! on iPad in landscape: an Easy puzzle at 04:42 with the 6 in the top-middle box selected, its row, column and box shaded, pencil marks in two cells, and the digit pad with Notes, Hint, Erase, Undo and Redo beneath the grid.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">01</span>
+            On iPad, the same board at full size in landscape: one cell selected, its row, column and
+            box shaded, the digit pad below.</figcaption>
+        </figure>
+
+        <div class="plate-phones">
+          <figure class="plate-item">
+            <div class="plate-mat">
+              <img src="images/shot-01.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                   alt="The home screen: a Sudoku title above the Daily puzzle card for Monday, 21 December with a Medium level menu, a 4-day streak and Play daily and Daily archive buttons, then five New game cards — Easy, Medium, Hard, Expert and Master, each with a one-line description — a Start game button, and Statistics and Settings.">
+            </div>
+            <figcaption><span class="plate-no" aria-hidden="true">02</span>
+              Home: today's daily puzzle at the top, the five levels below — each described by the
+              techniques it asks for — and one Start game button.</figcaption>
+          </figure>
+
+          <figure class="plate-item">
+            <div class="plate-mat">
+              <img src="images/shot-02.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                   alt="The Puzzle solved sheet over a dimmed Easy board: 05:12 in large digits under an Easy badge, the line New best time — previous best 06:40, and Next puzzle and Main menu buttons.">
+            </div>
+            <figcaption><span class="plate-no" aria-hidden="true">03</span>
+              Puzzle solved: the time, a new best when you earn one, and the next puzzle one tap
+              away.</figcaption>
+          </figure>
+
+          <figure class="plate-item">
+            <div class="plate-mat">
+              <img src="images/shot-03.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                   alt="The Statistics screen: Overview shows 21 of 20,000 puzzles completed; Daily shows a current streak of 4 days, a best streak of 9 days and 14 daily puzzles completed; a 12-week Daily activity grid counts 12 days active with 14 daily puzzles; and Daily puzzles by level lists Easy 2, Medium 12 and Hard 0.">
+            </div>
+            <figcaption><span class="plate-no" aria-hidden="true">04</span>
+              Statistics: puzzle-bank progress counted once per puzzle, current and best streaks, a
+              12-week activity grid and daily puzzles by level.</figcaption>
+          </figure>
+
+          <figure class="plate-item">
+            <div class="plate-mat">
+              <img src="images/shot-04.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                   alt="The Daily archive with Medium selected: a note that puzzles from the last 30 days count toward Statistics but do not change the daily streak, then a list of dates from Sunday 20 December to Thursday 17 December marked Completed, followed by earlier dates with Play buttons.">
+            </div>
+            <figcaption><span class="plate-no" aria-hidden="true">05</span>
+              The Daily archive: thirty days of puzzles at any level, finished dates kept read-only,
+              missed ones open to play.</figcaption>
+          </figure>
+
+          <figure class="plate-item">
+            <div class="plate-mat">
+              <img src="images/shot-05.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                   alt="The Settings screen: Appearance set to System with Light and Dark offered, Language set to Follow Device, and Gameplay switches with Highlight conflicts, Remove notes automatically and Haptics on, Highlight matching digits and Check for mistakes off, followed by Reset records and progress and a privacy note reading: No ads. No tracking. No accounts. No in-app purchases. Game progress is stored locally on this device.">
+            </div>
+            <figcaption><span class="plate-no" aria-hidden="true">06</span>
+              Settings: appearance, language and gameplay switches — Check for mistakes sits off until
+              you want it — with a plain privacy note at the foot.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The loop</p>
+          <h2 id="how-title">How a puzzle goes</h2>
+        </div>
+        <p class="lede">There is no clock to beat and nothing to buy inside a puzzle. One grid, your
+        own reasoning, and help only when you ask for it.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">I</span>
+          <h3>Choose a level or today's daily</h3>
+          <p>Five difficulties &mdash; Easy, Medium, Hard, Expert and Master &mdash; each with 4,000
+          puzzles, rated by the techniques a puzzle actually needs. Or take today's daily puzzle at
+          the level you like and keep a streak going.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">II</span>
+          <h3>Work the grid at your own pace</h3>
+          <p>Fill digits from the pad, or keep notes: fill every candidate in one tap and the digit
+          you are thinking of is highlighted in every cell that still accepts it. Stuck? Hint names
+          the next technique it can prove and shows the cells, and Undo takes a hint back like any
+          other move.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">III</span>
+          <h3>Finish, and come back to a kept board</h3>
+          <p>When the grid is done you see your time and whether it is a new best. Leave halfway and
+          the game returns you to the same board, the same pencil marks, the same selected cell and
+          the same second on the timer; Statistics counts every puzzle once.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="details" aria-labelledby="details-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">In detail</p>
+          <h2 id="details-title">What sits inside the grid</h2>
+        </div>
+        <p class="lede">A full puzzle bank, a daily puzzle for every level, hints that explain rather
+        than fill in, and a setting for every habit &mdash; all on your device, with nothing to sign
+        up for.</p>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>Twenty thousand checked puzzles</h3>
+          <p>20,000 puzzles across five difficulties, 4,000 per level. Every puzzle has exactly one
+          solution and is checked to be solvable with only the techniques its level promises, so a
+          harder tier means harder reasoning, not guesswork. The rotation is shuffled, so a level
+          does not repeat a puzzle until you have played them all.</p>
+        </div>
+        <div>
+          <h3>A daily puzzle at every level</h3>
+          <p>One puzzle per local day for each of Easy, Medium, Hard, Expert and Master, the same for
+          everyone who opens the app that day. Pick today's level on the Home card; finishing it
+          marks that level done and extends your streak. Miss a day and the current streak starts
+          again &mdash; nothing else is lost.</p>
+        </div>
+        <div>
+          <h3>Thirty days of archive</h3>
+          <p>Daily archive opens the latest 30 days, not counting today. Pick any date and any level
+          to play a missed or unfinished daily puzzle. Completed date-and-level slots stay read-only,
+          and archive wins count toward Statistics without changing your daily streak.</p>
+        </div>
+        <div>
+          <h3>Hints that teach, notes that keep up</h3>
+          <p>Hint names the next step it can prove &mdash; a hidden single, a locked candidate, a
+          naked pair &mdash; and shows the cells; when the step is a placement it offers Apply, while
+          eliminations are explained and highlighted, never filled in. Fill candidates writes every
+          legal pencil mark in one tap, the digit you select is highlighted wherever it still fits,
+          and notes can clear themselves as you place numbers.</p>
+        </div>
+        <div>
+          <h3>Comfortable to use</h3>
+          <p>Check for mistakes is off by default; turn it on and wrong entries get a subtle
+          underline, with no fail states and no limit, and Hint can name up to two wrong cells
+          without revealing a digit. The timer counts only while you play and measures with a
+          monotonic clock. Dark Mode, Dynamic Type, VoiceOver labels for every cell, Reduce Motion
+          and Increase Contrast are supported, and conflicts carry an outline as well as a colour.</p>
+        </div>
+        <div>
+          <h3>Quiet by design</h3>
+          <p>No ads, no tracking, no accounts, no in-app purchases and no subscriptions. The app
+          contains no networking code: all 20,000 puzzles ship inside it and it plays in Airplane
+          Mode, including on first launch. One purchase, and everything is included; records, streaks
+          and settings stay in the app's private folder on your own device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="shell">
+      <div class="ticket">
+        <img class="icon" src="images/apple-touch-icon.png" width="180" height="180" loading="lazy" decoding="async"
+             alt="The Sudoku – No Ads! app icon: a six-by-six grid of slate digits on warm paper, with a few digits picked out in brass and one brass-shaded cell.">
+        <p class="eyebrow">A calm, complete Sudoku</p>
+        <h2 id="closing-title">One purchase. One quiet grid.</h2>
+        <p>Twenty thousand puzzles, every daily level and the 30-day archive are on your device from
+        the first launch, and they work in Airplane Mode. No ads, no accounts, no tracking, and as
+        long as you like.</p>
+        <a class="btn" href="https://apps.apple.com/app/id6842625247">Get it on the App Store</a>
+        <p class="fine">$1.99 &middot; iPhone and iPad &middot; 4+ &middot; no ads, no in-app purchases</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Sudoku – No Ads!
+      </a>
+      <p class="fine">A calm, complete Sudoku game for iPhone and iPad. Offline, ad-free and bought
+      once.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://apps.apple.com/app/id6842625247">App Store</a>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <!-- rgs:return:start -->
 <style>
 .rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}

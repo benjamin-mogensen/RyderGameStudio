@@ -3,154 +3,1281 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kakuro – No Ads!</title>
-<meta name="description" content="A calm number crossword for iPhone and iPad. 500 validated Kakuro puzzles, five levels, fully offline.">
+<title>Kakuro – No Ads! — A calm number crossword</title>
+<meta name="description" content="A calm number crossword for iPhone and iPad. 500 validated Kakuro puzzles across five difficulties, with notes, three hint levels and automatic save — fully offline, no ads.">
+<meta name="theme-color" content="#F4EFDF">
 <!-- When the App Store listing is live, add:
      <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/kakuro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kakuro – No Ads!">
+<meta property="og:title" content="Kakuro – No Ads! — A calm number crossword">
+<meta property="og:description" content="A calm number crossword for iPhone and iPad. 500 validated puzzles, five difficulties, notes, three hint levels and automatic save — fully offline, with no ads and nothing else to buy.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/kakuro/">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/kakuro/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kakuro – No Ads! beside the app icon and two iPhone screens, one on the home screen and one mid-puzzle, on a parchment background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kakuro – No Ads! — A calm number crossword">
+<meta name="twitter:description" content="500 validated cross-sum puzzles across five difficulties, with notes, three hint levels and automatic save — offline, no ads, for iPhone and iPad.">
+<meta name="twitter:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/kakuro/assets/og.jpg">
 <style>
+  /* ============================================================
+     Tokens — the game's own palette (KakuroTheme.swift)
+     ============================================================ */
   :root {
-    color-scheme: light dark;
-    --bg: #F4EFDF;
-    --surface: #FBF8EF;
+    color-scheme: light;
+
+    --ground-top: #F4EFDF;
+    --ground-mid: #ECE4CF;
+    --ground-bottom: #DFD4B8;
+
+    --hi: #FBF8EE;
+    --paper: #F4EFDF;
+
     --ink: #1D2C43;
-    --muted: #70849A;
-    --accent: #C39A55;
-    --line: #DCD3BF;
+    --ink-soft: #2F415B;
+    --muted: #4A5C74;       /* secondary text on parchment: #5A6C84 deepened to hold 4.5:1 */
+    --muted-soft: #5A6C84;  /* secondary text on --hi surfaces */
+
+    --gold: #A87F35;        /* antique gold: rules, dots, borders, marks */
+    --gold-deep: #8A6524;   /* large gold display accents */
+    --gold-ink: #6E4F18;    /* small gold text on light grounds */
+    --gold-hi: #E3C17E;     /* gold for the navy ticket */
+
+    --line: #C9BC9A;
+    --rule: rgba(201, 188, 154, 0.82);
+    --rule-strong: #C9BC9A;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
+    --measure: 34rem;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141E2C;
-      --surface: #1D2C43;
-      --ink: #F4EFDF;
-      --muted: #A9B6C6;
-      --accent: #C39A55;
-      --line: #33455B;
-    }
-  }
-  * { box-sizing: border-box; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--ground-bottom); scroll-behavior: smooth; }
+
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    color: var(--ink-soft);
+    font: 400 1.0625rem/1.72 var(--sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
-  .hero { text-align: center; }
-  .icon { width: 104px; height: 104px; border-radius: 24px; display: block; margin: 0 auto 1.4rem; }
-  h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -0.01em; }
-  .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.6rem; }
-  .lede { font-size: 1.05rem; max-width: 34rem; margin: 0 auto 1.2rem; }
-  .badges { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.4rem 0 1.8rem; }
-  .badge {
-    font-size: .82rem; font-weight: 600; letter-spacing: .02em;
-    border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem;
-    color: var(--muted); background: var(--surface);
+
+  /* The desk: parchment wash, two soft lights at the top, a warm shade below. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(95% 60% at 88% -6%, rgba(255, 252, 243, 0.9), transparent 62%),
+      radial-gradient(70% 50% at 0% 8%, rgba(251, 248, 238, 0.7), transparent 66%),
+      radial-gradient(110% 70% at 50% 106%, rgba(190, 170, 124, 0.5), transparent 66%),
+      linear-gradient(180deg, var(--ground-top) 0%, var(--ground-mid) 42%, var(--ground-bottom) 100%);
   }
-  .store {
-    display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
-    background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none;
-    border: 1px solid var(--ink);
+
+  ::selection { background: rgba(168, 127, 53, 0.28); color: var(--ink); }
+
+  a { color: var(--gold-ink); text-decoration: none; }
+  a:hover { color: var(--ink); }
+
+  p a, li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(168, 127, 53, 0.55);
   }
-  .store-note { font-size: .88rem; color: var(--muted); margin-top: .8rem; }
-  .shots {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
-    margin: 3rem 0 0; align-items: start;
+  p a:hover, li a:hover { text-decoration-color: var(--gold-ink); }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
-  .shots img {
-    width: 100%; height: auto; border-radius: 18px; display: block;
-    border: 1px solid var(--line); background: var(--surface);
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
-  @media (max-width: 640px) {
-    .shots { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; }
-    .shots img:nth-child(2), .shots img:nth-child(3) { display: none; }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--ink);
+    color: var(--hi);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
   }
-  section { margin-top: 3.5rem; }
-  h2 { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; margin: 0; padding: 0; list-style: none; }
-  @media (max-width: 640px) { .features { grid-template-columns: 1fr; } }
-  .features li { padding-left: 1.1rem; position: relative; }
-  .features li::before {
-    content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem;
-    border-radius: 50%; background: var(--accent);
+  .skip:focus { left: 0; top: 0; color: var(--hi); }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
   }
-  .features strong { display: block; font-weight: 600; }
-  .features span { color: var(--muted); font-size: .95rem; }
-  .promise {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 18px; padding: 1.4rem 1.5rem;
+
+  /* ============================================================
+     Masthead
+     ============================================================ */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(244, 239, 223, 0.88);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    backdrop-filter: blur(14px) saturate(1.08);
   }
-  .promise p { margin: 0 0 .7rem; }
-  .promise p:last-child { margin-bottom: 0; }
-  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
-  a { color: inherit; text-underline-offset: .18em; }
-  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
-  .muted { color: var(--muted); }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.32rem;
+    letter-spacing: 0.004em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand:hover { color: var(--ink); }
+
+  /* A Kakuro clue cell in miniature: navy tile, diagonal rule, two dots. */
+  .brand-mark {
+    position: relative;
+    width: 1.08rem;
+    height: 1.08rem;
+    flex: none;
+    border-radius: 3px;
+    background:
+      linear-gradient(135deg, transparent 46%, rgba(244, 239, 223, 0.55) 46% 54%, transparent 54%),
+      var(--ink);
+    box-shadow: 0 1px 2px rgba(29, 44, 67, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .brand-mark::before,
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+  }
+  .brand-mark::before { top: 2px; right: 2px; background: var(--paper); }
+  .brand-mark::after { bottom: 2px; left: 2px; background: var(--gold-hi); }
+
+  .brand-aside {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--gold-deep);
+  }
+  .brand:hover .brand-aside { color: var(--gold-ink); }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.84rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--ink); border-bottom-color: rgba(168, 127, 53, 0.65); }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.44rem 0.95rem 0.44rem 0.85rem;
+    border: 1px solid rgba(168, 127, 53, 0.6);
+    border-radius: 999px;
+    background: rgba(251, 248, 238, 0.82);
+    color: var(--ink);
+    font-size: 0.77rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 2px rgba(168, 127, 53, 0.22);
+  }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.75rem, 7vw, 6rem) 0 clamp(3.25rem, 7vw, 6.25rem);
+  }
+
+  /* Soft lights and a faint crossword grid behind the device. */
+  .hero-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(55% 70% at 78% 44%, rgba(168, 127, 53, 0.18), transparent 70%),
+      radial-gradient(50% 62% at 82% 40%, rgba(251, 248, 238, 0.95), transparent 72%),
+      radial-gradient(46% 60% at 4% 10%, rgba(251, 248, 238, 0.7), transparent 70%);
+  }
+
+  .hero-ground::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(29, 44, 67, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29, 44, 67, 0.06) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(56% 78% at 78% 46%, #000 6%, rgba(0, 0, 0, 0.45) 46%, transparent 78%);
+    mask-image: radial-gradient(56% 78% at 78% 46%, #000 6%, rgba(0, 0, 0, 0.45) 46%, transparent 78%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .hero-copy { max-width: 35rem; }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.1rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(168, 127, 53, 0.15), var(--gold));
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(3.1rem, 6.4vw, 5.1rem);
+    line-height: 0.95;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .h1-aside {
+    display: block;
+    margin-top: 0.07em;
+    font-size: 0.6em;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: var(--gold-deep);
+  }
+
+  .hero-line {
+    margin: 1.1rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.22rem, 2.1vw, 1.62rem);
+    line-height: 1.35;
+    color: #2A3B54;
+    max-width: 30rem;
+  }
+
+  .hero-lede {
+    margin: 1.15rem 0 0;
+    max-width: 31rem;
+    color: var(--ink-soft);
+    font-size: 1.0125rem;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* Ink-navy button: a lit top bevel, a thin gold foot, no bounce. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.92rem 1.55rem;
+    border-radius: 10px;
+    border: 1px solid rgba(16, 26, 42, 0.85);
+    background: linear-gradient(180deg, #33486A 0%, #243754 24%, var(--ink) 62%, #16233A 100%);
+    color: var(--hi);
+    font-size: 0.97rem;
+    font-weight: 600;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -2px 0 rgba(168, 127, 53, 0.55),
+      0 2px 3px rgba(29, 44, 67, 0.28),
+      0 16px 28px -14px rgba(29, 44, 67, 0.55);
+    transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .btn--soon { cursor: default; }
+
+  .btn--soon::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--gold-hi);
+    box-shadow: 0 0 0 2px rgba(227, 193, 126, 0.25);
+  }
+
+  a.btn:hover {
+    color: var(--hi);
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -2px 0 rgba(168, 127, 53, 0.6),
+      0 3px 4px rgba(29, 44, 67, 0.28),
+      0 20px 34px -14px rgba(29, 44, 67, 0.6);
+  }
+  a.btn:active { transform: translateY(0); filter: brightness(0.97); }
+  .btn:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.035em;
+    color: var(--ink-soft);
+    border-bottom: 1px solid rgba(168, 127, 53, 0.6);
+    padding-bottom: 3px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .quiet-link:hover { color: var(--ink); border-bottom-color: var(--gold-ink); }
+
+  .fine {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-fine { margin-top: 1.05rem; max-width: 32rem; }
+
+  /* ---- The device: a CSS bezel over a mounted parchment card ---- */
+  .device {
+    margin: 0;
+    position: relative;
+    z-index: 0;
+    justify-self: center;
+    width: 100%;
+    max-width: 18.5rem;
+  }
+
+  .device::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 7% -13% -5% 11%;
+    border-radius: clamp(20px, 2.4vw, 30px);
+    background:
+      radial-gradient(120% 80% at 20% 10%, rgba(255, 255, 255, 0.85), transparent 55%),
+      linear-gradient(158deg, #FBF8EE 0%, #EFE6CE 55%, #DFD4B8 100%);
+    border: 1px solid var(--line);
+    box-shadow: 0 26px 44px -30px rgba(29, 44, 67, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transform: rotate(3.4deg);
+  }
+
+  .device-body {
+    position: relative;
+    padding: clamp(7px, 0.8vw, 10px);
+    border-radius: clamp(22px, 2.6vw, 30px);
+    background: linear-gradient(152deg, #5B6E88 0%, #31445F 15%, #1A283D 55%, #263852 86%, #4A5E7A 100%);
+    transform: rotate(-1.4deg);
+    box-shadow:
+      0 0 0 1px rgba(227, 193, 126, 0.34),
+      0 0 0 2px rgba(13, 22, 36, 0.55),
+      inset 0 0 0 1px rgba(10, 17, 29, 0.85),
+      0 26px 44px -20px rgba(29, 44, 67, 0.55),
+      0 56px 90px -42px rgba(29, 44, 67, 0.5);
+  }
+
+  .device-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(116deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 24%, transparent 46%);
+  }
+
+  .device-screen {
+    overflow: hidden;
+    border-radius: clamp(15px, 1.9vw, 21px);
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px rgba(8, 14, 24, 0.8);
+  }
+
+  .device-screen img { display: block; width: 100%; height: auto; }
+
+  /* ============================================================
+     Section frame
+     ============================================================ */
+  main > section + section { border-top: 1px solid var(--rule); }
+  .spec + section { border-top: 0; }
+
+  .band { padding: clamp(3.5rem, 7.5vw, 6.5rem) 0; scroll-margin-top: 4.75rem; }
+
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .section-head h2 { margin: 0; max-width: 17ch; }
+
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 33rem;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .section-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .section-head--split h2 { max-width: 15ch; }
+
+  /* ============================================================
+     Spec band
+     ============================================================ */
+  .spec { padding: 0; background: rgba(251, 248, 238, 0.5); }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule);
+    margin: 0 auto;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+    max-width: var(--shell);
+  }
+
+  .spec-item { padding: 0 1.5rem; }
+  .spec-item:first-child { padding-left: 0; }
+  .spec-item + .spec-item { border-left: 1px solid var(--rule); }
+
+  .spec-item dt {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .spec-item dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ============================================================
+     The plates — framed screenshots
+     ============================================================ */
+  .plate {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3.4vw, 2.9rem) clamp(1.25rem, 2.6vw, 2rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .plate-item { margin: 0; grid-column: span 2; }
+  .plate-item--lead { grid-column: 1 / -1; }
+  .plate-item:nth-child(5) { grid-column: 2 / span 2; }
+  .plate-item:nth-child(6) { grid-column: 4 / span 2; }
+
+  .plate-mat {
+    padding: clamp(6px, 0.6vw, 9px);
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: linear-gradient(170deg, var(--hi) 0%, #EFE7D2 100%);
+    box-shadow:
+      0 24px 44px -28px rgba(29, 44, 67, 0.45),
+      0 2px 4px rgba(29, 44, 67, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .plate-mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 9px;
+    background: var(--ground-mid);
+    box-shadow: 0 0 0 1px rgba(29, 44, 67, 0.08);
+  }
+
+  .plate-item--lead .plate-mat { max-width: 36rem; margin: 0 auto; }
+  .plate-item--lead figcaption { margin-left: auto; margin-right: auto; }
+
+  .plate-item figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+    max-width: 46ch;
+    font-size: 0.855rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .plate-no {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--gold-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     How a puzzle goes
+     ============================================================ */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+  }
+
+  .step {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 1.1rem;
+  }
+
+  .step-no {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    color: var(--gold-ink);
+  }
+
+  .step h3 {
+    margin: 0.7rem 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.24rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+
+  /* ============================================================
+     In detail — a ledger of six cells
+     ============================================================ */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ledger > div {
+    padding: 1.9rem 0 2.1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ledger h3 {
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.14rem;
+    line-height: 1.3;
+    letter-spacing: -0.004em;
+    color: var(--ink);
+  }
+
+  .ledger p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    max-width: 42ch;
+  }
+
+  /* ============================================================
+     Closing — the ink-navy ticket
+     ============================================================ */
+  .closing {
+    padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+    border-top: 0;
+    scroll-margin-top: 4.75rem;
+  }
+
+  .ticket {
+    position: relative;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.4rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: 22px;
+    overflow: hidden;
+    text-align: center;
+    color: var(--hi);
+    background:
+      radial-gradient(110% 80% at 50% -12%, rgba(118, 148, 190, 0.3), transparent 60%),
+      radial-gradient(90% 100% at 100% 110%, rgba(168, 127, 53, 0.28), transparent 62%),
+      linear-gradient(165deg, #273A56 0%, var(--ink) 48%, #152236 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 3px 8px rgba(29, 44, 67, 0.28),
+      0 34px 64px -30px rgba(29, 44, 67, 0.75);
+  }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 15px;
+    border: 1px solid rgba(227, 193, 126, 0.32);
+    pointer-events: none;
+  }
+
+  /* A faint 9px grid, like the cells of a Kakuro board. */
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(244, 239, 223, 0.035) 0 1px, transparent 1px 9px),
+      repeating-linear-gradient(0deg, rgba(244, 239, 223, 0.03) 0 1px, transparent 1px 9px);
+    -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 20%, transparent 80%);
+    mask-image: radial-gradient(80% 80% at 50% 50%, #000 20%, transparent 80%);
+  }
+
+  .ticket > * { position: relative; z-index: 1; }
+
+  .ticket .icon {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1.5rem;
+    border-radius: 18px;
+    box-shadow: 0 10px 22px -8px rgba(8, 14, 24, 0.7), 0 0 0 1px rgba(227, 193, 126, 0.35);
+  }
+
+  .ticket .eyebrow { justify-content: center; color: var(--gold-hi); }
+  .ticket .eyebrow::before { background: linear-gradient(90deg, rgba(227, 193, 126, 0.1), var(--gold-hi)); }
+
+  .ticket h2 {
+    margin: 0 auto;
+    color: var(--hi);
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  }
+
+  .ticket p {
+    margin: 1rem auto 0;
+    max-width: 31rem;
+    font-size: 0.99rem;
+    line-height: 1.72;
+    color: rgba(251, 248, 238, 0.88);
+  }
+
+  .ticket .btn {
+    margin-top: 1.75rem;
+    border-color: rgba(84, 60, 18, 0.65);
+    background: linear-gradient(180deg, #F1DCA6 0%, var(--gold-hi) 24%, #C69C4E 62%, var(--gold) 100%);
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -2px 0 rgba(84, 60, 18, 0.4),
+      0 2px 3px rgba(8, 14, 24, 0.35),
+      0 18px 30px -14px rgba(8, 14, 24, 0.65);
+  }
+  .ticket .btn--soon::before { background: var(--ink); box-shadow: none; opacity: 0.72; }
+  .ticket .btn:focus-visible { outline-color: var(--gold-hi); }
+  .ticket a.btn:hover {
+    color: var(--ink);
+    filter: brightness(1.04);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -2px 0 rgba(84, 60, 18, 0.4),
+      0 3px 4px rgba(8, 14, 24, 0.35),
+      0 22px 36px -14px rgba(8, 14, 24, 0.7);
+  }
+
+  .ticket .fine {
+    margin-top: 1.1rem;
+    color: rgba(244, 239, 223, 0.76);
+  }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 25rem; }
+  .foot-brand .brand { font-size: 1.15rem; }
+  .foot-brand .fine { margin-top: 0.7rem; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem 1.4rem;
+  }
+
+  .foot-nav a {
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--ink); border-bottom-color: rgba(168, 127, 53, 0.65); }
+
+  .foot-soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--gold-ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .foot-soon::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero-inner { grid-template-columns: 1fr; gap: clamp(2.4rem, 6vw, 3.75rem); max-width: 46rem; }
+    .hero-copy { max-width: 34rem; }
+    .hero-ground::before {
+      -webkit-mask-image: radial-gradient(70% 58% at 50% 76%, #000 6%, rgba(0, 0, 0, 0.42) 48%, transparent 80%);
+      mask-image: radial-gradient(70% 58% at 50% 76%, #000 6%, rgba(0, 0, 0, 0.42) 48%, transparent 80%);
+    }
+    .section-head--split { grid-template-columns: 1fr; gap: 1.1rem; align-items: start; }
+    .section-head--split h2 { max-width: 20ch; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .foot-inner { gap: 1.75rem 2rem; }
+  }
+
+  @media (max-width: 820px) {
+    .band { scroll-margin-top: 5.25rem; }
+
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 1.1rem 0 1.4rem; border-top: 1px solid var(--rule); }
+    .step:first-child { border-top-color: var(--rule-strong); }
+    .step p { max-width: 46ch; }
+
+    .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.9rem 1.5rem; }
+    .plate-item,
+    .plate-item:nth-child(5),
+    .plate-item:nth-child(6) { grid-column: auto; }
+    .plate-item--lead { grid-column: 1 / -1; }
+    .plate-item:last-child { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 21rem; }
+    .plate-item--lead .plate-mat { max-width: 32rem; }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 1rem; }
+
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; gap: 0.55rem 1rem; }
+    .brand { font-size: 1.2rem; }
+    .topnav { gap: 0.75rem 0.95rem; }
+    .topnav a { font-size: 0.78rem; letter-spacing: 0.05em; }
+    .status-pill { font-size: 0.72rem; padding: 0.38rem 0.8rem 0.38rem 0.7rem; }
+    .band, .closing { scroll-margin-top: 6.25rem; }
+
+    .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0.9rem; padding-bottom: 0.6rem; row-gap: 0.2rem; }
+    .spec-item { padding: 0.7rem 0; }
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item + .spec-item { border-left: 0; }
+    .spec-item:nth-child(even) { border-left: 1px solid var(--rule); padding-left: 1.1rem; }
+    .spec-item:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+    .spec-item dt { letter-spacing: 0.16em; }
+    .spec-item dd { font-size: 1.45rem; }
+
+    .plate { gap: 1.6rem 1.1rem; }
+    .plate-item figcaption { font-size: 0.82rem; gap: 0.55rem; }
+    .plate-item--lead .plate-mat { max-width: 28rem; }
+
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div { padding: 1.5rem 0 1.7rem; }
+    .ledger p { max-width: 46ch; }
+
+    .ticket { border-radius: 18px; }
+    .ticket::before { inset: 7px; border-radius: 12px; }
+    .ticket .btn { width: 100%; max-width: 22rem; }
+
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 560px) {
+    .plate { grid-template-columns: 1fr; gap: 1.9rem; }
+    .plate-item,
+    .plate-item:nth-child(5),
+    .plate-item:nth-child(6),
+    .plate-item--lead,
+    .plate-item:last-child { grid-column: auto; }
+    .plate-item:not(.plate-item--lead) { width: 100%; max-width: 20.5rem; justify-self: center; }
+    .plate-item--lead .plate-mat { max-width: 100%; }
+    .plate-item figcaption { max-width: none; }
+  }
+
+  @media (max-width: 380px) {
+    .brand { font-size: 1.12rem; gap: 0.5rem; }
+    .topnav { gap: 0.6rem 0.8rem; }
+    .topnav a { font-size: 0.74rem; }
+    .status-pill { font-size: 0.68rem; padding: 0.32rem 0.68rem 0.32rem 0.6rem; gap: 0.4rem; }
+    .eyebrow { letter-spacing: 0.2em; font-size: 0.63rem; gap: 0.55rem; }
+    .eyebrow::before { width: 1.25rem; }
+    .hero-actions { gap: 0.8rem 1.1rem; }
+    .btn { padding: 0.85rem 1.2rem; font-size: 0.93rem; }
+    .plate-item figcaption { font-size: 0.8rem; }
+    .band, .closing { scroll-margin-top: 8.25rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    a.btn:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="hero">
-    <img class="icon" src="assets/icon.png" alt="Kakuro app icon: a small navy and ivory number grid" width="104" height="104">
-    <h1>Kakuro</h1>
-    <p class="tagline">A calm number crossword.</p>
-    <p class="lede">Fill each white run with digits that add up to its clue, without
-    repeating a digit. A quiet, carefully made puzzle book for iPhone and iPad —
-    playable entirely offline.</p>
 
-    <div class="badges">
-      <span class="badge">500 puzzles</span>
-      <span class="badge">Five levels</span>
-      <span class="badge">Notes &amp; hints</span>
-      <span class="badge">Works offline</span>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- Replace with the live listing, e.g.
-         <a class="store" href="https://apps.apple.com/app/idXXXXXXXXXX">Download on the App Store</a> -->
-    <span class="store">Coming soon to the App Store</span>
-    <p class="store-note">US$1.99, one purchase for iPhone and iPad. iOS 17 or later.</p>
-  </div>
-
-  <div class="shots">
-    <img src="assets/game.png" alt="A Kakuro board in progress with a selected cell, pencil marks and highlighted Across and Down runs">
-    <img src="assets/home.png" alt="The home screen with five difficulty levels">
-    <img src="assets/victory.png" alt="The puzzle complete screen showing time, hints and a new best time">
-  </div>
-
-  <section>
-    <h2>What you get</h2>
-    <ul class="features">
-      <li><strong>500 validated puzzles</strong><span>Every one checked to have exactly one solution.</span></li>
-      <li><strong>Five difficulties</strong><span>Easy, Medium, Hard, Expert and Master, all available from the start.</span></li>
-      <li><strong>Readable at phone size</strong><span>Clue triangles, sums and digits stay clear on smaller iPhones.</span></li>
-      <li><strong>Pencil marks</strong><span>Notes, optional automatic candidates and remaining-sum help.</span></li>
-      <li><strong>Hints that never guess</strong><span>Nudge, explain the logic, or reveal one verified digit.</span></li>
-      <li><strong>Automatic save</strong><span>Close the app at any moment and continue exactly where you left off.</span></li>
-      <li><strong>Undo and redo</strong><span>For every digit, note and erase, with a full action history.</span></li>
-      <li><strong>Records per level</strong><span>Best time, recent average, hints and completion progress.</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>The promise</h2>
-    <div class="promise">
-      <p><strong>Pay once. Play offline.</strong></p>
-      <p>No advertisements, subscriptions, accounts, energy timers or streak pressure.
-      The app makes no network requests, requests no system permissions, and keeps
-      your progress and settings only on your device.</p>
-      <p class="muted">iPhone and iPad, portrait. Audio and haptics can each be turned off.
-      VoiceOver, Dynamic Type and Reduce Motion are supported.</p>
-    </div>
-    <div class="links">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Kakuro <em class="brand-aside">– No Ads!</em></span>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#plates">Plates</a>
       <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy Policy</a>
+      <a href="privacy.html">Privacy</a>
+      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Coming soon</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-ground" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Cross-sum puzzles for iPhone and iPad</p>
+        <h1 id="page-title">Kakuro <span class="h1-aside">– No Ads!</span></h1>
+        <p class="hero-line">A calm number crossword, made to be kept.</p>
+        <p class="hero-lede">Fill each white run with digits that add up to its clue, without repeating a
+        digit. Kakuro – No Ads! is a carefully drawn cross-sum puzzle book for iPhone and iPad: 500
+        validated puzzles across five difficulties, with notes, three hint levels and automatic save,
+        playable entirely offline.</p>
+        <div class="hero-actions">
+          <!-- Replace with the live listing, e.g.
+               <a class="btn" href="https://apps.apple.com/app/idXXXXXXXXXX">Download on the App Store</a> -->
+          <span class="btn btn--soon">Coming soon to the App Store</span>
+          <a class="quiet-link" href="#how">See how a puzzle goes</a>
+        </div>
+        <p class="fine hero-fine">US$1.99 &middot; one-time purchase &middot; iPhone and iPad &middot; iOS 17 or later &middot; no ads, no in-app purchases</p>
+      </div>
+
+      <figure class="device">
+        <div class="device-body">
+          <div class="device-screen">
+            <img src="assets/hero-device.jpg" width="900" height="1955" fetchpriority="high" decoding="async"
+                 alt="Kakuro mid-solve on iPhone: Easy puzzle 31 with a gold-ringed cell holding pencilled notes 4 and 7, highlighted runs shaded pale green, a summary line reading Across Total 14, Entered 5, Remaining 9, 1 cell left, and Erase, Notes, Undo, Redo and Hint above the digits 1 to 9.">
+          </div>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <footer>
-    <p>&copy; 2026 Benjamin Mogensen. Kakuro – No Ads! is an independent puzzle game.</p>
-  </footer>
+  <section class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="sr-only">The game at a glance</h2>
+    <dl class="spec-list shell">
+      <div class="spec-item">
+        <dt>Validated puzzles</dt>
+        <dd>500</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Difficulties</dt>
+        <dd>5</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Hint levels</dt>
+        <dd>3</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Ads, tracking, accounts</dt>
+        <dd>0</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="plates" aria-labelledby="plates-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The plates</p>
+          <h2 id="plates-title">The game, plate by plate</h2>
+        </div>
+        <p class="lede">Taken from the app on iPhone and iPad: the home screen, a board mid-solve, the
+        finish card, the records, the settings and the credits. Every frame is the real thing.</p>
+      </div>
+
+      <div class="plate">
+        <figure class="plate-item plate-item--lead">
+          <div class="plate-mat">
+            <img src="assets/shot-ipad.jpg" width="1100" height="1467" loading="lazy" decoding="async"
+                 alt="Kakuro on iPad: a wide cream screen showing Easy puzzle 25, the selected cell ringed in gold with pencilled notes 4 and 7, a run shaded pale green, the line Across Total 16, Entered 9, Remaining 7, 1 cell left, and one row of tools and digits 1 to 9 along the bottom.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">01</span>
+            On iPad the board sits in a wide cream field, with the tools and digits in a single row
+            beneath it.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-01.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Kakuro home screen: the title over the line A calm number crossword, a small sample grid, five difficulty cards from Easy to Master each showing 0 of 100 solved, Easy selected above a New Game button, and rows for Statistics, How to Play, Settings and Credits.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">02</span>
+            Home: five difficulties, all open from the start, each showing how many of its 100 puzzles
+            you have solved.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-02.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="A Puzzle complete card over a dimmed Easy board: a green check badge, Time 02:14, Hints 3, Mistakes 0, a New best time ribbon, and buttons for Next Puzzle, Back to Main and Review Board.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">03</span>
+            Puzzle complete: time, hints and mistakes for the puzzle, a new best time when you earn
+            one, and the next puzzle a tap away.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-03.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Statistics screen: Overall showing 35 puzzles completed, 4:00:16 played, 1.5 average hints and 7% of the puzzle bank, then an Easy card with an 18% badge, best time 02:30 and average of the last 10 of 03:10, and a Medium card at 9%.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">04</span>
+            Statistics: puzzles completed, time played and bank progress at a glance, then best times,
+            recent averages and hints for every difficulty.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-04.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Settings screen: sound effects, background music and haptics switches; error assistance set to Gentle, automatic candidates off, highlight active runs and remaining sum display on, and controls for confirming an abandoned puzzle and choosing a left- or right-handed layout.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">05</span>
+            Settings: sound, music and haptics; error assistance, automatic candidates and run
+            highlighting; and a left- or right-handed control layout.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-05.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Credits screen: Kakuro, version 1.0.0, design and development by Benjamin Mogensen, and notes that the puzzles, artwork, tones and music were created for this app.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">06</span>
+            Credits: original puzzles, artwork, tones and music, made for this collection.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The loop</p>
+          <h2 id="how-title">How a puzzle goes</h2>
+        </div>
+        <p class="lede">Every puzzle is a small ledger of sums. Read the clues, work in pencil, and finish
+        when every run adds up.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">I</span>
+          <h3>Read the clues</h3>
+          <p>Each dark clue cell is split on the diagonal: Across in the upper-right triangle, Down in
+          the lower-left. Fill every white run with digits from 1 to 9 that add up to the clue, with no
+          digit repeated inside the same run.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">II</span>
+          <h3>Work in pencil</h3>
+          <p>Stuck? Turn on Notes for your own pencil marks, or let optional automatic candidates and
+          the remaining-sum display help. Three hint levels &mdash; Nudge, Explain and Reveal One Digit
+          &mdash; are there when you want a push, and every hint used is counted.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">III</span>
+          <h3>Finish the ledger</h3>
+          <p>When the last cell falls, the timer stops and the result is recorded: time, hints and
+          mistakes, with a new best time when you beat one. Start the next puzzle at the same
+          difficulty, or come back later &mdash; your board, notes and timer are saved exactly as you
+          left them.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="detail" aria-labelledby="detail-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">In detail</p>
+          <h2 id="detail-title">What is in the book</h2>
+        </div>
+        <p class="lede">Five hundred puzzles, a tutorial on ten small boards, pencil marks and hints that
+        explain themselves &mdash; and nothing that phones home.</p>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>Five hundred validated puzzles</h3>
+          <p>Five difficulties &mdash; Easy, Medium, Hard, Expert and Master &mdash; with 100 puzzles in
+          each band. Every one is validated to have exactly one solution, and all 500 are bundled with
+          the app, ready in Airplane Mode.</p>
+        </div>
+        <div>
+          <h3>A tutorial on ten small boards</h3>
+          <p>The tutorial teaches the rules on ten small boards, and How to Play stays on the main
+          screen. Clues keep the classic convention: Across in the upper-right triangle, Down in the
+          lower-left, and a run is never shorter than two cells.</p>
+        </div>
+        <div>
+          <h3>Pencil marks, patient hints</h3>
+          <p>Notes are your own pencil marks, with optional automatic candidates and remaining-sum
+          help alongside. Hints come in three levels: Nudge points at the most constrained run, Explain
+          describes the sums and candidates for one cell, and Reveal One Digit places a digit from the
+          puzzle's verified solution.</p>
+        </div>
+        <div>
+          <h3>Records without pressure</h3>
+          <p>No streak to lose and no energy timer to wait for. The clock pauses when you open the pause
+          menu, leave the app or lock the device, and your board, notes and undo history come back
+          exactly as you left them. Statistics keeps a personal best, the average of your last ten,
+          average hints and best without hints for every difficulty.</p>
+        </div>
+        <div>
+          <h3>Settings that fit your hand</h3>
+          <p>Sound effects, music and haptics can each be switched off. Error assistance warns when a
+          run becomes impossible, automatic candidates and active-run highlighting can be toggled, and
+          the digit pad can be moved to the other side for left-handed play. VoiceOver, Dynamic Type,
+          Reduce Motion, larger clue numbers and high-contrast feedback are all supported.</p>
+        </div>
+        <div>
+          <h3>Quiet by design</h3>
+          <p>No ads, no analytics, no accounts, no tracking, no subscriptions and no in-app purchases.
+          The app makes no network requests, asks for no system permissions and works fully offline.
+          Your progress, settings and records live only on your device. One purchase, and the whole
+          book is yours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="keep" aria-labelledby="closing-title">
+    <div class="shell">
+      <div class="ticket">
+        <img class="icon" src="assets/apple-touch-icon.png" width="180" height="180" loading="lazy" decoding="async"
+             alt="The Kakuro – No Ads! app icon: a dark navy tile with a cream four-by-four number grid and small gold clue numbers.">
+        <p class="eyebrow">For iPhone and iPad</p>
+        <h2 id="closing-title">Pay once. Play offline.</h2>
+        <p>Five hundred validated cross-sum puzzles, five difficulties, notes and three hint levels
+        &mdash; all bundled, all offline. Kakuro – No Ads! is coming to the App Store at US$1.99, with
+        nothing else to buy.</p>
+        <!-- Replace with the live listing, e.g.
+             <a class="btn" href="https://apps.apple.com/app/idXXXXXXXXXX">Download on the App Store</a> -->
+        <span class="btn btn--soon">Coming soon to the App Store</span>
+        <p class="fine">US$1.99 &middot; iOS 17+ &middot; 4+ &middot; portrait &middot; iPhone and iPad</p>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Kakuro <em class="brand-aside">– No Ads!</em></span>
+      </a>
+      <p class="fine">A calm number crossword for iPhone and iPad. 500 validated puzzles, five
+      difficulties and three hint levels &mdash; no ads, no accounts, no tracking, playable offline.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="foot-soon">Coming soon</span>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <!-- rgs:return:start -->
 <style>
 .rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}

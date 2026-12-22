@@ -4,360 +4,1413 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Word Search – No Ads! — a calm, illustrated word search</title>
-<meta name="description" content="A calm, illustrated word search for iPhone, iPad and Mac-class wide windows. 12 categories, 300 boards in each of English and Spanish, no ads, no accounts, no tracking, and a one-time unlock.">
+<meta name="description" content="A calm, illustrated word search for iPhone, iPad and Mac-class wide windows. 12 categories, 600 boards in English and Spanish, no ads, no accounts, no tracking, and a one-time All Boards unlock.">
+<meta name="theme-color" content="#F6EBD9">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Word Search – No Ads!">
-<meta property="og:title" content="Word Search – No Ads!">
-<meta property="og:description" content="A calm, illustrated word search for iPhone, iPad and Mac-class wide windows. Twelve categories, 300 boards, nothing in your way.">
+<meta property="og:title" content="Word Search – No Ads! — a calm, illustrated word search">
+<meta property="og:description" content="A calm, illustrated word search for iPhone, iPad and Mac-class wide windows. Twelve categories, 300 boards in each of English and Spanish, and nothing between you and the page.">
 <meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/">
-<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/images/social-card.png">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Word Search – No Ads! on a warm paper background, with the promise: no ads, no accounts, no tracking, plays offline.">
+<meta property="og:image:alt" content="Word Search – No Ads! on warm paper: the app icon, the title and the line A calm, illustrated word search, beside two overlapping iPhone screens showing the home shelf and a Winning League board mid-solve.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Word Search – No Ads!">
-<meta name="twitter:description" content="A calm, illustrated word search for iPhone, iPad and Mac-class wide windows.">
-<meta name="twitter:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/images/social-card.png">
-<meta name="theme-color" content="#F6EBD9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141F26" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="images/icon.png">
+<meta name="twitter:title" content="Word Search – No Ads! — a calm, illustrated word search">
+<meta name="twitter:description" content="A calm, illustrated word search for iPhone, iPad and Mac-class wide windows. Twelve categories, 300 boards in each language, no ads, no accounts, no tracking.">
+<meta name="twitter:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/word-search/images/og.jpg">
+<meta name="twitter:image:alt" content="Word Search – No Ads! on warm paper with the app icon, the title and two iPhone screens showing the home shelf and a game board.">
 <style>
+  /* ============================================================
+     Tokens — the game's own illustrated-paper palette
+     (paper, ink, tomato, mustard, leaf, sky, plum)
+     ============================================================ */
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
+
     --paper: #F6EBD9;
     --paper-deep: #EFE1C8;
     --card: #FFFBF2;
     --ink: #1F3A4D;
     --ink-soft: #4A6472;
-    --rule: rgba(31, 58, 77, .16);
-    --link: #7A3E65;
+
     --tomato: #E4572E;
+    --tomato-deep: #A8371A;
     --mustard: #F2B134;
     --leaf: #4C9F70;
     --sky: #4DA8DA;
     --plum: #7A3E65;
-    --shadow: rgba(31, 58, 77, .12);
-    --focus: #7A3E65;
+
+    --rule: #C8B18A;
+    --rule-soft: rgba(200, 177, 138, 0.62);
+    --rule-faint: rgba(200, 177, 138, 0.38);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
+    --measure: 34rem;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #141F26;
-      --paper-deep: #1A2830;
-      --card: #1E2E38;
-      --ink: #F3E9D8;
-      --ink-soft: #C3CFD6;
-      --rule: rgba(243, 233, 216, .20);
-      --link: #F2C879;
-      --tomato: #F0704A;
-      --leaf: #79C79B;
-      --sky: #7FC4E8;
-      --plum: #E3A6CE;
-      --shadow: rgba(0, 0, 0, .40);
-      --focus: #F2C879;
-    }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--paper);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+
   body {
     margin: 0;
-    background: var(--paper);
+    overflow-x: hidden;
     color: var(--ink);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 400 1.0625rem/1.72 var(--sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3 {
-    font-family: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -.015em;
-  }
-  a { color: var(--link); text-underline-offset: .18em; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-  .skip {
-    position: absolute; left: 1rem; top: -4rem; z-index: 10;
-    background: var(--ink); color: var(--paper); padding: .8rem 1.1rem; border-radius: 10px;
-  }
-  .skip:focus { top: 1rem; }
-  .wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
 
-  header.site { border-bottom: 1px solid var(--rule); }
-  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .brand {
-    display: inline-flex; align-items: center; gap: .6rem; min-height: 44px;
-    color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: -.01em;
+  /* Warm paper: one soft gradient, three very low-alpha lights. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(92% 55% at 10% 0%, rgba(242, 177, 52, 0.16), transparent 62%),
+      radial-gradient(70% 50% at 102% 8%, rgba(77, 168, 218, 0.11), transparent 66%),
+      radial-gradient(120% 80% at 50% 112%, rgba(200, 177, 138, 0.34), transparent 64%),
+      linear-gradient(180deg, #F8EFDF 0%, var(--paper) 42%, var(--paper-deep) 100%);
   }
-  .brand .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--leaf); }
-  nav.site { display: flex; gap: .35rem; }
-  nav.site a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem;
-    color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 500;
-    border-radius: 10px;
-  }
-  nav.site a:hover { background: var(--paper-deep); }
-  nav.site a[aria-current="page"] { color: var(--link); font-weight: 600; }
 
-  .hero { padding: 4rem 0 1rem; text-align: center; }
-  .hero .icon {
-    width: 116px; height: 116px; border-radius: 26px; display: inline-block;
-    box-shadow: 0 14px 30px var(--shadow); vertical-align: middle;
-  }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.06; margin: 1.4rem 0 .7rem; }
-  .pitch {
-    font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: var(--ink-soft);
-    max-width: 39rem; margin: 0 auto;
-  }
-  .honest {
-    list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
-    gap: .5rem .6rem; padding: 0; margin: 1.6rem auto 0; max-width: 54rem;
-  }
-  .honest li {
-    display: inline-flex; align-items: center; gap: .5rem;
-    padding: .45rem .9rem; border: 1px solid var(--rule); border-radius: 999px;
-    background: var(--card); font-size: .9rem;
-  }
-  .honest li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--leaf)); }
-  .honest li:nth-child(1) { --dot: var(--tomato); }
-  .honest li:nth-child(2) { --dot: var(--sky); }
-  .honest li:nth-child(3) { --dot: var(--mustard); }
+  ::selection { background: rgba(242, 177, 52, 0.48); color: var(--ink); }
 
-  .shots {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
-    max-width: 56rem; margin: 3rem auto 0; padding: 0;
+  a { color: var(--plum); text-decoration: none; }
+  a:hover { color: var(--tomato-deep); }
+
+  p a, li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(122, 62, 101, 0.45);
   }
-  .shot {
-    position: relative; aspect-ratio: 1320 / 2868;
-    border: 1px solid var(--rule); border-radius: 26px;
-    background-color: var(--card);
-    background-image:
-      linear-gradient(var(--rule) 1px, transparent 1px),
-      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-    background-size: 25% 12.5%;
-    box-shadow: 0 10px 26px var(--shadow);
+  p a:hover, li a:hover { text-decoration-color: var(--tomato-deep); }
+
+  :focus-visible {
+    outline: 2px solid var(--plum);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
     overflow: hidden;
-  }
-  .shot span {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: max-content; max-width: 84%;
-    padding: .3rem .65rem; border-radius: 999px;
-    background: var(--paper); border: 1px solid var(--rule);
-    color: var(--ink-soft); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
-  section { margin-top: 4.5rem; }
-  .kicker {
-    margin: 0 0 .35rem; font-size: .76rem; font-weight: 700;
-    letter-spacing: .14em; text-transform: uppercase; color: var(--plum);
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--ink);
+    color: var(--card);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
   }
-  h2 { font-size: clamp(1.6rem, 3.6vw, 2.1rem); margin: 0 0 .6rem; }
-  .section-lede { margin: 0 0 1.6rem; color: var(--ink-soft); max-width: 44rem; }
+  .skip:focus { left: 0; top: 0; color: var(--card); }
 
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .feature {
-    background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent, var(--leaf));
-    border-radius: 18px; padding: 1.4rem 1.5rem 1.5rem;
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
   }
-  .feature.wide { grid-column: 1 / -1; }
-  .feature h3 { font-size: 1.3rem; margin: 0 0 .5rem; }
-  .feature p { margin: 0 0 .8rem; color: var(--ink-soft); font-size: .96rem; }
-  .feature p:last-child { margin-bottom: 0; }
-  .feature dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; font-size: .92rem; }
-  .feature dt { color: var(--ink-soft); }
-  .feature dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: .2rem 0 0; }
-  .chips li {
-    padding: .35rem .75rem; border: 1px solid var(--rule); border-radius: 999px;
-    background: var(--paper); font-size: .86rem;
-  }
-  .chips li::before {
-    content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-    margin-right: .45rem; vertical-align: .08em; background: var(--tomato);
-  }
-  .chips li:nth-child(6n+2)::before { background: var(--mustard); }
-  .chips li:nth-child(6n+3)::before { background: var(--leaf); }
-  .chips li:nth-child(6n+4)::before { background: var(--sky); }
-  .chips li:nth-child(6n+5)::before { background: var(--plum); }
-  .chips li:nth-child(6n+6)::before { background: var(--tomato); }
 
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.6rem; }
+  /* ============================================================
+     Masthead
+     ============================================================ */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246, 235, 217, 0.86);
+    border-bottom: 1px solid var(--rule);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.15;
+    letter-spacing: 0.004em;
+    color: var(--ink);
+  }
+  .brand:hover { color: var(--ink); }
+
+  .brand-tail {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tomato-deep);
+    white-space: nowrap;
+  }
+
+  /* The app icon in miniature: a 3×3 tile grid crossed by a tomato stroke. */
+  .brand-mark {
+    position: relative;
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+  .brand-mark::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 1px;
+    background: var(--ink);
+    box-shadow:
+      5.75px 0 0 var(--ink), 11.5px 0 0 var(--ink),
+      0 5.75px 0 var(--ink), 5.75px 5.75px 0 var(--ink), 11.5px 5.75px 0 var(--ink),
+      0 11.5px 0 var(--ink), 5.75px 11.5px 0 var(--ink), 11.5px 11.5px 0 var(--ink);
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    left: -1.5px;
+    top: 5px;
+    width: 18px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--tomato);
+    box-shadow: 0 1px 0 rgba(31, 58, 77, 0.16);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--ink); border-bottom-color: var(--tomato); }
+
+  .topnav .store-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.48rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: default;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 4px 10px -6px rgba(31, 58, 77, 0.3);
+  }
+  .topnav .store-link::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tomato);
+    box-shadow: 0 0 0 3px rgba(228, 87, 46, 0.18);
+  }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.75rem, 6vw, 5rem);
+  }
+
+  .hero-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(58% 62% at 78% 44%, rgba(242, 177, 52, 0.30), transparent 66%),
+      radial-gradient(46% 52% at 97% 6%, rgba(228, 87, 46, 0.13), transparent 68%),
+      radial-gradient(52% 60% at 4% 94%, rgba(77, 168, 218, 0.13), transparent 70%);
+  }
+  /* Faint letter-tile grid, fading out towards the copy. */
+  .hero-ground::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(31, 58, 77, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(31, 58, 77, 0.06) 1px, transparent 1px);
+    background-size: 38px 38px;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(72% 78% at 76% 46%, #000 0%, rgba(0, 0, 0, 0.45) 48%, transparent 78%);
+    mask-image: radial-gradient(72% 78% at 76% 46%, #000 0%, rgba(0, 0, 0, 0.45) 48%, transparent 78%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.1rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.27em;
+    text-transform: uppercase;
+    color: var(--tomato-deep);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 2px;
+    flex: none;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(168, 55, 26, 0.18), var(--tomato-deep));
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.85rem, 6.4vw, 5.3rem);
+    line-height: 0.95;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+  .h1-word { position: relative; display: inline-block; }
+  .h1-word::after {
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: -2%;
+    bottom: -0.075em;
+    height: 0.06em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--tomato) 0%, #EE6A3F 55%, var(--tomato) 100%);
+    transform: rotate(-1.3deg);
+    opacity: 0.92;
+  }
+  h1 em {
+    display: block;
+    margin-top: 0.24em;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.5em;
+    line-height: 1.1;
+    letter-spacing: -0.004em;
+    color: var(--tomato-deep);
+  }
+
+  .hero-line {
+    margin: 1.15rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.22rem, 2.1vw, 1.6rem);
+    line-height: 1.35;
+    color: var(--plum);
+    max-width: 28rem;
+  }
+
+  .hero-lede {
+    margin: 1rem 0 0;
+    max-width: 32rem;
+    color: var(--ink-soft);
+    font-size: 1.015rem;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.9rem;
+  }
+
+  /* Mustard "Play again" button: ink text on gold, legible on paper and on the dark ticket. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 100%;
+    padding: 0.92rem 1.55rem;
+    border-radius: 12px;
+    border: 1px solid rgba(31, 58, 77, 0.62);
+    background: linear-gradient(180deg, #FAD067 0%, var(--mustard) 46%, #DE9A1F 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.97rem;
+    font-weight: 700;
+    letter-spacing: 0.012em;
+    line-height: 1.25;
+    text-align: center;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(120, 74, 8, 0.28),
+      0 2px 3px rgba(31, 58, 77, 0.22),
+      0 14px 26px -14px rgba(31, 58, 77, 0.45);
+    transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+  .btn--soon { cursor: default; }
+  .btn-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tomato-deep);
+    box-shadow: 0 0 0 3px rgba(255, 251, 242, 0.5);
+  }
+  a.btn:hover {
+    color: var(--ink);
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(120, 74, 8, 0.28),
+      0 3px 4px rgba(31, 58, 77, 0.22),
+      0 18px 32px -14px rgba(31, 58, 77, 0.5);
+  }
+  a.btn:active { transform: translateY(0); filter: brightness(0.98); }
+  a.btn:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--plum);
+    border-bottom: 1px solid rgba(122, 62, 101, 0.4);
+    padding-bottom: 3px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .quiet-link:hover { color: var(--tomato-deep); border-bottom-color: var(--tomato-deep); }
+  .quiet-link span { font-size: 0.82em; line-height: 1; }
+
+  .fine {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-fine { margin-top: 1.05rem; max-width: 34rem; }
+
+  /* ---- The device: a CSS bezel around a real capture, resting on a paper mat ---- */
+  .device {
+    margin: 0;
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 22.5rem;
+  }
+
+  .device::before {
+    content: "";
+    position: absolute;
+    inset: 7% -7% 3% -9%;
+    z-index: -1;
+    border-radius: 30px;
+    border: 1px solid var(--rule);
+    background: linear-gradient(160deg, rgba(255, 251, 242, 0.9), rgba(239, 225, 200, 0.62));
+    transform: rotate(2.4deg);
+    box-shadow: 0 22px 40px -28px rgba(31, 58, 77, 0.35);
+  }
+
+  .device-body {
+    position: relative;
+    padding: clamp(8px, 1vw, 11px);
+    border-radius: clamp(34px, 3.6vw, 46px);
+    background: linear-gradient(152deg, #4B6171 0%, #2C4454 16%, #172A38 58%, #243B4B 88%, #3F5868 100%);
+    transform: rotate(-1.6deg);
+    box-shadow:
+      0 0 0 1px rgba(31, 58, 77, 0.35),
+      inset 0 0 0 1px rgba(9, 20, 28, 0.9),
+      0 28px 50px -22px rgba(31, 58, 77, 0.55),
+      0 60px 110px -46px rgba(31, 58, 77, 0.45);
+  }
+
+  .device-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(116deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 22%, transparent 46%);
+  }
+
+  .device-screen {
+    overflow: hidden;
+    border-radius: clamp(26px, 2.8vw, 36px);
+    background: var(--paper-deep);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  }
+
+  .device-screen img { display: block; width: 100%; height: auto; }
+
+  /* ============================================================
+     Section frame
+     ============================================================ */
+  main > section + section { border-top: 1px solid var(--rule-soft); }
+
+  .band { padding: clamp(3.4rem, 7vw, 6.2rem) 0; scroll-margin-top: 6rem; }
+
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .section-head h2 { margin: 0; max-width: 17ch; }
+
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .section-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .section-head--split h2 { max-width: 15ch; }
+
+  /* ============================================================
+     Spec band
+     ============================================================ */
+  .spec { padding: 0; }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule);
+    margin: 0 auto;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+    max-width: var(--shell);
+  }
+
+  .spec-item { padding: 0 1.5rem; }
+  .spec-item:first-child { padding-left: 0; }
+  .spec-item + .spec-item { border-left: 1px solid var(--rule); }
+
+  .spec-item dt {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .spec-item dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 2.3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .spec-item dd small {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     The plates — real captures in paper mats
+     ============================================================ */
+  .plate {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(1.6rem, 3vw, 2.6rem) clamp(1.25rem, 2.4vw, 2rem);
+    margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .plate-item { margin: 0; grid-column: span 2; }
+  .plate-item--lead {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 36rem;
+  }
+  /* Centre the last two phone plates on the second row. */
+  .plate-item:nth-child(5) { grid-column: 2 / span 2; }
+  .plate-item:nth-child(6) { grid-column: 4 / span 2; }
+
+  .plate-mat {
+    padding: clamp(7px, 0.7vw, 11px);
+    border-radius: 26px;
+    border: 1px solid var(--rule);
+    background: linear-gradient(160deg, #FFFDF8 0%, var(--card) 42%, #F3E6D0 100%);
+    box-shadow:
+      0 26px 46px -32px rgba(31, 58, 77, 0.55),
+      0 3px 10px -4px rgba(31, 58, 77, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .plate-mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    background: var(--paper-deep);
+    box-shadow: 0 0 0 1px rgba(31, 58, 77, 0.10);
+  }
+
+  .plate-item--lead .plate-mat { padding: clamp(9px, 1vw, 14px); border-radius: 28px; }
+
+  .plate-item figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin-top: 0.9rem;
+    max-width: 46ch;
+    font-size: 0.855rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .plate-item--lead figcaption { margin-left: auto; margin-right: auto; justify-content: center; }
+
+  .plate-no {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--tomato-deep);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     How a board goes
+     ============================================================ */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+  }
+
+  .step {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.15rem;
+  }
+
+  .step-no {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--tomato-deep);
+  }
+
+  .step h3 {
+    margin: 0.7rem 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.28rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+
+  /* ============================================================
+     Free and paid — two field-guide cards
+     ============================================================ */
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 1.6rem);
+  }
+
   .plan {
-    background: var(--card); border: 1px solid var(--rule); border-radius: 18px;
-    padding: 1.5rem 1.6rem;
+    --plan-accent: var(--leaf);
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem 1.8rem 1.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 22px 40px -34px rgba(31, 58, 77, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
-  .plan.paid { border-color: color-mix(in srgb, var(--plum) 45%, var(--rule)); }
-  .plan h3 { font-size: 1.25rem; margin: 0 0 .15rem; }
-  .plan .price { margin: 0 0 1rem; font-size: .88rem; color: var(--ink-soft); }
-  .plan ul { margin: 0; padding-left: 1.15rem; color: var(--ink-soft); font-size: .95rem; }
-  .plan li + li { margin-top: .45rem; }
-  .plan li strong { color: var(--ink); }
-  .fineprint { margin: 1.2rem 0 0; font-size: .9rem; color: var(--ink-soft); }
+  .plan::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: var(--plan-accent);
+  }
+  .plan--paid {
+    --plan-accent: var(--tomato);
+    background: linear-gradient(170deg, #FFFDF7 0%, var(--card) 55%, #FBF2E2 100%);
+  }
 
-  footer.site { margin-top: 5rem; border-top: 1px solid var(--rule); padding: 2rem 0 3rem; }
-  footer.site .inner { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: flex-start; }
-  footer.site p { margin: 0; font-size: .88rem; color: var(--ink-soft); max-width: 34rem; }
-  footer.site nav { display: flex; gap: .25rem; flex-wrap: wrap; }
-  footer.site nav a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem;
-    color: var(--link); font-size: .92rem; font-weight: 500;
+  .plan h3 {
+    margin: 0 0 0.2rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.34rem;
+    letter-spacing: -0.006em;
+    color: var(--ink);
   }
 
-  @media (max-width: 860px) {
-    .features { grid-template-columns: 1fr 1fr; }
-    .feature.wide { grid-column: 1 / -1; }
+  .plan .price {
+    margin: 0 0 1.05rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
+
+  .plan ul {
+    list-style: none;
+    display: grid;
+    gap: 0.62rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .plan li { position: relative; padding-left: 1.3rem; }
+  .plan li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0.6em;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    background: var(--plan-accent);
+  }
+  .plan li strong { color: var(--ink); font-weight: 650; }
+
+  .fineprint {
+    margin: 1.25rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .fineprint strong { color: var(--ink); }
+
+  /* ============================================================
+     In detail — a field-guide ledger of six cells
+     ============================================================ */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ledger > div {
+    padding: 1.85rem 0 2.05rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ledger h3 {
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.16rem;
+    line-height: 1.3;
+    letter-spacing: -0.004em;
+    color: var(--ink);
+  }
+
+  .ledger p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    max-width: 44ch;
+  }
+
+  /* ============================================================
+     Closing — the ink ticket
+     ============================================================ */
+  .closing {
+    padding: clamp(3.2rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+    border-top: 0;
+    scroll-margin-top: 6rem;
+  }
+
+  .ticket {
+    position: relative;
+    overflow: hidden;
+    max-width: 47rem;
+    margin: 0 auto;
+    padding: clamp(2.1rem, 5vw, 3.5rem) clamp(1.35rem, 4vw, 3rem);
+    border-radius: 24px;
+    text-align: center;
+    color: rgba(246, 235, 217, 0.88);
+    background:
+      radial-gradient(110% 80% at 50% -12%, rgba(77, 168, 218, 0.20), transparent 60%),
+      radial-gradient(85% 95% at 100% 112%, rgba(228, 87, 46, 0.26), transparent 62%),
+      linear-gradient(164deg, #2A4E63 0%, #1F3A4D 46%, #142A39 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 251, 242, 0.14),
+      0 34px 64px -32px rgba(31, 58, 77, 0.7),
+      0 4px 10px rgba(31, 58, 77, 0.18);
+  }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 16px;
+    border: 1px solid rgba(246, 235, 217, 0.16);
+    pointer-events: none;
+  }
+
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      linear-gradient(rgba(246, 235, 217, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(246, 235, 217, 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(82% 82% at 50% 42%, #000, transparent 84%);
+    mask-image: radial-gradient(82% 82% at 50% 42%, #000, transparent 84%);
+  }
+
+  .ticket > * { position: relative; z-index: 1; }
+
+  .ticket .icon {
+    display: block;
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 1.45rem;
+    border-radius: 20px;
+    background: var(--ink);
+    box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(246, 235, 217, 0.3);
+  }
+
+  .ticket .eyebrow { justify-content: center; color: var(--mustard); font-size: 0.65rem; letter-spacing: 0.2em; }
+  .ticket .eyebrow::before { background: linear-gradient(90deg, rgba(242, 177, 52, 0.14), var(--mustard)); }
+
+  .ticket h2 {
+    margin: 0 auto;
+    max-width: 16ch;
+    color: var(--card);
+    font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+  }
+
+  .ticket p {
+    margin: 1rem auto 0;
+    max-width: 31rem;
+    font-size: 0.99rem;
+    line-height: 1.72;
+    color: rgba(246, 235, 217, 0.86);
+  }
+
+  .ticket .btn { margin-top: 1.7rem; }
+
+  .ticket .fine {
+    margin: 1.15rem auto 0;
+    max-width: 35rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #CFC4B0;
+  }
+
+  .ticket :focus-visible { outline-color: var(--mustard); }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 27rem; }
+  .foot-brand .brand { font-size: 1.16rem; margin-bottom: 0.7rem; }
+  .foot-brand .fine { margin-top: 0.65rem; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem 1.4rem;
+  }
+
+  .foot-nav a {
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--ink); border-bottom-color: var(--tomato); }
+
+  .foot-soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tomato-deep);
+  }
+  .foot-soon::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tomato);
+  }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero-inner { grid-template-columns: 1fr; gap: clamp(2rem, 6vw, 3.25rem); max-width: 46rem; }
+    .hero-copy { max-width: 36rem; }
+    .device { max-width: 21rem; }
+    .device-body { transform: rotate(-1.2deg); }
+    .section-head--split { grid-template-columns: 1fr; gap: 1.1rem; align-items: start; }
+    .section-head--split h2 { max-width: 20ch; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .foot-inner { gap: 1.75rem 2rem; }
+  }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 1.15rem 0 1.45rem; border-top: 1px solid var(--rule); }
+    .step:first-child { border-top: 2px solid var(--ink); }
+    .step p { max-width: 48ch; }
+
+    .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plate-item,
+    .plate-item:nth-child(5),
+    .plate-item:nth-child(6) { grid-column: auto; }
+    .plate-item--lead { grid-column: 1 / -1; }
+    .plate-item:last-child { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 21rem; }
+  }
+
   @media (max-width: 620px) {
-    .hero { padding-top: 2.5rem; }
-    .hero .icon { width: 96px; height: 96px; border-radius: 22px; }
-    .shots {
-      display: flex; gap: .85rem; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding-bottom: .6rem; margin-inline: -1.25rem; padding-inline: 1.25rem;
-    }
-    .shot { flex: 0 0 62%; max-width: 240px; scroll-snap-align: center; }
-    .features, .plans { grid-template-columns: 1fr; }
-    .feature.wide { grid-column: auto; }
-    footer.site .inner { flex-direction: column; }
+    body { font-size: 1rem; }
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .topnav { gap: 0.45rem 0.7rem; }
+    .topnav a { font-size: 0.74rem; letter-spacing: 0.035em; }
+    .topnav .store-link { padding: 0.36rem 0.62rem; font-size: 0.68rem; letter-spacing: 0.05em; gap: 0.4rem; }
+    .band, .closing { scroll-margin-top: 6.75rem; }
+
+    .device { max-width: min(19rem, 78vw); }
+    .device-body { transform: rotate(-1.1deg); }
+    .device::before { border-radius: 24px; }
+
+    .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 1.1rem; padding-bottom: 0.6rem; row-gap: 0.2rem; }
+    .spec-item { padding: 0.7rem 0; }
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item + .spec-item { border-left: 0; }
+    .spec-item:nth-child(even) { border-left: 1px solid var(--rule); padding-left: 1.1rem; }
+    .spec-item:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+    .spec-item dd { font-size: 1.5rem; }
+
+    .plate { grid-template-columns: 1fr; gap: 2rem; }
+    .plate-item,
+    .plate-item:last-child { grid-column: auto; justify-self: center; width: 100%; max-width: 23rem; }
+    .plate-item--lead { max-width: 100%; }
+    .plate-item figcaption { font-size: 0.82rem; }
+
+    .plans { grid-template-columns: 1fr; }
+    .plan { padding: 1.5rem 1.35rem 1.6rem; }
+
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div { padding: 1.5rem 0 1.7rem; }
+    .ledger p { max-width: 48ch; }
+
+    .ticket { border-radius: 18px; }
+    .ticket::before { inset: 7px; border-radius: 12px; }
+
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
   }
+
+  @media (max-width: 380px) {
+    .masthead-inner { padding-top: 0.6rem; padding-bottom: 0.6rem; gap: 0.45rem 1rem; }
+    .topnav { gap: 0.4rem 0.55rem; }
+    .topnav a { font-size: 0.69rem; letter-spacing: 0.02em; }
+    .topnav .store-link { padding: 0.3rem 0.5rem; font-size: 0.63rem; letter-spacing: 0.03em; gap: 0.32rem; }
+    .topnav .store-link::before { width: 6px; height: 6px; }
+    .brand { font-size: 1.16rem; }
+    .eyebrow { letter-spacing: 0.2em; font-size: 0.63rem; }
+    .hero-actions { gap: 0.75rem 1rem; }
+    .btn { padding: 0.85rem 1.1rem; font-size: 0.9rem; }
+    .spec-item dt { letter-spacing: 0.17em; }
+    .ticket .eyebrow { font-size: 0.58rem; letter-spacing: 0.14em; gap: 0.5rem; }
+    .ticket .eyebrow::before { width: 1.25rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    a.btn:hover { transform: none; }
   }
 </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Word Search</a>
-      <nav class="site" aria-label="Site">
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-    </div>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <main id="main" class="wrap">
-    <section class="hero">
-      <img class="icon" src="images/icon.png" alt="Word Search – No Ads! app icon: a 4×4 grid of cream letter tiles on deep ink, one word marked with a tomato stroke" width="116" height="116">
-      <h1>Word Search – No Ads!</h1>
-      <p class="pitch">A calm, illustrated word search for iPhone, iPad and Mac-class wide windows.
-      Twelve categories, 300 boards in each language, and nothing between you and the page.</p>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Word Search <span class="brand-tail">&ndash; No Ads!</span></span>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#plates">Screens</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <span class="store-link">Coming soon</span>
+    </nav>
+  </div>
+</header>
 
-      <ul class="honest">
-        <li>12 categories, 8×8 to 20×20</li>
-        <li>No ads · No accounts · No tracking</li>
-        <li>One-time unlock · Plays offline</li>
-      </ul>
-    </section>
+<main id="main">
 
-    <!-- Placeholders until real captures exist. Replace each block with an
-         image element using images/shot-1.png … images/shot-4.png; the sizes
-         and alt text are listed in README.md. -->
-    <div class="shots" role="group" aria-label="Screenshots of the game">
-      <div class="shot" role="img" aria-label="Planned screenshot: the home shelf of twelve illustrated category covers, with the Continue and Daily cards above it"><span>Coming soon</span></div>
-      <div class="shot" role="img" aria-label="Planned screenshot: an easy 8×8 board part-way through, with one found word marked in a tomato stroke"><span>Coming soon</span></div>
-      <div class="shot" role="img" aria-label="Planned screenshot: a giant 20×20 board zoomed in, with the word list alongside"><span>Coming soon</span></div>
-      <div class="shot" role="img" aria-label="Planned screenshot: the win card showing three stars, the time and a personal best"><span>Coming soon</span></div>
-    </div>
-
-    <section aria-labelledby="features-title">
-      <p class="kicker">What is inside</p>
-      <h2 id="features-title">A desk of puzzles, not a feed</h2>
-      <p class="section-lede">Everything is drawn by hand and arranged like a field guide. Pick a cover,
-      settle in, and find the words at your own pace.</p>
-
-      <div class="features">
-        <article class="feature wide" style="--accent: var(--tomato)">
-          <h3>Twelve shelves to wander</h3>
-          <p>Each category has its own illustrated cover and its own voice, from the jungle to the
-          night sky. Every board has a title worth reading.</p>
-          <ul class="chips">
-            <li>Animals</li>
-            <li>Geography</li>
-            <li>Science</li>
-            <li>Food &amp; Drink</li>
-            <li>Nature &amp; Plants</li>
-            <li>Space</li>
-            <li>Sports &amp; Games</li>
-            <li>Music &amp; Arts</li>
-            <li>Travel &amp; Transport</li>
-            <li>Home &amp; Everyday</li>
-            <li>Body &amp; Health</li>
-            <li>History &amp; Culture</li>
-          </ul>
-        </article>
-
-        <article class="feature" style="--accent: var(--sky)">
-          <h3>Five sizes, one feel</h3>
-          <p>From a board you can finish over coffee to a wide grid that fills an iPad.</p>
-          <dl>
-            <dt>Easy</dt><dd>8 × 8</dd>
-            <dt>Medium</dt><dd>10 × 10</dd>
-            <dt>Hard</dt><dd>13 × 13</dd>
-            <dt>Expert</dt><dd>16 × 16</dd>
-            <dt>Giant</dt><dd>20 × 20</dd>
-          </dl>
-        </article>
-
-        <article class="feature" style="--accent: var(--mustard)">
-          <h3>Help that only nudges</h3>
-          <p>Hints come in three gentle steps: the first letter pulses, then an arrow points the
-          way, and only then is the word revealed. Stars reward few hints and a steady pace; they
-          never ask for a perfect run.</p>
-          <p>A timer runs per board and can be hidden. Every board keeps your best time.</p>
-        </article>
-
-        <article class="feature" style="--accent: var(--leaf)">
-          <h3>A puzzle that waits</h3>
-          <p>There is a fresh daily board built from the day’s date. Leave a board mid-solve and
-          it is saved exactly as you left it — found words, hints, time, zoom and position.</p>
-          <p>Big boards open at a readable size, with pan and zoom and a minimap when you roam.</p>
-        </article>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-ground" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Field-guide word search</p>
+        <h1 id="page-title"><span class="h1-word">Word Search</span> <em>&ndash; No Ads!</em></h1>
+        <p class="hero-line">A calm, illustrated word search.</p>
+        <p class="hero-lede">Twelve illustrated categories and 300 boards in each of English and Spanish,
+        from a quick 8&times;8 to a Giant 20&times;20. Warm paper, real words, and no ads, no accounts
+        or tracking in the way.</p>
+        <!-- Coming soon: when the App Store listing is live, swap this status pill for the App Store link. -->
+        <div class="hero-actions">
+          <span class="btn btn--soon"><span class="btn-dot" aria-hidden="true"></span>Coming soon to the App Store</span>
+          <a class="quiet-link" href="#how">See how a board goes <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <p class="fine hero-fine">Free download &middot; 10 boards free in each language &middot; one-time
+        All Boards unlock, price shown in the App Store &middot; iPhone, iPad and Mac-class wide windows</p>
       </div>
-    </section>
 
-    <section aria-labelledby="plans-title">
-      <p class="kicker">Free and paid</p>
-      <h2 id="plans-title">What is free, what is paid</h2>
-      <p class="section-lede">The game is free to try with real boards, not a demo. One purchase
-      opens the rest, and that is the whole business model.</p>
+      <figure class="device">
+        <div class="device-body">
+          <div class="device-screen">
+            <img src="images/hero-device.jpg" width="900" height="1955" fetchpriority="high" decoding="async"
+                 alt="Word Search on an iPhone: the Winning League board mid-solve with Basketball, Dodgeball and Checkers circled in mustard and tomato and Athlete selected in blue, a 2:14 timer beside a hint button and a pause button, a minimap inset above Fit and Zoom, and the words tray below reading Words 3/13.">
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="sr-only">The game at a glance</h2>
+    <dl class="spec-list shell">
+      <div class="spec-item">
+        <dt>Categories</dt>
+        <dd>12 <small>illustrated covers</small></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Boards</dt>
+        <dd>600 <small>300 per language</small></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Sizes</dt>
+        <dd>5 <small>8&times;8 to 20&times;20</small></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Free boards</dt>
+        <dd>10 <small>in each language</small></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="plates" aria-labelledby="plates-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The field guide, on screen</p>
+          <h2 id="plates-title">A shelf of paper puzzles</h2>
+        </div>
+        <p class="lede">Real screens from the app: the home shelf, a category of boards, a grid up close,
+        a hint pointing the way, and the owl waiting at the end.</p>
+      </div>
+
+      <div class="plate">
+        <figure class="plate-item plate-item--lead">
+          <div class="plate-mat">
+            <img src="images/shot-ipad.jpg" width="1100" height="1467" loading="lazy" decoding="async"
+                 alt="Word Search on an iPad in a wide layout: the Winning League board on the left with Basketball, Dodgeball, Checkers and Athlete marked in coloured strokes, and a tall Words 3/13 panel on the right listing all thirteen words, with Fit and Zoom at the bottom and a hint button and pause button at the top right.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">01</span>
+            On an iPad the Winning League board takes the left and the full word list stands in a tall
+            panel on the right.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-01.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Word Search home screen: a Daily puzzle card for 21 December at Medium difficulty, an English and Español language toggle with English selected, Field guide covers for Animals, Geography and Science with a fourth, Food, at the right edge, Stats and Settings buttons, and an Unlock all boards ribbon reading One purchase, every puzzle, no ads.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">02</span>
+            Home: a daily puzzle built from the date, two languages side by side, and the Field guide
+            covers below.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-02.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Sports &amp; Games category page: a basketball-and-flag cover above difficulty pills for All, Easy, Medium, Hard, Expert and Giant with Hard selected, and five board cards — Winning League (Board 001, New) and four locked boards, Outdoor Play, Bold Bowl, Spirited Play and Friendly Contest, each with a padlock.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">03</span>
+            Pick a category, a difficulty from Easy to Giant, then a named board; locked ones wear a
+            padlock.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-03.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="A zoomed-in Winning League board on an iPhone: large letters with found words marked in mustard, tomato and plum strokes, a minimap inset showing the zoomed viewport, Fit and Zoom buttons, and a Words 5/13 tray below with Basketball, Dodgeball, Checkers, Athlete and Curling struck out.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">04</span>
+            Zoomed in on the grid: found words stay marked in coloured strokes while a minimap keeps
+            your bearings.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-04.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="A hint in play on the Winning League board: an orange ring around the first letter of Checkers with an arrow pointing along the word, the hint lightbulb lit in the top bar, Basketball and Dodgeball already circled, and a Words 2/13 tray below with the Checkers chip highlighted.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">05</span>
+            A hint at work: a ring marks the first letter and an arrow points the way along the row.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-05.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Board complete card for Winning League: a cheering green owl in glasses with confetti above three gold stars, a panel reading Time 2:14, Best First finish and Hints used 0, then Next board, Play again and Share buttons, with Back to boards below.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">06</span>
+            Board complete: three stars, a time of 2:14, a first-finish best and no hints used.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The loop</p>
+          <h2 id="how-title">How a board goes</h2>
+        </div>
+        <p class="lede">No clock running unless you want one. Pick a board, trace the words, and finish
+        at your own pace.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">I</span>
+          <h3>Pick a cover</h3>
+          <p>Choose one of twelve illustrated categories, then one of five sizes, from Easy 8&times;8 to
+          Giant 20&times;20. English and <span lang="es">Español</span> sit side by side on the home
+          screen, and a fresh Daily puzzle is built from the day&rsquo;s date.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">II</span>
+          <h3>Trace the words</h3>
+          <p>Find each word from its first letter to its last; the selection snaps to one of eight
+          directions and the word stays on the page in ink. On the big boards, two fingers pan the grid
+          while one stays free for finding words.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">III</span>
+          <h3>Finish at your own pace</h3>
+          <p>Stuck? A hint lights the first letter, then points the way, then finds the word. Finished
+          boards earn stars that reward few hints and a steady pace, with a best time kept on every
+          board. Leave a board half-solved and it waits exactly as you left it.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="plans" aria-labelledby="plans-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Free and paid</p>
+          <h2 id="plans-title">What is free, what is paid</h2>
+        </div>
+        <p class="lede">The game is free to try with real boards, not a demo. One purchase opens the
+        rest, and that is the whole business model.</p>
+      </div>
 
       <div class="plans">
-        <div class="plan">
+        <article class="plan">
           <h3>Free to play</h3>
           <p class="price">No purchase needed</p>
           <ul>
-            <li><strong>10 boards in English and 10 in Spanish</strong> — three Easy, three Medium,
+            <li><strong>10 boards in English and 10 in Spanish</strong> &mdash; three Easy, three Medium,
             two Hard, one Expert and one Giant in each language.</li>
             <li>All twelve categories are open to browse.</li>
             <li>Every free board is a complete one, with the same hints, timer and stars.</li>
             <li>No ads anywhere, in either version.</li>
           </ul>
-        </div>
-        <div class="plan paid">
+        </article>
+
+        <article class="plan plan--paid">
           <h3>All Boards</h3>
           <p class="price">One-time purchase, price shown in the App Store</p>
           <ul>
-            <li>Unlocks the remaining <strong>290 boards in each language</strong> — 580 in all.</li>
+            <li>Unlocks the remaining <strong>290 boards in each language</strong> &mdash; 580 in all.</li>
             <li>English and Spanish are included in the same unlock.</li>
             <li>No subscription, no top-ups, no locked hints.</li>
-            <li>Restore Purchases brings it back on a new device signed in to the same Apple Account.</li>
+            <li>Restore Purchases brings it back on a new device signed in to the same Apple Account.
+            Family Sharing is supported.</li>
           </ul>
-        </div>
+        </article>
       </div>
+
       <p class="fineprint">The app is called <strong>Word Search – No Ads!</strong> on the App Store;
       on your Home Screen it is simply <strong>Word Search</strong>.</p>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="site">
-    <div class="wrap inner">
-      <p>© 2026 Benjamin Mogensen. Word Search – No Ads! is an independent game for iPhone, iPad
-      and wide windows. This site sets no cookies, runs no analytics and makes no external requests.</p>
-      <nav aria-label="Footer">
+  <section class="band" id="inside" aria-labelledby="inside-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">In detail</p>
+          <h2 id="inside-title">Inside the field guide</h2>
+        </div>
+        <p class="lede">Twelve categories, five sizes, and a quiet set of rules that never hurry you.</p>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>Twelve field-guide shelves</h3>
+          <p>Each category has its own illustrated cover and its own voice, from Animals and Geography
+          to Space and Sports &amp; Games. Every board is named like a field-guide entry, and English
+          and Spanish share the same twelve categories.</p>
+        </div>
+        <div>
+          <h3>Five sizes, one feel</h3>
+          <p>From a board you can finish over coffee to a wide grid that fills an iPad: Easy 8&times;8,
+          Medium 10&times;10, Hard 13&times;13, Expert 16&times;16 and Giant 20&times;20. Each category
+          holds five boards at every size, in both languages.</p>
+        </div>
+        <div>
+          <h3>Help that only nudges</h3>
+          <p>Hints come in three gentle steps: the first letter lights up, then an arrow points the way,
+          and only then is the word revealed. Stars reward few hints and a steady pace; they never ask
+          for a perfect run. A timer runs per board and can be hidden.</p>
+        </div>
+        <div>
+          <h3>A puzzle that waits</h3>
+          <p>A fresh Daily puzzle is built from the day&rsquo;s date, and a pause button waits for when
+          the kettle goes on. Leave a board mid-solve and it is saved exactly as you left it &mdash;
+          found words, hints, time, zoom and position.</p>
+        </div>
+        <div>
+          <h3>Big boards, steady hand</h3>
+          <p>On large grids, two fingers pan while one stays free for finding words, and a minimap shows
+          where you are. Fit and Zoom set the scale, and the selection snaps to one of eight directions
+          so a stroke lands where you meant.</p>
+        </div>
+        <div>
+          <h3>Quiet by design</h3>
+          <p>No ads, no accounts, no tracking, no analytics, no subscription and no third-party SDKs.
+          The whole game plays offline and your progress stays on your own device; only buying or
+          restoring through the App Store needs a connection. Ten boards in each language are free, and
+          one purchase opens the rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="shell">
+      <div class="ticket">
+        <img class="icon" src="images/apple-touch-icon.png" width="180" height="180" loading="lazy" decoding="async"
+             alt="The Word Search – No Ads! app icon: a 4&times;4 grid of cream letter tiles on deep ink, with a tomato-orange stroke across the middle row.">
+        <p class="eyebrow">Twelve categories &middot; no ads</p>
+        <h2 id="closing-title">Nothing between you and the page.</h2>
+        <p>Ten boards in each language are free to play, and a single All Boards purchase opens the
+        other 580 in English and Spanish. Warm paper, real words, and no ads in the way.</p>
+        <!-- Coming soon: when the App Store listing is live, swap this status pill for the App Store link. -->
+        <span class="btn btn--soon"><span class="btn-dot" aria-hidden="true"></span>Coming soon to the App Store</span>
+        <p class="fine">Free download &middot; iOS 17+ &middot; 10 free boards in each language, one-time
+        unlock &middot; iPhone, iPad and Mac-class wide windows</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Word Search <span class="brand-tail">&ndash; No Ads!</span></span>
+      </a>
+      <p class="fine">A calm, illustrated word search for iPhone, iPad and Mac-class wide windows.
+      Twelve categories, 600 boards in English and Spanish, no ads and no accounts. This site sets no
+      cookies, runs no analytics and makes no external requests.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
+        <span class="foot-soon">Coming soon</span>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
       </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
     </div>
-  </footer>
+  </div>
+</footer>
+
 <!-- rgs:return:start -->
 <style>
 .rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}

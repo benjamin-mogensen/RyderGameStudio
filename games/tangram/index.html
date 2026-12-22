@@ -1,31 +1,1241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tangram – No Ads!</title>
+<title>Tangram – No Ads! — Seven pieces, hundreds of silhouettes</title>
+<meta name="description" content="A calm tangram puzzle game for iPhone and iPad. Seven pieces, 370 silhouettes across seven chapters, a daily puzzle, Zen, Studio and Pair — no ads, no tracking, no account.">
+<meta name="theme-color" content="#FBF7EE">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tangram – No Ads!">
+<meta property="og:title" content="Tangram – No Ads! — Seven pieces, hundreds of silhouettes">
+<meta property="og:description" content="A calm tangram puzzle for iPhone and iPad: 370 silhouettes across seven chapters, a daily puzzle, Zen, Studio and Pair — no ads, no tracking, no account.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/tangram/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tangram – No Ads! — Seven pieces, hundreds of silhouettes">
+<meta name="twitter:description" content="A calm tangram puzzle for iPhone and iPad. Seven pieces, 370 silhouettes, a daily shape and an open studio — with no ads and no timer.">
 <style>
-  :root { color-scheme: light dark; }
-  body {
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+  /* ============================================================
+     Tokens — the game's own palette (DesignPalette, light paper)
+     ============================================================ */
+  :root {
+    color-scheme: light;
+
+    --paper-top: #FBF7EE;
+    --paper-mid: #F4ECDD;
+    --paper-bottom: #EADFCB;
+    --card: #FFFDF8;
+
+    --ink: #2C2A33;
+    --ink-soft: #403D49;
+    --text-2: #66626F;        /* secondary text from the game UI */
+    --text-2-deep: #5C5865;   /* same hue, darkened so small copy clears AA on the deepest paper tone */
+
+    --hairline: #CFC2AC;
+    --hairline-strong: #B7A78D;
+    --rule: rgba(105, 88, 62, 0.18);
+
+    --cobalt: #3B6FB0;
+    --cobalt-deep: #2A568D;
+    --cobalt-hi: #6E9BD4;
+    --terracotta: #C8724E;
+    --terracotta-ink: #914526; /* terracotta darkened for small text on paper */
+    --gold: #D2A04A;
+
+    --ticket-top: #2C4364;
+    --ticket-mid: #233650;
+    --ticket-bottom: #1B2B42;
+    --ticket-ink: #F8F1E2;
+    --ticket-body: rgba(248, 241, 226, 0.86);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
   }
-  h1 { font-size: 1.8rem; line-height: 1.2; }
-  .muted { opacity: 0.65; font-size: 0.9rem; }
-  footer { margin-top: 3rem; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--paper-bottom); scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--ink-soft);
+    font: 400 1.0625rem/1.72 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* The page: warm paper, a cool light at the top left, a warm one at the right. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(90% 60% at 10% -6%, rgba(59, 111, 176, 0.08), transparent 60%),
+      radial-gradient(80% 55% at 102% 20%, rgba(200, 114, 78, 0.09), transparent 62%),
+      radial-gradient(120% 80% at 50% 108%, rgba(196, 172, 132, 0.42), transparent 64%),
+      linear-gradient(180deg, var(--paper-top) 0%, var(--paper-mid) 48%, var(--paper-bottom) 100%);
+  }
+
+  ::selection { background: rgba(59, 111, 176, 0.22); color: var(--ink); }
+
+  a { color: var(--cobalt-deep); text-decoration: none; }
+  a:hover { color: #1E4273; }
+
+  p a, li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(59, 111, 176, 0.45);
+  }
+  p a:hover, li a:hover { text-decoration-color: var(--cobalt-deep); }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--ink);
+    color: var(--paper-top);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
+  }
+  .skip:focus { left: 0; top: 0; }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ============================================================
+     Masthead
+     ============================================================ */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 247, 238, 0.84);
+    border-bottom: 1px solid var(--hairline);
+    -webkit-backdrop-filter: blur(14px) saturate(1.05);
+    backdrop-filter: blur(14px) saturate(1.05);
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.32rem;
+    letter-spacing: 0.004em;
+    color: var(--ink);
+  }
+  .brand:hover { color: var(--ink); }
+
+  .brand-mark {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    transform: rotate(45deg);
+    border-radius: 1px;
+    background: linear-gradient(135deg, var(--cobalt-hi) 0 50%, var(--cobalt) 50% 100%);
+    box-shadow: 0 0 0 1px rgba(59, 111, 176, 0.24), 0 2px 5px rgba(59, 111, 176, 0.28);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a,
+  .topnav .status-pill {
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .topnav a {
+    color: var(--text-2);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--ink); border-bottom-color: rgba(59, 111, 176, 0.6); }
+
+  .topnav .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.05rem;
+    border: 1px solid rgba(59, 111, 176, 0.42);
+    border-radius: 999px;
+    background: rgba(59, 111, 176, 0.08);
+    color: var(--cobalt-deep);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .topnav .status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--terracotta);
+    box-shadow: 0 0 0 3px rgba(200, 114, 78, 0.18);
+  }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.75rem, 6vw, 5.25rem) 0 clamp(3rem, 6.5vw, 5.5rem);
+  }
+
+  .hero-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(46% 58% at 76% 42%, rgba(59, 111, 176, 0.14), transparent 70%),
+      radial-gradient(40% 50% at 94% 74%, rgba(200, 114, 78, 0.13), transparent 72%),
+      linear-gradient(180deg, rgba(255, 253, 248, 0.9) 0%, rgba(251, 247, 238, 0.15) 36%, rgba(234, 223, 203, 0.7) 100%);
+  }
+
+  /* Four oversized tangram tiles, cut with clip-path, kept well behind the text. */
+  .tile { position: absolute; display: block; opacity: 0.16; }
+  .tile--1 {
+    width: clamp(16rem, 30vw, 27rem);
+    aspect-ratio: 1;
+    right: -3%;
+    top: 5%;
+    background: linear-gradient(150deg, #7FA8DC, var(--cobalt) 70%);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transform: rotate(-12deg);
+  }
+  .tile--2 {
+    width: clamp(11rem, 19vw, 17rem);
+    aspect-ratio: 1;
+    right: 24%;
+    bottom: 5%;
+    background: linear-gradient(150deg, #E0A184, var(--terracotta) 75%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    transform: rotate(18deg);
+  }
+  .tile--3 {
+    width: clamp(7rem, 12vw, 11rem);
+    aspect-ratio: 1;
+    right: 5%;
+    bottom: 11%;
+    background: linear-gradient(150deg, #E7C27A, var(--gold));
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    transform: rotate(10deg);
+  }
+  .tile--4 {
+    width: clamp(5rem, 9vw, 8rem);
+    aspect-ratio: 1;
+    left: 47%;
+    top: 8%;
+    background: linear-gradient(150deg, #9CC5B4, #6FA893);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    transform: rotate(28deg);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.15rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    color: var(--cobalt-deep);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(59, 111, 176, 0.15), var(--cobalt));
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 6.6vw, 5.2rem);
+    line-height: 0.96;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+
+  .h1-quiet {
+    display: inline-block;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.012em;
+    color: var(--cobalt-deep);
+    white-space: nowrap;
+  }
+
+  .hero-line {
+    margin: 1.1rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.22rem, 2.1vw, 1.58rem);
+    line-height: 1.35;
+    color: var(--ink);
+    max-width: 27rem;
+  }
+
+  .hero-lede {
+    margin: 1.15rem 0 0;
+    max-width: 30rem;
+    color: var(--text-2-deep);
+    font-size: 1.0125rem;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* Cobalt cut-paper button: bevel top, shadow bottom, no bounce. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.92rem 1.55rem;
+    border-radius: 10px;
+    border: 1px solid rgba(24, 52, 92, 0.65);
+    background: linear-gradient(180deg, #5B8CC9 0%, #3F75B8 22%, var(--cobalt) 62%, #2B5A97 100%);
+    color: #FFFDF8;
+    font-size: 0.97rem;
+    font-weight: 600;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 rgba(14, 34, 64, 0.42),
+      0 2px 3px rgba(40, 32, 18, 0.22),
+      0 14px 28px -12px rgba(33, 54, 88, 0.55);
+    transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+  .btn:hover {
+    color: #FFFDF8;
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(14, 34, 64, 0.42),
+      0 3px 4px rgba(40, 32, 18, 0.22),
+      0 18px 34px -12px rgba(33, 54, 88, 0.6);
+  }
+  .btn:active { transform: translateY(0); filter: brightness(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--cobalt-deep); outline-offset: 3px; }
+
+  /* Status button: a real button shape, never a dead link. */
+  .btn--soon { cursor: default; }
+  .btn--soon:hover, .btn--soon:active { transform: none; filter: none; }
+
+  /* Paper button for the dark closing ticket. */
+  .btn--paper {
+    border: 1px solid rgba(44, 42, 51, 0.32);
+    background: linear-gradient(180deg, #FFFDF8 0%, #F7EFDF 58%, #EADFCB 100%);
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 0 rgba(120, 96, 60, 0.28),
+      0 2px 3px rgba(8, 14, 24, 0.35),
+      0 14px 28px -12px rgba(8, 14, 24, 0.6);
+  }
+  .btn--paper:hover {
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 0 rgba(120, 96, 60, 0.28),
+      0 2px 3px rgba(8, 14, 24, 0.35),
+      0 14px 28px -12px rgba(8, 14, 24, 0.6);
+  }
+
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    border-bottom: 1px solid rgba(59, 111, 176, 0.45);
+    padding-bottom: 3px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .quiet-link:hover { color: var(--cobalt-deep); border-bottom-color: var(--cobalt-deep); }
+  .quiet-link .arrow { font-family: var(--sans); }
+
+  .fine {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--text-2-deep);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-fine { margin-top: 1rem; }
+
+  /* ---- The device: a CSS bezel around a real capture ---- */
+  .device {
+    margin: 0;
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 21.5rem;
+  }
+
+  .device-body {
+    position: relative;
+    padding: clamp(8px, 0.8vw, 11px);
+    border-radius: clamp(30px, 3.2vw, 40px);
+    background: linear-gradient(152deg, #595661 0%, #2F2D36 14%, #1C1B21 56%, #29272F 88%, #4D4A55 100%);
+    transform: rotate(-1.4deg);
+    box-shadow:
+      0 0 0 1px rgba(44, 42, 51, 0.35),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 0 0 2px rgba(16, 15, 20, 0.85),
+      0 22px 40px -18px rgba(80, 61, 34, 0.42),
+      0 54px 96px -36px rgba(80, 61, 34, 0.46);
+  }
+
+  .device-body::before {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: 24%;
+    width: 2px;
+    height: 11%;
+    border-radius: 0 2px 2px 0;
+    background: linear-gradient(180deg, #4A4752, #232128);
+  }
+
+  .device-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(116deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 24%, transparent 46%);
+  }
+
+  .device-screen {
+    overflow: hidden;
+    border-radius: clamp(22px, 2.5vw, 30px);
+    background: #F6F1E7;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  }
+
+  .device-screen img { display: block; width: 100%; height: auto; }
+
+  /* ============================================================
+     Section frame
+     ============================================================ */
+  main > section + section { border-top: 1px solid var(--hairline); }
+
+  .band { padding: clamp(3.5rem, 7.5vw, 6.5rem) 0; scroll-margin-top: 4.75rem; }
+
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .section-head h2 { margin: 0; max-width: 17ch; }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 33rem;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.75;
+    color: var(--text-2-deep);
+  }
+
+  .section-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .section-head--split h2 { max-width: 15ch; }
+
+  /* ============================================================
+     Spec band
+     ============================================================ */
+  .spec { padding: 0; }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--hairline);
+    margin: 0 auto;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+    max-width: var(--shell);
+  }
+
+  .spec-item { padding: 0 1.5rem; }
+  .spec-item:first-child { padding-left: 0; }
+  .spec-item + .spec-item { border-left: 1px solid var(--hairline); }
+
+  .spec-item dt {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-2-deep);
+  }
+
+  .spec-item dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ============================================================
+     The plates — a curated set of framed screens
+     ============================================================ */
+  .plate {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(1.6rem, 3.2vw, 2.6rem) clamp(1.25rem, 2.6vw, 2rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .plate-item { margin: 0; grid-column: span 2; min-width: 0; }
+
+  .plate-item--lead {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  /* Five phone plates: three on the first row, two centred on the second. */
+  .plate-item:nth-child(5) { grid-column: 2 / span 2; }
+  .plate-item:nth-child(6) { grid-column: 4 / span 2; }
+
+  .plate-mat {
+    padding: clamp(5px, 0.55vw, 8px);
+    border-radius: 16px;
+    border: 1px solid var(--hairline);
+    background: linear-gradient(180deg, var(--card), #F5ECDC);
+    box-shadow:
+      0 24px 46px -28px rgba(84, 62, 30, 0.45),
+      0 2px 4px rgba(84, 62, 30, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .plate-mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 11px;
+    background: #F6F1E7;
+  }
+
+  .plate-item figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    max-width: 46ch;
+    font-size: 0.855rem;
+    line-height: 1.55;
+    color: var(--text-2-deep);
+  }
+
+  .plate-item--lead figcaption { margin-left: auto; margin-right: auto; }
+
+  .plate-no {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--terracotta-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     How a puzzle goes
+     ============================================================ */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+  }
+
+  .step {
+    border-top: 1px solid var(--hairline-strong);
+    padding-top: 1.1rem;
+  }
+
+  .step-no {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    color: var(--terracotta-ink);
+  }
+
+  .step h3 {
+    margin: 0.7rem 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.24rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--text-2-deep);
+    max-width: 32ch;
+  }
+
+  /* ============================================================
+     In detail — a ledger of six cells
+     ============================================================ */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .ledger > div {
+    padding: 1.9rem 0 2.1rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .ledger h3 {
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.14rem;
+    line-height: 1.3;
+    letter-spacing: -0.004em;
+    color: var(--ink);
+  }
+
+  .ledger p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--text-2-deep);
+    max-width: 42ch;
+  }
+
+  /* ============================================================
+     Closing — the deep navy ticket
+     ============================================================ */
+  .closing { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); }
+
+  .ticket {
+    position: relative;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.4rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: 22px;
+    text-align: center;
+    color: var(--ticket-body);
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(126, 166, 222, 0.28), transparent 58%),
+      radial-gradient(90% 110% at 100% 108%, rgba(200, 114, 78, 0.22), transparent 62%),
+      linear-gradient(168deg, var(--ticket-top) 0%, var(--ticket-mid) 48%, var(--ticket-bottom) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 32px 60px -28px rgba(52, 40, 22, 0.55),
+      0 2px 6px rgba(52, 40, 22, 0.18);
+  }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 15px;
+    border: 1px solid rgba(244, 228, 200, 0.22);
+    pointer-events: none;
+  }
+
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: repeating-linear-gradient(90deg, rgba(248, 241, 226, 0.04) 0 1px, transparent 1px 9px);
+  }
+
+  .ticket > * { position: relative; z-index: 1; }
+
+  .ticket .icon {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1.5rem;
+    border-radius: 18px;
+    box-shadow:
+      0 10px 22px -8px rgba(8, 14, 24, 0.6),
+      0 0 0 1px rgba(248, 241, 226, 0.22);
+  }
+
+  .ticket .eyebrow { justify-content: center; color: #A9C6EC; }
+  .ticket .eyebrow::before { background: linear-gradient(90deg, rgba(169, 198, 236, 0.12), #A9C6EC); }
+
+  .ticket h2 {
+    margin: 0 auto;
+    color: var(--ticket-ink);
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  }
+
+  .ticket p {
+    margin: 1rem auto 0;
+    max-width: 30rem;
+    font-size: 0.99rem;
+    line-height: 1.72;
+    color: var(--ticket-body);
+  }
+
+  .ticket .btn { margin-top: 1.75rem; }
+
+  .ticket .fine {
+    margin-top: 1.1rem;
+    color: rgba(248, 241, 226, 0.74);
+  }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .foot {
+    border-top: 1px solid var(--hairline);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 25rem; }
+  .foot-brand .brand { font-size: 1.15rem; }
+  .foot-brand .fine { margin-top: 0.7rem; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1.4rem; }
+
+  .foot-nav a,
+  .foot-nav .foot-status {
+    color: var(--text-2-deep);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .foot-nav a {
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--ink); border-bottom-color: rgba(59, 111, 176, 0.55); }
+
+  .foot-nav .foot-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .foot-nav .foot-status::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--terracotta);
+  }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero-inner { grid-template-columns: 1fr; gap: clamp(2.25rem, 6vw, 3.25rem); max-width: 46rem; }
+    .hero-copy { max-width: 34rem; }
+    .device { max-width: 20.5rem; }
+    .device-body { transform: rotate(-0.8deg); }
+    .tile { opacity: 0.12; }
+    .tile--1 { top: 44%; right: -10%; }
+    .tile--2 { top: 72%; bottom: auto; right: 28%; }
+    .tile--3 { bottom: 4%; right: 4%; }
+    .tile--4 { display: none; }
+    .section-head--split { grid-template-columns: 1fr; gap: 1.1rem; align-items: start; }
+    .section-head--split h2 { max-width: 20ch; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .foot-inner { gap: 1.75rem 2rem; }
+  }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 1.1rem 0 1.4rem; border-top: 1px solid var(--hairline); }
+    .step:first-child { border-top-color: var(--hairline-strong); }
+    .step p { max-width: 46ch; }
+
+    .plate { grid-template-columns: 1fr; gap: 1.9rem; }
+    .plate-item,
+    .plate-item:nth-child(5),
+    .plate-item:nth-child(6) {
+      grid-column: auto;
+      justify-self: center;
+      width: 100%;
+      max-width: 24rem;
+    }
+    .plate-item--lead { grid-column: auto; max-width: 32rem; }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 1rem; }
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .topnav { gap: 0.9rem; }
+    .topnav a,
+    .topnav .status-pill { font-size: 0.78rem; letter-spacing: 0.05em; }
+    .topnav .status-pill { padding: 0.42rem 0.85rem; }
+    .band { scroll-margin-top: 8rem; }
+
+    .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 1.1rem; padding-bottom: 0.6rem; row-gap: 0.2rem; }
+    .spec-item { padding: 0.7rem 0; }
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item + .spec-item { border-left: 0; }
+    .spec-item:nth-child(even) { border-left: 1px solid var(--hairline); padding-left: 1.1rem; }
+    .spec-item:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
+    .spec-item dd { font-size: 1.45rem; }
+
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div { padding: 1.5rem 0 1.7rem; }
+    .ledger p { max-width: 46ch; }
+
+    .plate-item figcaption { font-size: 0.82rem; }
+
+    .ticket { border-radius: 18px; }
+    .ticket::before { inset: 7px; border-radius: 12px; }
+
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .band { scroll-margin-top: 10rem; }
+    .topnav { gap: 0.7rem; }
+    .topnav a,
+    .topnav .status-pill { font-size: 0.74rem; }
+    .topnav .status-pill { padding: 0.38rem 0.7rem; }
+    .brand { font-size: 1.18rem; }
+    .eyebrow { letter-spacing: 0.22em; font-size: 0.64rem; }
+    .hero-actions { gap: 0.75rem 1rem; }
+    .btn { padding: 0.85rem 1.2rem; font-size: 0.92rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    .btn:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
 
-<h1>Tangram – No Ads!</h1>
-<p>A calm tangram puzzle game for iPhone and iPad. Seven simple pieces, hundreds of silhouettes, and
-nothing between you and the shape. No ads, no tracking, no account, and it works offline.</p>
+<a class="skip" href="#main">Skip to content</a>
 
-<p><a href="./support.html">Support</a> · <a href="./privacy.html">Privacy policy</a></p>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Tangram – No Ads!
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#plates">Plates</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <span class="status-pill">Coming soon</span>
+    </nav>
+  </div>
+</header>
 
-<footer class="muted">
-  <p>Tangram – No Ads! is developed by Benjamin Mogensen. Contact:
-  <a href="mailto:support@rydergamestudio.com">support@rydergamestudio.com</a></p>
+<main id="main">
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-ground" aria-hidden="true">
+      <span class="tile tile--1"></span>
+      <span class="tile tile--2"></span>
+      <span class="tile tile--3"></span>
+      <span class="tile tile--4"></span>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">A quiet tangram puzzle</p>
+        <h1 id="page-title">Tangram <span class="h1-quiet">– No Ads!</span></h1>
+        <p class="hero-line">Seven pieces. Hundreds of shapes. Nothing in the way.</p>
+        <p class="hero-lede">A calm tangram puzzle game for iPhone and iPad. Pick up a piece, turn it,
+        and let it click into place: when the last edge meets the outline, the shape settles, and you
+        can breathe out. No ads, no tracking, no account, and it plays with the Wi-Fi off.</p>
+        <div class="hero-actions">
+          <span class="btn btn--soon">Coming soon to the App Store</span>
+          <a class="quiet-link" href="#how">See how a puzzle goes <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p class="fine hero-fine">Free &middot; iPhone and iPad &middot; iOS 18+ &middot; no ads, no tracking &middot; one optional $2.99 unlock</p>
+      </div>
+
+      <figure class="device">
+        <div class="device-body">
+          <div class="device-screen">
+            <img src="images/hero-device.jpg" width="900" height="1955" fetchpriority="high" decoding="async"
+                 alt="Tangram on iPhone: Menagerie 27, with a dark wolf silhouette waiting above seven loose coloured pieces and a floating shelf of tools below.">
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="sr-only">The game at a glance</h2>
+    <dl class="spec-list shell">
+      <div class="spec-item">
+        <dt>Pieces</dt>
+        <dd>7</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Journey silhouettes</dt>
+        <dd>370</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Chapters</dt>
+        <dd>7</dd>
+      </div>
+      <div class="spec-item">
+        <dt>Bundled Daily puzzles</dt>
+        <dd>730</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="plates" aria-labelledby="plates-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The plates</p>
+          <h2 id="plates-title">What it looks like to play</h2>
+        </div>
+        <p class="lede">Paper boards, cut-paper pieces and a silhouette drawn as a recess. These are
+        real screens from the game: the board on iPad and iPhone, a solve halfway done, the Journey,
+        the Daily and the Studio's open canvas.</p>
+      </div>
+
+      <div class="plate">
+        <figure class="plate-item plate-item--lead">
+          <div class="plate-mat">
+            <img src="images/shot-ipad.jpg" width="1100" height="1467" loading="lazy" decoding="async"
+                 alt="Tangram on iPad: Menagerie 27 on the paper board at left, with the level name, menu and a vertical tool shelf on the side rail at right.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">01</span>
+            Menagerie 27 on iPad: the board at left, and the level name and tool shelf on a paper side rail.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-01.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="Menagerie 4 midway through a solve: six pieces already form a swan while a pink parallelogram waits loose below, above a shelf with undo, rotate, flip and hint buttons.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">02</span>
+            Menagerie 4 midway: six pieces already hold the swan, with one pink parallelogram still loose below.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-02.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The solved screen for Menagerie 4: the swan silhouette in teal, three gold stars, five moves and a new best, with Next, Replay and Levels below.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">03</span>
+            Solved: three gold stars and a new best in five moves, with Next, Replay or the level list a tap away.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-03.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Journey screen: a winding path through chapter markers and milestones, with 1 of 370 shapes solved and 3 of 1,110 stars in the top bar.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">04</span>
+            Journey: a winding path of chapters and milestones, 1 of 370 shapes solved and 3 of 1,110 stars so far.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-04.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Daily screen: a streak ring at zero, today's silhouette shown as puzzle No. 519 for Tuesday 15 December 2026, and a cobalt button to play it.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">05</span>
+            Daily: one silhouette a day for everyone, a quiet streak ring, and a puzzle that works offline.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="images/shot-05.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="Studio: seven coloured pieces laid out on a dashed open canvas, above round tool buttons and a cobalt Export image button.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">06</span>
+            Studio: an open canvas with no target and no rules, ready to export your own arrangement as a picture.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The loop</p>
+          <h2 id="how-title">How a puzzle goes</h2>
+        </div>
+        <p class="lede">One silhouette, seven pieces and no clock. The loop is short, and every step in
+        it is yours.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">I</span>
+          <h3>Pick up a piece</h3>
+          <p>The outline waits on the paper and seven pieces lie loose below it. Drag a piece under
+          your finger, turn it with two fingers, and flip it when the shape asks for it.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">II</span>
+          <h3>Let it click into place</h3>
+          <p>Bring a piece close to its home and it snaps, with a quiet click and a gentle tap. When
+          the last edge meets the outline, the shape settles. Guided puzzles show the seams; Mastery
+          gives you the silhouette and nothing else.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">III</span>
+          <h3>Earn three stars, or take a hint</h3>
+          <p>Solving without hints earns three stars. If you are stuck, a free nudge pulses the
+          most-misplaced piece, a ghost shows one correct piece for a few seconds, or a reveal draws
+          the solution. A hint costs stars; it never blocks progress.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="detail" aria-labelledby="detail-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">In detail</p>
+          <h2 id="detail-title">What is in the atlas</h2>
+        </div>
+        <p class="lede">A journey of 370 shapes, a daily puzzle that works offline, two ways to play
+        without a score, and a link between your own iPhone and iPad.</p>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>Journey in seven chapters</h3>
+          <p>370 hand-checked silhouettes across seven chapters: First Steps (40), Menagerie (60),
+          Objects (60), Folk (50), Wilds (50), Abstract (60) and Mastery (50). Journey begins with
+          guided outlines and ends with the silhouette alone. Every shape ships inside the app, so
+          nothing waits on a download.</p>
+        </div>
+        <div>
+          <h3>Daily, the same everywhere</h3>
+          <p>One silhouette a day, the same for everyone, counted in UTC. The pool of 730 days is
+          bundled, so Daily works in airplane mode. A gentle ring keeps your streak; missing a day
+          resets it and nothing else.</p>
+        </div>
+        <div>
+          <h3>Zen and Studio</h3>
+          <p>Zen is endless generated puzzling with no stars, no timer and optional ambience. Studio
+          is an open canvas where you drag the seven pieces anywhere, with no target and no rules,
+          then export your arrangement as a picture through the system share sheet. Creations stay
+          on your device.</p>
+        </div>
+        <div>
+          <h3>Pair: hand and table</h3>
+          <p>Link your own iPhone and iPad over the local network and one becomes the hand, the other
+          the table. A four-digit code confirms the link, and moves travel straight between the two
+          devices &mdash; no server, no account, nothing leaves your devices. The local-network
+          permission is only asked when you open Pair.</p>
+        </div>
+        <div>
+          <h3>Made to be handled</h3>
+          <p>Pieces lift, snap and settle with a quiet click and a gentle tap. Settings offers
+          adjustable snap strength, a left-handed layout and Reduce Motion; the interface follows
+          Dynamic Type, the board has a VoiceOver model with Assisted Placement, and the paper
+          palette comes in light or dark. The interface speaks ten languages.</p>
+        </div>
+        <div>
+          <h3>Quiet by design</h3>
+          <p>No ads, no tracking, no analytics, no account and no sign-in. Progress stays on your
+          device and the game plays offline. Chapters 1 and 2 are free and the Daily puzzle is never
+          locked; the other five are one optional $2.99 Unlock All purchase, with Family Sharing
+          included and no subscription. A tip jar is there if you want to say thank you &mdash; tips
+          unlock nothing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="shell">
+      <div class="ticket">
+        <img class="icon" src="images/apple-touch-icon.png" width="180" height="180" loading="lazy" decoding="async"
+             alt="The Tangram – No Ads! app icon: seven coloured tangram pieces arranged into a diamond on cream paper.">
+        <p class="eyebrow">The Printed Atlas</p>
+        <h2 id="closing-title">Pick up a piece. Let it click.</h2>
+        <p>Tangram – No Ads! is coming soon to the App Store for iPhone and iPad. Begin with First
+        Steps and Menagerie, try today's Daily, or open Studio and make something of your own &mdash;
+        with no ads, no account and no timer in the way.</p>
+        <span class="btn btn--paper btn--soon">Coming soon to the App Store</span>
+        <p class="fine">Free &middot; iOS 18+ &middot; 4+ &middot; iPhone and iPad<br>$2.99 one-time Unlock All, no subscription</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Tangram – No Ads!
+      </a>
+      <p class="fine">A calm tangram puzzle game for iPhone and iPad. Seven pieces, 370 silhouettes,
+      no ads &mdash; and it plays offline.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <span class="foot-status">Coming soon</span>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
+  </div>
 </footer>
 
 <!-- rgs:return:start -->

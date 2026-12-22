@@ -968,53 +968,6 @@ ol {
   transform: translateY(4%) rotate(-1deg);
 }
 
-/* Placeholder tile for games without a real capture yet */
-.phone--soon {
-  background: linear-gradient(168deg, var(--pa, #23232b) 0%, var(--pb, #141418) 58%, var(--pc, #0c0c0f) 100%);
-}
-
-.phone--soon::after {
-  background: linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0%, transparent 36%);
-}
-
-.phone__soon {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  padding: 12%;
-  text-align: center;
-}
-
-.phone__soon img {
-  width: 54%;
-  height: auto;
-  border-radius: 22%;
-  box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
-}
-
-.phone__soon span {
-  font: 600 0.5rem/1.5 var(--mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.phone--light::after {
-  background: linear-gradient(118deg, rgba(255, 255, 255, 0.4) 0%, transparent 34%);
-}
-
-.phone--light .phone__soon span {
-  color: rgba(24, 20, 14, 0.66);
-}
-
-.phone--light .phone__soon img {
-  box-shadow: 0 14px 26px -10px rgba(60, 40, 10, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.12);
-}
-
 .game-card__body {
   position: relative;
   z-index: 2;
@@ -2250,10 +2203,6 @@ ol {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.6rem;
-  }
-
-  .phone__soon span {
-    font-size: 0.42rem;
   }
 }
 

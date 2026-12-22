@@ -3,52 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spellbrew — a match-3 of the old workshop</title>
-<meta name="description" content="Spellbrew is a native match-3 puzzle game for iPhone and iPad. Six enchanted ingredients, an old alchemist's workshop, and one brew at a time.">
-<meta property="og:title" content="Spellbrew">
-<meta property="og:description" content="Six enchanted ingredients, an old alchemist's workshop, and one brew at a time.">
-<meta property="og:image" content="assets/board.jpg">
-<meta property="og:type" content="website">
+<title>Spellbrew — A Match-3 of the Old Workshop</title>
+<meta name="description" content="Spellbrew is a calm match-3 puzzle game for iPhone and iPad: six enchanted ingredients on an 8 × 8 board, ninety levels across nine chapters, and no ads, lives or timers.">
+<meta name="theme-color" content="#24160D">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/spellbrew/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spellbrew">
+<meta property="og:title" content="Spellbrew — A Match-3 of the Old Workshop">
+<meta property="og:description" content="Six enchanted ingredients, one old workshop. Ninety levels across nine chapters, the first thirty free, with no ads, no lives and no timers.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/spellbrew/">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/spellbrew/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spellbrew — A Match-3 of the Old Workshop">
+<meta name="twitter:description" content="Six enchanted ingredients, one old workshop. A calm, ad-free match-3 for iPhone and iPad, coming soon to the App Store.">
 <style>
+  /* ============================================================
+     Tokens — candlelight on old apothecary wood, taken from the
+     game's own workshop art, parchment cards and brass trim.
+     ============================================================ */
   :root {
-    --ink: #0f0b09;
-    --deep-wood: #24160d;
-    --warm-wood: #4d2e1a;
-    --brass: #c79a4a;
-    --bright-brass: #f2d184;
-    --ember: #ed823d;
-    --parchment: #e8d6b3;
-    --parchment-ink: #3d2b19;
+    color-scheme: dark;
+
+    --bg-top: #24160D;
+    --bg-mid: #1A100A;
+    --bg-bottom: #0E0906;
+
+    --parchment: #F2E2C2;
+    --parchment-hi: #FAF0DA;
+    --ink: #2B1B10;
+    --ink-soft: #4A3520;
+
+    --gold: #E9B45C;
+    --gold-hi: #F7D999;
+    --gold-lo: #B8802F;
+    --herb: #7FA65A;
+    --herb-hi: #A8C987;
+
+    --body-ink: rgba(242, 226, 194, 0.88);
+    --muted: #C9AE85;
+    --muted-dim: rgba(201, 174, 133, 0.80);
+
+    --line: #5A3A20;
+    --card: #2E1C11;
+    --rule: rgba(233, 180, 92, 0.17);
+    --rule-strong: rgba(233, 180, 92, 0.34);
+
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
   }
 
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--bg-bottom); scroll-behavior: smooth; }
 
   body {
     margin: 0;
-    background: var(--ink);
-    color: var(--parchment);
-    font: 17px/1.65 var(--sans);
+    overflow-x: hidden;
+    color: var(--body-ink);
+    font: 400 1.0625rem/1.72 var(--sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  a { color: var(--bright-brass); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  /* The room: deep wood one way, a candle glow from above, a herb-green
+     whisper off the chalkboard wall, and a vignette at the foot. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(95% 58% at 50% -10%, rgba(233, 180, 92, 0.11), transparent 62%),
+      radial-gradient(70% 46% at 96% 10%, rgba(127, 166, 90, 0.08), transparent 66%),
+      radial-gradient(120% 85% at 50% 108%, rgba(6, 4, 2, 0.62), transparent 62%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+  }
 
+  ::selection { background: rgba(233, 180, 92, 0.32); color: var(--parchment-hi); }
+
+  a { color: var(--gold-hi); text-decoration: none; }
+  a:hover { color: var(--gold); }
+
+  p a, li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(233, 180, 92, 0.45);
+  }
+  p a:hover, li a:hover { text-decoration-color: var(--gold); }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--parchment);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
+  }
+  .skip:focus { left: 0; top: 0; }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ============================================================
+     Masthead
+     ============================================================ */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(14, 9, 6, 0.74);
+    border-bottom: 1px solid rgba(90, 58, 32, 0.85);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.32rem;
+    letter-spacing: 0.004em;
+    color: var(--parchment);
+  }
+  .brand:hover { color: var(--parchment-hi); }
+
+  /* A brass ring with an ember at its centre. */
+  .brand-mark {
+    width: 11px;
+    height: 11px;
+    flex: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #FBE7B4 0%, var(--gold) 46%, #9E6426 100%);
+    box-shadow:
+      0 0 0 1px rgba(247, 217, 153, 0.55),
+      0 0 0 2.5px rgba(90, 58, 32, 0.85),
+      0 0 11px rgba(233, 180, 92, 0.45);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(242, 226, 194, 0.78);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--parchment-hi); border-bottom-color: rgba(233, 180, 92, 0.6); }
+
+  .topnav .store-link,
+  .topnav .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.05rem;
+    border: 1px solid rgba(233, 180, 92, 0.5);
+    border-radius: 999px;
+    color: var(--parchment);
+    letter-spacing: 0.04em;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .topnav .store-link:hover {
+    background: rgba(233, 180, 92, 0.12);
+    border-color: rgba(247, 217, 153, 0.85);
+    color: var(--parchment-hi);
+  }
+
+  .topnav .status-pill {
+    cursor: default;
+    background: rgba(233, 180, 92, 0.08);
+    border-color: rgba(233, 180, 92, 0.38);
+    color: var(--parchment);
+  }
+  .topnav .status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--herb);
+    box-shadow: 0 0 9px rgba(127, 166, 90, 0.95);
+  }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
   .hero {
     position: relative;
-    min-height: 82vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 4rem 1.5rem 3rem;
-    background: url("assets/workshop.jpg") center 22% / cover no-repeat;
     isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.75rem, 6.5vw, 5.5rem) 0 clamp(3rem, 7vw, 6rem);
+  }
+
+  /* The bare workshop art: chalk circle, hung herbs, candle in a mortar. */
+  .hero-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url("assets/workshop.jpg") 50% 58% / cover no-repeat;
+    opacity: 0.66;
+    -webkit-mask-image: linear-gradient(100deg, transparent 6%, rgba(0, 0, 0, 0.45) 42%, #000 78%);
+    mask-image: linear-gradient(100deg, transparent 6%, rgba(0, 0, 0, 0.45) 42%, #000 78%);
   }
 
   .hero::before {
@@ -57,246 +269,890 @@
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(120% 90% at 50% 45%, rgba(15, 11, 9, 0.35) 0%, rgba(15, 11, 9, 0.86) 62%, var(--ink) 100%);
+      radial-gradient(70% 62% at 16% 24%, rgba(36, 22, 13, 0.88), transparent 70%),
+      radial-gradient(46% 52% at 82% 38%, rgba(233, 180, 92, 0.10), transparent 70%),
+      linear-gradient(90deg, rgba(36, 22, 13, 0.97) 0%, rgba(36, 22, 13, 0.88) 34%, rgba(24, 15, 9, 0.34) 62%, rgba(20, 12, 8, 0.66) 100%),
+      linear-gradient(180deg, rgba(36, 22, 13, 0.5) 0%, rgba(24, 15, 9, 0.1) 34%, rgba(14, 9, 6, 0.74) 80%, var(--bg-bottom) 100%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--pad);
   }
 
   .eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.36em;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.15rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.30em;
     text-transform: uppercase;
-    color: var(--brass);
-    margin: 0 0 1rem;
+    color: var(--gold);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(233, 180, 92, 0.15), var(--gold));
   }
 
-  .mark {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(3rem, 11vw, 6.5rem);
-    line-height: 0.95;
+  h1 {
     margin: 0;
-    color: var(--bright-brass);
-    text-shadow: 0 2px 0 rgba(61, 43, 25, 0.55), 0 18px 60px rgba(0, 0, 0, 0.65);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(3.2rem, 6.8vw, 5.6rem);
+    line-height: 0.94;
+    letter-spacing: -0.022em;
+    color: var(--parchment-hi);
+    text-shadow: 0 1px 0 rgba(43, 27, 16, 0.4), 0 0 46px rgba(233, 180, 92, 0.16), 0 22px 60px rgba(0, 0, 0, 0.5);
   }
 
-  .tagline {
-    max-width: 32rem;
-    margin: 1.4rem auto 0;
-    color: rgba(232, 214, 179, 0.82);
-    font-size: 1.05rem;
+  .hero-line {
+    margin: 1.1rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.22rem, 2.1vw, 1.62rem);
+    line-height: 1.35;
+    color: #EFD9B0;
+    max-width: 26rem;
   }
 
-  .status {
+  .hero-lede {
+    margin: 1.15rem 0 0;
+    max-width: 30rem;
+    color: rgba(242, 226, 194, 0.86);
+    font-size: 1.0125rem;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* Brushed candle-gold button: bevel on top, shadow beneath, no bounce. */
+  .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.55rem;
-    margin-top: 2.2rem;
-    padding: 0.5rem 1.1rem;
-    border: 1px solid rgba(199, 154, 74, 0.45);
-    border-radius: 999px;
-    background: rgba(15, 11, 9, 0.55);
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(232, 214, 179, 0.85);
+    padding: 0.92rem 1.55rem;
+    border-radius: 11px;
+    border: 1px solid rgba(43, 27, 16, 0.62);
+    background: linear-gradient(180deg, #FAE8BA 0%, var(--gold-hi) 22%, var(--gold) 62%, #C68D39 100%);
+    color: #2A190C;
+    font-size: 0.97rem;
+    font-weight: 600;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    text-align: center;
+    max-width: 100%;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(74, 44, 12, 0.35),
+      0 2px 3px rgba(0, 0, 0, 0.4),
+      0 14px 28px -12px rgba(0, 0, 0, 0.75);
+    transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
   }
+  a.btn:hover {
+    color: #2A190C;
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(74, 44, 12, 0.35),
+      0 3px 4px rgba(0, 0, 0, 0.4),
+      0 18px 34px -12px rgba(0, 0, 0, 0.78);
+  }
+  a.btn:active { transform: translateY(0); filter: brightness(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 
-  .status::before {
+  .btn--soon { cursor: default; }
+  .btn--soon::before {
     content: "";
     width: 7px;
     height: 7px;
+    flex: none;
     border-radius: 50%;
-    background: var(--ember);
-    box-shadow: 0 0 12px rgba(237, 130, 61, 0.9);
+    background: #33511F;
+    box-shadow: 0 0 0 2px rgba(51, 81, 31, 0.22);
   }
 
-  section { padding: 5rem 1.5rem; }
-  .wrap { max-width: 68rem; margin: 0 auto; }
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: rgba(242, 226, 194, 0.84);
+    border-bottom: 1px solid rgba(233, 180, 92, 0.4);
+    padding-bottom: 3px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .quiet-link:hover { color: var(--parchment-hi); border-bottom-color: var(--gold); }
+
+  .fine {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--muted-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-fine { margin-top: 1rem; }
+
+  /* ---- The device: a portrait phone bezel around a real capture ---- */
+  .device {
+    margin: 0;
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 21.5rem;
+  }
+
+  .device-body {
+    position: relative;
+    padding: clamp(7px, 0.72vw, 10px);
+    border-radius: clamp(34px, 3.4vw, 44px);
+    background: linear-gradient(152deg, #6E4B2A 0%, #3B2414 17%, #190F09 56%, #2E1C11 86%, #5A3A20 100%);
+    transform: rotate(-1.25deg);
+    box-shadow:
+      0 0 0 1px rgba(247, 217, 153, 0.28),
+      0 0 0 2px rgba(8, 5, 3, 0.7),
+      inset 0 0 0 1px rgba(10, 6, 3, 0.9),
+      0 28px 50px -18px rgba(0, 0, 0, 0.78),
+      0 60px 120px -40px rgba(0, 0, 0, 0.85);
+  }
+
+  .device-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(116deg, rgba(255, 240, 214, 0.13) 0%, rgba(255, 240, 214, 0.03) 24%, transparent 46%);
+  }
+
+  .device-screen {
+    overflow: hidden;
+    border-radius: clamp(27px, 2.7vw, 35px);
+    background: #0C1512;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.78);
+  }
+
+  .device-screen img { display: block; width: 100%; height: auto; }
+
+  /* ============================================================
+     Section frame
+     ============================================================ */
+  main > section + section { border-top: 1px solid var(--line); }
+
+  .band { padding: clamp(3.5rem, 7.5vw, 6.5rem) 0; scroll-margin-top: 5rem; }
+
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .section-head h2 { margin: 0; max-width: 17ch; }
 
   h2 {
     font-family: var(--serif);
-    font-size: clamp(1.7rem, 4vw, 2.4rem);
-    line-height: 1.15;
-    margin: 0 0 0.75rem;
-    color: var(--parchment);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: var(--parchment-hi);
   }
 
-  .lede { max-width: 40rem; color: rgba(232, 214, 179, 0.72); margin: 0 0 2.75rem; }
+  .lede {
+    margin: 0;
+    max-width: 33rem;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.75;
+    color: var(--body-ink);
+  }
 
-  .shots {
+  .section-head--split {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .section-head--split h2 { max-width: 15ch; }
+
+  /* ============================================================
+     Spec band
+     ============================================================ */
+  .spec { padding: 0; }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+    margin: 0 auto;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+    max-width: var(--shell);
+  }
+
+  .spec-item { padding: 0 1.5rem; }
+  .spec-item:first-child { padding-left: 0; }
+  .spec-item + .spec-item { border-left: 1px solid var(--line); }
+
+  .spec-item dt {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .spec-item dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--parchment);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .spec-sub {
+    display: block;
+    margin-top: 0.32rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  /* ============================================================
+     The plate — real captures in mats
+     ============================================================ */
+  .plate {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 3.75rem) clamp(1.25rem, 3vw, 2.5rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
     align-items: start;
   }
 
-  .shots figure { margin: 0; }
-  .shots img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 20px;
-    border: 1px solid rgba(199, 154, 74, 0.32);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-  }
-  .shots figcaption {
-    margin-top: 0.7rem;
-    font-size: 0.82rem;
-    color: rgba(232, 214, 179, 0.5);
-    text-align: center;
+  .plate-item { margin: 0; width: 100%; max-width: 21.5rem; justify-self: center; }
+  .plate-item--lead { grid-column: 1 / -1; max-width: 37rem; }
+
+  .plate-mat {
+    padding: clamp(6px, 0.6vw, 9px);
+    border-radius: 26px;
+    border: 1px solid rgba(233, 180, 92, 0.24);
+    background: linear-gradient(180deg, rgba(242, 226, 194, 0.07), rgba(242, 226, 194, 0.03));
+    box-shadow: 0 34px 60px -34px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(242, 226, 194, 0.08);
   }
 
-  .wide { margin-top: 3rem; }
-  .wide img {
+  .plate-mat img {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
-    border-radius: 20px;
-    border: 1px solid rgba(199, 154, 74, 0.32);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    border-radius: 18px;
+    background: #120B07;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
   }
 
-  .features {
+  .plate-item--lead .plate-mat { border-radius: 18px; }
+  .plate-item--lead .plate-mat img { border-radius: 10px; }
+
+  .plate-item figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+    max-width: 46ch;
+    font-size: 0.855rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .plate-no {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     How a level goes
+     ============================================================ */
+  .steps {
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: 3rem;
-  }
-
-  .card {
-    background: linear-gradient(160deg, #1c120c, #140d09);
-    border: 1px solid rgba(199, 154, 74, 0.22);
-    border-radius: 18px;
-    padding: 1.5rem 1.4rem;
-  }
-
-  .card h3 {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    margin: 0 0 0.45rem;
-    color: var(--bright-brass);
-  }
-
-  .card p { margin: 0; font-size: 0.94rem; color: rgba(232, 214, 179, 0.7); }
-
-  .ingredients {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 2.5rem;
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
     padding: 0;
-    list-style: none;
   }
 
-  .ingredients li {
+  .step {
+    border-top: 1px solid var(--line);
+    padding-top: 1.1rem;
+  }
+
+  .step-no {
+    display: block;
     font-family: var(--serif);
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+  }
+
+  .step h3 {
+    margin: 0.7rem 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.24rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--parchment);
+  }
+
+  .step p {
+    margin: 0;
     font-size: 0.95rem;
-    padding: 0.45rem 0.95rem;
-    border-radius: 999px;
-    border: 1px solid rgba(199, 154, 74, 0.3);
-    color: rgba(232, 214, 179, 0.82);
-    background: rgba(36, 22, 13, 0.6);
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 32ch;
   }
 
-  footer {
-    border-top: 1px solid rgba(199, 154, 74, 0.18);
-    padding: 2.5rem 1.5rem 4rem;
+  /* ============================================================
+     In detail — a ledger of six cells
+     ============================================================ */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ledger > div {
+    padding: 1.9rem 0 2.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .ledger h3 {
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.14rem;
+    line-height: 1.3;
+    letter-spacing: -0.004em;
+    color: var(--parchment);
+  }
+
+  .ledger p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 42ch;
+  }
+
+  /* ============================================================
+     Closing — the parchment ticket
+     ============================================================ */
+  .closing { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); border-top: 0; }
+
+  .ticket {
+    position: relative;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(2.1rem, 5vw, 3.4rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: 22px;
     text-align: center;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(255, 250, 236, 0.65), transparent 58%),
+      radial-gradient(90% 110% at 100% 108%, rgba(120, 86, 46, 0.16), transparent 62%),
+      linear-gradient(168deg, #F8EDD3 0%, #F0E0BE 52%, #E4CFA6 100%);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 0 0 1px rgba(90, 58, 32, 0.9),
+      0 2px 8px rgba(0, 0, 0, 0.35),
+      0 34px 64px -30px rgba(0, 0, 0, 0.9);
+  }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 15px;
+    border: 1px solid rgba(120, 86, 46, 0.26);
+    pointer-events: none;
+  }
+
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.45;
+    background-image: repeating-linear-gradient(90deg, rgba(120, 86, 46, 0.028) 0 1px, transparent 1px 9px);
+  }
+
+  .ticket > * { position: relative; z-index: 1; }
+
+  .ticket .icon {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1.5rem;
+    border-radius: 18px;
+    box-shadow: 0 10px 22px -8px rgba(43, 27, 16, 0.6), 0 0 0 1px rgba(120, 86, 46, 0.35);
+  }
+
+  .ticket .eyebrow { justify-content: center; color: #7A5614; }
+  .ticket .eyebrow::before { background: linear-gradient(90deg, rgba(122, 86, 20, 0.1), #8A6A18); }
+
+  .ticket h2 {
+    margin: 0 auto;
+    color: var(--ink);
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  }
+
+  .ticket p {
+    margin: 1rem auto 0;
+    max-width: 31rem;
+    font-size: 0.99rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+
+  .ticket .btn { margin-top: 1.75rem; }
+
+  .ticket .fine {
+    margin-top: 1.1rem;
+    color: #6B543A;
+  }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .foot {
+    border-top: 1px solid var(--line);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
     font-size: 0.86rem;
-    color: rgba(232, 214, 179, 0.5);
   }
 
-  footer .links {
+  .foot-inner {
     display: flex;
-    gap: 1.5rem;
-    justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: 1.25rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
   }
 
-  @media (max-width: 780px) {
-    .shots { grid-template-columns: 1fr; }
-    .shots figure:nth-child(2) { order: -1; }
-    .features { grid-template-columns: 1fr; }
-    section { padding: 3.5rem 1.25rem; }
+  .foot-brand { max-width: 25rem; }
+  .foot-brand .brand { font-size: 1.15rem; }
+  .foot-brand .fine { margin-top: 0.7rem; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.4rem; }
+
+  .foot-nav a {
+    color: rgba(242, 226, 194, 0.8);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--parchment-hi); border-bottom-color: rgba(233, 180, 92, 0.55); }
+
+  .foot-nav .foot-soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--muted-dim);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .foot-nav .foot-soon::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--herb);
+  }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero-inner { grid-template-columns: 1fr; gap: clamp(2.25rem, 6vw, 3.25rem); max-width: 44rem; }
+    .hero-copy { max-width: 34rem; }
+    .device { max-width: 21rem; }
+    .device-body { transform: rotate(-0.8deg); }
+    .hero-ground {
+      background-position: 50% 66%;
+      opacity: 0.56;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 70%);
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 70%);
+    }
+    .hero::before {
+      background:
+        linear-gradient(180deg, rgba(36, 22, 13, 0.95) 0%, rgba(32, 20, 12, 0.86) 44%, rgba(22, 14, 9, 0.56) 72%, rgba(14, 9, 6, 0.82) 100%);
+    }
+    .section-head--split { grid-template-columns: 1fr; gap: 1.1rem; align-items: start; }
+    .section-head--split h2 { max-width: 20ch; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .foot-inner { gap: 1.75rem 2rem; }
+  }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 1.1rem 0 1.4rem; border-top: 1px solid var(--rule); }
+    .step:first-child { border-top-color: var(--line); }
+    .step p { max-width: 46ch; }
+    .plate { grid-template-columns: 1fr; gap: 2.5rem; }
+    .plate-item--lead { grid-column: auto; }
+    .plate-item { max-width: 24rem; }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 1rem; }
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .topnav { gap: 0.9rem; }
+    .topnav a { font-size: 0.78rem; letter-spacing: 0.05em; }
+    .topnav .store-link,
+    .topnav .status-pill { padding: 0.42rem 0.85rem; }
+    .band { scroll-margin-top: 6.25rem; }
+
+    .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 1.1rem; padding-bottom: 0.6rem; row-gap: 0.2rem; }
+    .spec-item { padding: 0.75rem 0; }
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item + .spec-item { border-left: 0; }
+    .spec-item:nth-child(even) { border-left: 1px solid var(--line); padding-left: 1.1rem; }
+    .spec-item:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .spec-item dd { font-size: 1.45rem; }
+
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div { padding: 1.5rem 0 1.7rem; }
+    .ledger p { max-width: 46ch; }
+
+    .plate-item figcaption { font-size: 0.82rem; }
+
+    .ticket { border-radius: 18px; }
+    .ticket::before { inset: 7px; border-radius: 12px; }
+
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .topnav { gap: 0.7rem; }
+    .topnav a { font-size: 0.74rem; }
+    .brand { font-size: 1.18rem; }
+    .eyebrow { letter-spacing: 0.22em; font-size: 0.64rem; }
+    .hero-actions { gap: 0.75rem 1rem; }
+    .btn { padding: 0.85rem 1.25rem; font-size: 0.93rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    a.btn:hover { transform: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <p class="eyebrow">The Old Workshop</p>
-  <h1 class="mark">Spellbrew</h1>
-  <p class="tagline">Six enchanted ingredients, a workbench of brass and walnut, and one brew at a time. A match-3 puzzle made for iPhone and iPad.</p>
-  <p class="status">Coming to the App Store</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Spellbrew
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#plates">Screens</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <!-- At launch, swap the status pill for the store link below.
+      <a class="store-link" href="https://apps.apple.com/app/id6846308751">App Store</a>
+      -->
+      <span class="status-pill">Coming soon</span>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main id="main">
 
-  <section>
-    <div class="wrap">
-      <h2>The board is the game</h2>
-      <p class="lede">Every ingredient is a hand-painted object on a carved board. Swap two neighbours; if the workshop approves, the brew takes, the pieces cascade, and something new bubbles up from the bench.</p>
-
-      <div class="shots">
-        <figure>
-          <img src="assets/title.jpg" alt="The title screen: a brass-framed medallion over an alchemist's workbench" loading="lazy">
-          <figcaption>The workshop</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/board.jpg" alt="A full 8 by 8 board of six painted ingredients on a walnut and brass frame" loading="lazy">
-          <figcaption>Eight by eight, six families</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/result.jpg" alt="The result card: a pressed-paper panel with brass stars and a brew rating" loading="lazy">
-          <figcaption>The brew, rated</figcaption>
-        </figure>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-ground" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">A match-3 of the old workshop</p>
+        <h1 id="page-title">Spellbrew</h1>
+        <p class="hero-line">Six enchanted ingredients, one old workshop.</p>
+        <p class="hero-lede">An old alchemist's workshop, an 8 &times; 8 board of painted ingredients, and
+        one recipe to gather before the moves run out. Swap two neighbours, let the cascade answer, and
+        brew your way through ninety levels across nine chapters.</p>
+        <div class="hero-actions">
+          <!-- At launch, swap the coming soon button for the App Store link.
+          <a class="btn" href="https://apps.apple.com/app/id6846308751">Get Spellbrew on the App Store</a>
+          -->
+          <span class="btn btn--soon">Coming soon to the App Store</span>
+          <a class="quiet-link" href="#how">See how a level goes</a>
+        </div>
+        <p class="fine hero-fine">First 30 levels free &middot; $2.99 opens the other 60 &middot; iPhone and iPad &middot; no ads, no subscriptions</p>
       </div>
 
-      <div class="wide">
-        <img src="assets/ipad.jpg" alt="Spellbrew on iPad, the board centred in a candle-lit workshop" loading="lazy">
+      <figure class="device">
+        <div class="device-body">
+          <div class="device-screen">
+            <img src="assets/board.jpg" width="760" height="1652" fetchpriority="high" decoding="async"
+                 alt="Spellbrew on iPhone: Level 1, A First Brew, with the Brew Objective to collect 18 Emberroot at 0/18 and 22 moves above an 8 by 8 walnut-and-brass board of six painted ingredients — sunpetal, mooncap, thornleaf, starcrystal, frostberry and emberroot — and a Chapter One, The Old Workshop footer with three empty Brew Rating stars.">
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="sr-only">The game at a glance</h2>
+    <dl class="spec-list shell">
+      <div class="spec-item">
+        <dt>Campaign</dt>
+        <dd>90<span class="spec-sub">levels in nine chapters</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Free levels</dt>
+        <dd>30<span class="spec-sub">the first three chapters</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Ingredients</dt>
+        <dd>6<span class="spec-sub">on an 8 &times; 8 board</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Full campaign</dt>
+        <dd>$2.99<span class="spec-sub">one purchase opens the other 60</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="plates" aria-labelledby="plates-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The plate</p>
+          <h2 id="plates-title">The bench, plate by plate</h2>
+        </div>
+        <p class="lede">Real captures from the game: the way in, the board on iPad and iPhone, and the
+        card that closes a brew. No mock-ups, no renders standing in for the app.</p>
+      </div>
+
+      <div class="plate">
+        <figure class="plate-item plate-item--lead">
+          <div class="plate-mat">
+            <img src="assets/ipad.jpg" width="1100" height="1583" loading="lazy" decoding="async"
+                 alt="Spellbrew on iPad: Level 1, A First Brew, with the Collect Emberroot objective at 0/18 and 22 moves above the 8 by 8 board of six painted ingredients, the board centred between shelves of glass bottles, books and hanging herbs with a candle in a glass chimney on the left, and the Chapter One, The Old Workshop footer below.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">01</span>
+            The whole bench on iPad: the first level with the workshop shelves, bottles and hung herbs around the board.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/title.jpg" width="760" height="1645" loading="lazy" decoding="async"
+                 alt="The Spellbrew title screen: bundles of dried herbs hang from a dark beam above a brass-rimmed medallion holding a glowing emberroot, the gold Spellbrew wordmark and The Old Workshop subtitle, a rounded Begin Brewing button, the line Level 1 · 22 moves · Gather 18 Emberroot, and a Settings button, with a candle burning in a brass mortar on the bench below.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">02</span>
+            The way in: hung herbs, a candle in a brass mortar and Begin Brewing, with the first level and its recipe already named below it.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/result.jpg" width="760" height="1652" loading="lazy" decoding="async"
+                 alt="The result card over the board: a parchment panel headed Potion Brewed, naming the level A First Brew, with two gold stars and one empty star, Emberroot 18 / 18, six moves to spare, a Brew Again button and a Back to the Workshop link; behind it the objective bar reads 18/18 and the moves left are 6.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">03</span>
+            The end of a brew: two stars earned with six moves to spare, and a plain way back to the workshop.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section style="background: linear-gradient(180deg, #140d09, #0f0b09);">
-    <div class="wrap">
-      <h2>Made to be handled</h2>
-      <p class="lede">Built natively for Apple platforms: SpriteKit for the board, SwiftUI for everything around it, real haptics, and an offline-first design with no ads, no accounts and no tracking.</p>
-
-      <div class="features">
-        <div class="card">
-          <h3>Six ingredients</h3>
-          <p>Emberroot, Mooncap, Sunpetal, Frostberry, Thornleaf and Starcrystal, each painted at full resolution and tuned to stay legible at the size of a fingertip.</p>
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The loop</p>
+          <h2 id="how-title">How a level goes</h2>
         </div>
-        <div class="card">
-          <h3>Tactile by default</h3>
-          <p>Brass inlay, lit sockets, a small shake when a swap is refused. Haptics mark the moments that matter rather than firing on everything.</p>
-        </div>
-        <div class="card">
-          <h3>Yours, offline</h3>
-          <p>No sign-in, no advertising, no subscription, no coins. The first 30 levels are free and one purchase opens the other 60. Everything runs on your device: no network requests while you play.</p>
-        </div>
+        <p class="lede">One board, one recipe, one move budget. Everything you need is on the screen:
+        what to gather, how many moves are left, and three stars to aim for.</p>
       </div>
 
-      <ul class="ingredients">
-        <li>Emberroot</li>
-        <li>Mooncap</li>
-        <li>Sunpetal</li>
-        <li>Frostberry</li>
-        <li>Thornleaf</li>
-        <li>Starcrystal</li>
-      </ul>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">I</span>
+          <h3>Read the recipe</h3>
+          <p>Every level names one ingredient to gather and a budget of moves to gather it in. Level 1
+          asks for 18 Emberroot in 22 moves; the later chapters add enchanted dust, crystal clusters
+          and sealed jars to the board.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">II</span>
+          <h3>Swap two neighbours</h3>
+          <p>Tap two adjacent ingredients, or drag one onto its neighbour. A line of three or more
+          holds, the brew takes, the pieces fall and new ones rise from the bench. Four in a row, five
+          in a row, or a T or an L brews a special. A swap that makes no line wobbles back and costs
+          no move.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">III</span>
+          <h3>Fill the recipe</h3>
+          <p>Gather the whole recipe before the moves run out. Finish in par moves or fewer for three
+          stars; finish however you can and the game still remembers your best. Leave the board idle
+          and a hint lights up a move, which Hints in Settings can turn off.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="detail" aria-labelledby="detail-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">In detail</p>
+          <h2 id="detail-title">What is in the workshop</h2>
+        </div>
+        <p class="lede">Six painted ingredients, three specials, three obstacles and ninety measured
+        levels, with a settings sheet for music, sound, haptics, hints and Reduce Motion.</p>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>Six ingredients, painted as objects</h3>
+          <p>Emberroot, Mooncap, Sunpetal, Frostberry, Thornleaf and Starcrystal sit on an 8 &times; 8
+          walnut-and-brass board. Each is a painted thing rather than a flat icon, and every level
+          opens on its own set board, so a retry plays the same board again.</p>
+        </div>
+        <div>
+          <h3>Three specials to brew</h3>
+          <p>Four in a row brews a Catalyst, which clears a whole row or column. Five in a row brews a
+          Prism, which clears every piece of one ingredient. A T or an L brews a Cauldron Burst, which
+          clears the square around it.</p>
+        </div>
+        <div>
+          <h3>Three obstacles, six states</h3>
+          <p>Enchanted Dust, Crystal Clusters and Sealed Jars complicate the board. Nothing cleared on
+          a dust cell counts until a match clears the dust itself; crystals and jars fill their cell,
+          so nothing falls through or swaps in, and they break by matching beside them.</p>
+        </div>
+        <div>
+          <h3>Three stars against par</h3>
+          <p>Every level is measured against par. Win in par moves or fewer for three stars; win
+          however you can and the game still keeps your best, with stars that only rise and best moves
+          that only fall. A win is written to disk the moment it is decided, so closing the app
+          mid-cascade cannot cost it.</p>
+        </div>
+        <div>
+          <h3>Nine chapters, ninety levels</h3>
+          <p>The Old Workshop, The Greenhouse and The Crystal Cellar are free: thirty levels, complete
+          on their own. One $2.99 purchase opens the other sixty in The Still Room, The Lapidary, The
+          Kiln, The Long Attic, The Observatory and The Astral Study.</p>
+        </div>
+        <div>
+          <h3>Quiet by design</h3>
+          <p>No ads, no lives, no timers, no coins, no subscription, no account and no tracking. The
+          game plays offline and keeps your stars and best moves on your own device; the only thing
+          that talks to Apple is the purchase itself, which restores on any device signed in to the
+          same Apple Account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="shell">
+      <div class="ticket">
+        <img class="icon" src="assets/apple-touch-icon.png" width="180" height="180" loading="lazy" decoding="async"
+             alt="The Spellbrew app icon: an emberroot glowing inside a brass ring on a dark brown tile.">
+        <p class="eyebrow">iPhone and iPad</p>
+        <h2 id="closing-title">Pull up a stool at the bench.</h2>
+        <p>Spellbrew is on its way to the App Store: ninety levels across nine chapters, the first
+        thirty free, and nothing to interrupt a level. No ads, no lives, no timers.</p>
+        <!-- At launch, swap the coming soon button for the App Store link.
+        <a class="btn" href="https://apps.apple.com/app/id6846308751">Get Spellbrew on the App Store</a>
+        -->
+        <span class="btn btn--soon">Coming soon to the App Store</span>
+        <p class="fine">$2.99 opens the full campaign &middot; iOS 17+ &middot; 4+ &middot; portrait &middot; iPhone and iPad</p>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <div class="links">
-    <a href="support.html">Support</a>
-    <a href="privacy.html">Privacy Policy</a>
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Spellbrew
+      </a>
+      <p class="fine">A calm match-3 puzzle game in an old alchemist's workshop, for iPhone and iPad.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <!-- At launch, replace this with <a href="https://apps.apple.com/app/id6846308751">App Store</a> -->
+        <span class="foot-soon">Coming soon</span>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
   </div>
-  <p>&copy; 2026 Benjamin Mogensen. Spellbrew is coming to the App Store.</p>
 </footer>
 
 <!-- rgs:return:start -->

@@ -46,10 +46,12 @@ def load_manifest():
 
 def mirror_game(game, sites_dir, base_url):
     slug, source = game['slug'], game['source']
-    src = os.path.join(WORKSPACE, source)
+    # `source` is the legacy GitHub repo name (also the URL prefix rewritten below);
+    # `source_dir` optionally names a differently-named local checkout.
+    src = os.path.join(WORKSPACE, game.get('source_dir', source))
     dst = os.path.join(ROOT, sites_dir, slug)
     if not os.path.isdir(src):
-        raise SystemExit('missing sibling repo: %s (expected at %s)' % (source, src))
+        raise SystemExit('missing sibling repo: %s (expected at %s)' % (game.get('source_dir', source), src))
 
     if os.path.isdir(dst):
         shutil.rmtree(dst)

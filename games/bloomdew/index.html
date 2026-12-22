@@ -3,165 +3,1267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bloomdew — Send the bees around the loop</title>
-<meta name="description" content="A calm one-tap flower puzzle for iPhone. Send bees around the loop and every matching petal they pass blooms in their colour. The whole first garden — 50 levels — free, one US$1.99 unlock, works offline.">
+<title>Bloomdew — A calm flower puzzle for iPhone</title>
+<meta name="description" content="A calm one-tap flower puzzle for iPhone. Send the bees around the loop and every matching petal blooms in their colour. Five gardens, 250 levels; the first garden is free. No ads.">
 <!-- When the App Store listing is live, add (replacing YOUR_APP_STORE_ID):
      <meta name="apple-itunes-app" content="app-id=YOUR_APP_STORE_ID"> -->
-<link rel="icon" href="assets/icon.png" type="image/png">
+<meta name="theme-color" content="#FBF3E1">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://benjamin-mogensen.github.io/RyderGameStudio/games/bloomdew/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloomdew">
+<meta property="og:title" content="Bloomdew — A calm flower puzzle for iPhone">
+<meta property="og:description" content="Send the bees around the loop and bloom every petal. Five gardens and 250 levels for iPhone, with a free first garden and a free Daily Bloom — no ads, no lives, no timers.">
+<meta property="og:url" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/bloomdew/">
+<meta property="og:image" content="https://benjamin-mogensen.github.io/RyderGameStudio/games/bloomdew/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bloomdew — A calm flower puzzle for iPhone">
+<meta name="twitter:description" content="Send the bees around the loop and bloom every petal. 250 levels across five gardens; the first garden and a Daily Bloom are free. No ads.">
 <style>
+  /* ============================================================
+     Tokens — the game's own palette (Daisy Meadow, ART_STYLE.md §2.2)
+     ============================================================ */
   :root {
-    color-scheme: light dark;
-    --bg: #FBF3E1;
-    --surface: #FFF9EC;
+    color-scheme: light;
+
+    --bg-top: #FBF3E1;
+    --bg-mid: #F6E7C8;
+    --bg-bottom: #F0D9A8;
+    --highlight: #FFFCF4;
+
     --ink: #3B2E4A;
+    --ink-deep: #2A2039;
+    --ink-soft: #4C3E5F;
     --muted: #675977;
-    --accent: #FFB52E;
-    --leaf: #4E9B47;
-    --line: #E5D2A8;
+
+    --amber: #C97A12;
+    --amber-deep: #8A4F08;
+    --honey: #F3C568;
+    --honey-hi: #FFE19A;
+
+    --leaf: #4E8A4C;
+    --leaf-deep: #396B38;
+
+    --night-top: #372A52;
+    --night-mid: #261D3B;
+    --night-bottom: #1B142C;
+
+    --line: #DCC492;
+    --rule: rgba(220, 196, 146, 0.72);
+    --rule-strong: rgba(201, 122, 18, 0.42);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --shell: 80rem;
+    --pad: clamp(1.15rem, 4vw, 2.5rem);
+    --measure: 34rem;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #201930;
-      --surface: #2C2342;
-      --ink: #FBF3E1;
-      --muted: #C9BEDA;
-      --accent: #FFC65C;
-      --leaf: #8AD27D;
-      --line: #463A63;
-    }
-  }
-  * { box-sizing: border-box; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--bg-bottom); scroll-behavior: smooth; }
+
   body {
     margin: 0;
-    background: var(--bg);
+    overflow-x: hidden;
+    overflow-x: clip;
     color: var(--ink);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 400 1.0625rem/1.72 var(--sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
-  .hero { text-align: center; }
-  .icon { width: 104px; height: 104px; border-radius: 24px; display: block; margin: 0 auto 1.4rem; }
-  h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -0.01em; }
-  .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.6rem; }
-  .lede { font-size: 1.05rem; max-width: 34rem; margin: 0 auto 1.2rem; }
-  .badges { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.4rem 0 1.8rem; }
-  .badge {
-    font-size: .82rem; font-weight: 600; letter-spacing: .02em;
-    border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem;
-    color: var(--muted); background: var(--surface);
+
+  /* Sunlit paper: a cream ground, one warm light top-right, a leaf wash and a soft amber foot. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(95% 62% at 82% -6%, rgba(255, 213, 128, 0.52), transparent 62%),
+      radial-gradient(70% 52% at 4% 12%, rgba(255, 252, 244, 0.9), transparent 64%),
+      radial-gradient(85% 60% at 102% 62%, rgba(78, 138, 76, 0.11), transparent 66%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
   }
-  .store {
-    display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
-    background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none;
-    border: 1px solid var(--ink);
+
+  ::selection { background: rgba(201, 122, 18, 0.26); color: var(--ink-deep); }
+
+  a { color: var(--amber-deep); text-decoration: none; }
+  a:hover { color: var(--ink); }
+
+  p a, li a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(201, 122, 18, 0.5);
   }
-  .store-note { font-size: .88rem; color: var(--muted); margin-top: .8rem; }
-  .shots {
-    display: flex; justify-content: center; margin: 3rem 0 0;
+  p a:hover, li a:hover { text-decoration-color: var(--amber); }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
-  .shots img {
-    width: min(100%, 340px); height: auto; border-radius: 18px; display: block;
-    border: 1px solid var(--line); background: var(--surface);
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
-  section { margin-top: 3.5rem; }
-  h2 { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; margin: 0; padding: 0; list-style: none; }
-  @media (max-width: 640px) { .features { grid-template-columns: 1fr; } }
-  .features li { padding-left: 1.2rem; position: relative; }
-  .features li::before {
-    content: ""; position: absolute; left: 0; top: .52em; width: .5rem; height: .5rem;
-    border-radius: 50%; background: var(--accent); border: 1.5px solid var(--ink); box-sizing: border-box;
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--ink);
+    color: var(--highlight);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0 0 8px 0;
   }
-  .features strong { display: block; font-weight: 600; }
-  .features span { color: var(--muted); font-size: .95rem; }
-  .promise {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 18px; padding: 1.4rem 1.5rem;
+  .skip:focus { left: 0; top: 0; color: var(--highlight); }
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
   }
-  .promise p { margin: 0 0 .7rem; }
-  .promise p:last-child { margin-bottom: 0; }
-  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.2rem; }
-  a { color: inherit; text-underline-offset: .18em; }
-  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
-  .muted { color: var(--muted); }
+
+  /* ============================================================
+     Masthead
+     ============================================================ */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 243, 225, 0.84);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0.8rem var(--pad);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.34rem;
+    letter-spacing: 0.004em;
+    color: var(--ink);
+  }
+  .brand:hover { color: var(--ink-deep); }
+
+  /* A single honey cell: hexagon ring in amber, cream comb inside. */
+  .brand-mark {
+    position: relative;
+    width: 13px;
+    height: 15px;
+    flex: none;
+    background: linear-gradient(160deg, var(--honey-hi), var(--amber) 72%, var(--amber-deep));
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    filter: drop-shadow(0 1px 1px rgba(59, 46, 74, 0.28));
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: var(--highlight);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    opacity: 0.92;
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 0.84rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .topnav a:hover { color: var(--ink); border-bottom-color: var(--amber); }
+
+  /* Store pill: a status while the listing is pending; becomes an <a> on launch. */
+  .topnav .store-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.46rem 1rem 0.42rem;
+    border: 1px solid rgba(201, 122, 18, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 252, 244, 0.78);
+    color: var(--amber-deep);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 14px -10px rgba(138, 79, 8, 0.5);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .topnav .store-link::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 3px rgba(201, 122, 18, 0.18);
+  }
+  .topnav a.store-link:hover {
+    background: var(--highlight);
+    border-color: var(--amber);
+    color: var(--ink-deep);
+  }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.5rem, 5.5vw, 4.75rem) 0 clamp(3rem, 6vw, 5.25rem);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(58% 56% at 76% 44%, rgba(255, 213, 128, 0.6), transparent 66%),
+      radial-gradient(42% 46% at 6% 92%, rgba(78, 138, 76, 0.14), transparent 68%),
+      linear-gradient(180deg, rgba(255, 252, 244, 0.76) 0%, rgba(251, 243, 225, 0.14) 58%, rgba(240, 217, 168, 0.34) 100%);
+  }
+
+  /* A soft meadow rise across the foot of the hero. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -24%;
+    height: 46%;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background:
+      radial-gradient(58% 85% at 30% 0%, rgba(78, 138, 76, 0.17), transparent 70%),
+      linear-gradient(180deg, rgba(78, 138, 76, 0.14) 0%, rgba(240, 217, 168, 0.05) 70%, transparent 100%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.15rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, rgba(138, 79, 8, 0.08), var(--amber));
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(3.5rem, 7.2vw, 6rem);
+    line-height: 0.93;
+    letter-spacing: -0.024em;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 252, 244, 0.85);
+  }
+
+  .hero-line {
+    margin: 1.05rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.28rem, 2.2vw, 1.72rem);
+    line-height: 1.32;
+    color: var(--leaf-deep);
+    max-width: 26rem;
+  }
+
+  .hero-lede {
+    margin: 1.15rem 0 0;
+    max-width: 31rem;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* Honey button: warm top light, a pressed shade underneath, no bounce. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    max-width: 100%;
+    padding: 0.95rem 1.6rem;
+    border-radius: 12px;
+    border: 1px solid rgba(59, 46, 74, 0.5);
+    background: linear-gradient(180deg, #FFE7AE 0%, var(--honey) 24%, #E9A62E 64%, #D58D1C 100%);
+    color: var(--ink-deep);
+    font-size: 0.97rem;
+    font-weight: 700;
+    letter-spacing: 0.012em;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.62),
+      inset 0 -1px 0 rgba(110, 64, 8, 0.32),
+      0 2px 3px rgba(59, 46, 74, 0.18),
+      0 16px 30px -14px rgba(138, 79, 8, 0.55);
+    transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+  a.btn:hover {
+    color: var(--ink-deep);
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.66),
+      inset 0 -1px 0 rgba(110, 64, 8, 0.32),
+      0 3px 4px rgba(59, 46, 74, 0.18),
+      0 20px 36px -14px rgba(138, 79, 8, 0.6);
+  }
+  a.btn:active { transform: translateY(0); filter: brightness(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .btn--soon { cursor: default; }
+
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    border-bottom: 1px solid rgba(201, 122, 18, 0.55);
+    padding-bottom: 3px;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .quiet-link::after { content: "\2193"; font-size: 0.85em; color: var(--amber-deep); }
+  .quiet-link:hover { color: var(--amber-deep); border-bottom-color: var(--amber); }
+
+  .fine {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.62;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-fine { margin-top: 1.1rem; max-width: 33rem; }
+
+  /* ---- The device: a cream-and-brass CSS bezel around a real capture ---- */
+  .device {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    justify-self: center;
+    width: 100%;
+    max-width: 20.5rem;
+  }
+
+  .device-halo {
+    position: absolute;
+    z-index: -2;
+    top: 50%;
+    left: 50%;
+    width: 132%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255, 224, 150, 0.95) 0%, rgba(247, 205, 120, 0.5) 46%, rgba(247, 205, 120, 0.12) 68%, transparent 76%);
+  }
+  .device-halo::before,
+  .device-halo::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+  .device-halo::before { inset: 11%; border: 1px solid rgba(201, 122, 18, 0.3); }
+  .device-halo::after { inset: 2%; border: 1px dashed rgba(201, 122, 18, 0.24); }
+
+  .device-body {
+    position: relative;
+    padding: clamp(7px, 0.72vw, 10px);
+    border-radius: clamp(34px, 3.4vw, 46px);
+    background: linear-gradient(152deg, #FBF1D8 0%, #DCC08A 16%, #A68650 58%, #CDB078 88%, #F6E6C2 100%);
+    transform: rotate(-1.6deg);
+    box-shadow:
+      0 0 0 1px rgba(255, 252, 244, 0.65),
+      0 0 0 2px rgba(92, 68, 30, 0.35),
+      inset 0 0 0 1px rgba(64, 46, 20, 0.55),
+      0 26px 44px -18px rgba(92, 68, 30, 0.48),
+      0 60px 110px -42px rgba(92, 68, 30, 0.55);
+  }
+
+  .device-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(116deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 22%, transparent 44%);
+  }
+
+  .device-screen {
+    overflow: hidden;
+    border-radius: clamp(26px, 2.7vw, 36px);
+    background: var(--bg-top);
+    box-shadow: inset 0 0 0 1px rgba(59, 46, 74, 0.35);
+  }
+
+  .device-screen img { display: block; width: 100%; height: auto; }
+
+  /* ============================================================
+     Section frame
+     ============================================================ */
+  main > section + section { border-top: 1px solid var(--rule); }
+
+  .band { padding: clamp(3.5rem, 7.5vw, 6.5rem) 0; scroll-margin-top: 4.75rem; }
+
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  .section-head h2 { margin: 0; max-width: 17ch; }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.95rem, 3.6vw, 2.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 252, 244, 0.7);
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 33rem;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .section-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .section-head--split h2 { max-width: 15ch; }
+
+  /* ============================================================
+     Spec band
+     ============================================================ */
+  .spec { padding: 0; }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule);
+    margin: 0 auto;
+    padding-top: 1.65rem;
+    padding-bottom: 1.65rem;
+    max-width: var(--shell);
+  }
+
+  .spec-item { padding: 0 1.5rem; }
+  .spec-item:first-child { padding-left: 0; }
+  .spec-item + .spec-item { border-left: 1px solid var(--rule); }
+
+  .spec-item dt {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--leaf-deep);
+  }
+
+  .spec-item dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: clamp(1.55rem, 2.3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .spec-item dd span {
+    display: block;
+    margin-top: 0.42rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  /* ============================================================
+     The plate — six framed phone screens
+     ============================================================ */
+  .plate {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.9rem, 3.4vw, 3rem) clamp(1.25rem, 2.8vw, 2.25rem);
+  }
+
+  .plate-item { margin: 0; width: 100%; max-width: 21.5rem; justify-self: center; }
+
+  .plate-mat {
+    padding: clamp(6px, 0.7vw, 9px);
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--highlight) 0%, var(--bg-top) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 24px 46px -30px rgba(92, 68, 30, 0.55),
+      0 2px 5px rgba(92, 68, 30, 0.1);
+  }
+
+  .plate-mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    background: var(--bg-top);
+    box-shadow: 0 0 0 1px rgba(59, 46, 74, 0.14);
+  }
+
+  .plate-item figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.95rem;
+    padding: 0 0.2rem;
+    max-width: 40ch;
+    font-size: 0.855rem;
+    line-height: 1.58;
+    color: var(--muted);
+  }
+
+  .plate-no {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--amber-deep);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     How a level goes
+     ============================================================ */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+  }
+
+  .step {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 1.15rem;
+  }
+
+  .step-no {
+    display: block;
+    font-family: var(--serif);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--amber-deep);
+  }
+
+  .step h3 {
+    margin: 0.65rem 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.28rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+
+  /* ============================================================
+     In detail — a ledger of six cells
+     ============================================================ */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ledger > div {
+    padding: 1.95rem 0 2.15rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ledger h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    letter-spacing: -0.004em;
+    color: var(--ink);
+  }
+  .ledger h3::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 8px;
+    transform: translateY(-1px);
+    background: linear-gradient(160deg, var(--honey), var(--amber));
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .ledger > div:last-child h3::before { background: linear-gradient(160deg, #7DBB78, var(--leaf)); }
+
+  .ledger p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 42ch;
+  }
+
+  /* ============================================================
+     Closing — the night-garden ticket
+     ============================================================ */
+  .closing { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); border-top: 0; }
+
+  .ticket {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(2.1rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: 22px;
+    text-align: center;
+    color: var(--bg-top);
+    background:
+      radial-gradient(115% 85% at 50% -12%, rgba(243, 197, 104, 0.36), transparent 58%),
+      radial-gradient(85% 100% at 100% 112%, rgba(78, 138, 76, 0.28), transparent 62%),
+      linear-gradient(166deg, var(--night-top) 0%, var(--night-mid) 52%, var(--night-bottom) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 244, 0.14),
+      0 34px 64px -30px rgba(42, 32, 57, 0.62),
+      0 3px 8px rgba(42, 32, 57, 0.22);
+  }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 15px;
+    border: 1px solid rgba(243, 197, 104, 0.3);
+    pointer-events: none;
+  }
+
+  /* Pollen dots fading in from the edges of the ticket. */
+  .ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image: radial-gradient(rgba(251, 243, 225, 0.16) 1px, transparent 1.3px);
+    background-size: 18px 18px;
+    -webkit-mask-image: radial-gradient(112% 92% at 50% 50%, transparent 38%, #000 100%);
+    mask-image: radial-gradient(112% 92% at 50% 50%, transparent 38%, #000 100%);
+  }
+
+  .ticket > * { position: relative; z-index: 1; }
+
+  .ticket .icon {
+    display: block;
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 1.5rem;
+    border-radius: 19px;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(243, 197, 104, 0.4);
+  }
+
+  .ticket .eyebrow { justify-content: center; color: var(--honey); }
+  .ticket .eyebrow::before { background: linear-gradient(90deg, rgba(243, 197, 104, 0.1), var(--honey)); }
+
+  .ticket h2 {
+    margin: 0 auto;
+    color: var(--highlight);
+    text-shadow: none;
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  }
+
+  .ticket p {
+    margin: 1rem auto 0;
+    max-width: 31rem;
+    font-size: 0.99rem;
+    line-height: 1.72;
+    color: rgba(251, 243, 225, 0.86);
+  }
+
+  .ticket .btn {
+    margin-top: 1.75rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.62),
+      inset 0 -1px 0 rgba(110, 64, 8, 0.32),
+      0 3px 4px rgba(0, 0, 0, 0.28),
+      0 20px 38px -14px rgba(0, 0, 0, 0.7);
+  }
+  .ticket .btn:focus-visible { outline-color: var(--highlight); }
+
+  .ticket .fine {
+    margin-top: 1.1rem;
+    color: rgba(251, 243, 225, 0.74);
+  }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+    font-size: 0.86rem;
+  }
+
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .foot-brand { max-width: 25rem; }
+  .foot-brand .brand { font-size: 1.16rem; }
+  .foot-brand .fine { margin-top: 0.7rem; }
+
+  .foot-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    text-align: right;
+  }
+
+  .foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem 1.4rem;
+  }
+
+  .foot-nav a,
+  .foot-status {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-bottom: 2px;
+  }
+  .foot-nav a {
+    border-bottom: 1px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .foot-nav a:hover { color: var(--ink); border-bottom-color: var(--amber); }
+  .foot-aside .foot-status,
+  .foot-nav .foot-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--amber-deep);
+    padding-bottom: 0;
+  }
+  .foot-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 3px rgba(201, 122, 18, 0.16);
+  }
+
+  .foot-meta .fine { margin: 0.15rem 0; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero-inner { grid-template-columns: 1fr; gap: clamp(2.25rem, 6vw, 3.25rem); max-width: 46rem; }
+    .hero-copy { max-width: 35rem; }
+    .device { max-width: 21.5rem; }
+    .device-body { transform: rotate(-1deg); }
+    .device-halo { width: 120%; }
+    .section-head--split { grid-template-columns: 1fr; gap: 1.1rem; }
+    .section-head--split h2 { max-width: 20ch; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .foot-inner { gap: 1.75rem 2rem; }
+  }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .step { padding: 1.1rem 0 1.4rem; border-top: 1px solid var(--rule); }
+    .step:first-child { border-top-color: var(--rule-strong); }
+    .step p { max-width: 46ch; }
+    .plate { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+    .plate-item { max-width: 21.5rem; }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 1rem; }
+    .band { scroll-margin-top: 7rem; }
+    .masthead-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .topnav { gap: 0.65rem 0.7rem; }
+    .topnav a { font-size: 0.74rem; letter-spacing: 0.05em; }
+    .topnav .store-link { gap: 0.4rem; padding: 0.38rem 0.72rem 0.34rem; font-size: 0.68rem; letter-spacing: 0.05em; }
+
+    .spec-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-top: 1.1rem;
+      padding-bottom: 0.6rem;
+      row-gap: 0.2rem;
+    }
+    .spec-item { padding: 0.72rem 0; }
+    .spec-item:first-child { padding-left: 0; }
+    .spec-item + .spec-item { border-left: 0; }
+    .spec-item:nth-child(even) { border-left: 1px solid var(--rule); padding-left: 1.1rem; }
+    .spec-item:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+    .spec-item dt { letter-spacing: 0.15em; }
+    .spec-item dd { font-size: 1.55rem; }
+
+    .plate { grid-template-columns: 1fr; gap: 2rem; }
+    .plate-item { max-width: 21rem; }
+    .plate-item figcaption { font-size: 0.82rem; }
+
+    .ledger { grid-template-columns: 1fr; }
+    .ledger > div { padding: 1.55rem 0 1.75rem; }
+    .ledger p { max-width: 46ch; }
+
+    .ticket { border-radius: 18px; }
+    .ticket::before { inset: 7px; border-radius: 12px; }
+
+    .foot-inner { gap: 1.5rem; }
+    .foot-aside { align-items: flex-start; text-align: left; }
+    .foot-nav { justify-content: flex-start; gap: 0.45rem 1.1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .brand { font-size: 1.18rem; }
+    .topnav { gap: 0.6rem; }
+    .topnav a { font-size: 0.72rem; }
+    .topnav a[href="#plates"] { display: none; }
+    .topnav .store-link { padding: 0.34rem 0.62rem 0.3rem; font-size: 0.64rem; }
+    .eyebrow { letter-spacing: 0.2em; font-size: 0.64rem; }
+    .hero-actions { gap: 0.8rem 1rem; }
+    .btn { padding: 0.86rem 1.15rem; font-size: 0.9rem; }
+    .spec-item dt { font-size: 0.62rem; letter-spacing: 0.12em; }
+    .spec-item dd { font-size: 1.42rem; }
+    .spec-item dd span { font-size: 0.73rem; }
+  }
+
+  @media (min-width: 1600px) {
+    :root { --shell: 84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    a.btn:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="hero">
-    <img class="icon" src="assets/icon.png" alt="Bloomdew app icon: a smiling round bee sitting inside a cream loop on a sunny orange-yellow field, beside a pink pixel-style flower" width="104" height="104">
-    <h1>Bloomdew</h1>
-    <p class="tagline">Bloom every petal.</p>
-    <p class="lede">Send the bees around the loop. Every petal they pass blooms in
-    their colour. A calm one-tap flower puzzle for iPhone — portrait only, made for
-    one thumb, and a level or two fits in a coffee break.</p>
 
-    <div class="badges">
-      <span class="badge">250 levels</span>
-      <span class="badge">Daily Bloom</span>
-      <span class="badge">Works offline</span>
-      <span class="badge">First garden free</span>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- PRE-SUBMISSION SWAP — prepared, not applied: the App Store ID is not assigned yet.
-         When the listing is live:
-           1. add the apple-itunes-app meta tag in <head> (see the comment above);
-           2. replace the <span class="store"> below with:
-              <a class="store" href="https://apps.apple.com/app/idYOUR_APP_STORE_ID">Download on the App Store</a>
-         Do both only when all three hold:
-           1. the app is approved, so the apps.apple.com link resolves;
-           2. the price on the listing still reads US$1.99, matching this page;
-           3. the screenshots on that listing show the build described here.
-         Also update the "App Store listing" note in support.html.
-    -->
-    <span class="store">Coming soon to the App Store</span>
-    <p class="store-note">The whole first garden — Daisy Meadow, 50 levels — is free. US$1.99 once unlocks the other four gardens and their 200 levels. No ads, no lives, no timers, no account. iPhone, portrait, iOS 17 or later.</p>
-  </div>
-
-  <!-- G5: add App Store screenshots captured from the shipping build here, three across in this grid. -->
-  <div class="shots">
-    <img src="assets/title.jpg" alt="Bloomdew title key art: a smiling round bee flying over a bed of pink, yellow and lilac flowers in a sunny garden loop" width="720" height="912">
-  </div>
-
-  <section>
-    <h2>What you get</h2>
-    <ul class="features">
-      <li><strong>250 levels across five gardens</strong><span>Daisy Meadow, Lavender Ridge, Lotus Pond, Sunflower Field and Moon Garden — 50 levels each, every one checked by a solver to be solvable, growing from 7×9 to 11×13 boards and from four colours to seven.</span></li>
-      <li><strong>One-tap launches with a real choice</strong><span>Pick which bee goes next and which way round the loop it flies: throw a bee left (clockwise) or right (counter-clockwise), or tap it and choose an arrow. Direction sets the sweep order, so it decides where an exhausting bee spends its last hit.</span></li>
-      <li><strong>A garden of seven colours</strong><span>Seven fixed flower colours and six gentle surprises: double petals, dew drops, mystery buds, sealed chrysalises, hedges and pollen blooms. Each arrives with a short teaching level and a one-line note, never a tutorial wall.</span></li>
-      <li><strong>Daily Bloom</strong><span>One free offline level for each local day, drawn from a bundled year of 365 puzzles and unlocked once you clear the first level. A local streak and today's buds — no archive, no make-up days, no reminders, no network.</span></li>
-      <li><strong>No fail states</strong><span>If the pollen runs out or there is no way home, a calm panel offers Rewind or Restart. Rewind is free and unlimited; there are no lives, timers or boosters.</span></li>
-      <li><strong>Hint and bloom buds</strong><span>Hint shows the next bee and its direction. Finish with no assists for 3 buds, 1–2 for 2 buds, 3 or more for 1 bud.</span></li>
-      <li><strong>Automatic save</strong><span>Leave mid-level and Play continues where you stopped. Leave while bees are flying and the level returns to the calm moment before that launch group — never a half-finished flight.</span></li>
-      <li><strong>Accessible by design</strong><span>Dynamic Type, VoiceOver with launch actions for bees and gate arrows, a colour-blind-safe Patterns mode with seven distinct glyphs (auto-enabled with Differentiate Without Colour), Reduce Motion, Sound/Music/Haptics toggles and Faster bees.</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>The promise</h2>
-    <div class="promise">
-      <p><strong>First garden free. Pay once. Play offline.</strong></p>
-      <p>The whole first garden — Daisy Meadow, all 50 levels — and Daily Bloom
-      are free. One US$1.99 purchase unlocks the other four gardens and their
-      200 levels — 250 in total — with no ads, no lives, no timers, no boosters,
-      no subscriptions and no accounts. Rewind stays free and unlimited.</p>
-      <p class="muted">The game itself has no network code. The only connection is
-      Apple's StoreKit, so you can buy the unlock and restore it. No analytics, no
-      tracking, no third-party SDKs. Progress and settings stay on your device.
-      Music, sound and haptics can each be turned off. iPhone only, portrait, iOS 17
-      or later.</p>
-    </div>
-    <nav class="links" aria-label="More">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Bloomdew
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="#plates">The plate</a>
       <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy Policy</a>
+      <a href="privacy.html">Privacy</a>
+      <!-- PRE-SUBMISSION SWAP — the status pill: when the listing is live, replace this span with
+           <a class="store-link" href="https://apps.apple.com/app/idYOUR_APP_STORE_ID">App Store</a>
+           (see the full note in the hero). -->
+      <span class="store-link">Coming soon</span>
     </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">A one-tap flower puzzle</p>
+        <h1 id="page-title">Bloomdew</h1>
+        <p class="hero-line">Bloom every petal.</p>
+        <p class="hero-lede">Send the bees around the loop and every matching petal they pass blooms
+        in their colour. A calm flower puzzle for iPhone &mdash; portrait only, made for one thumb,
+        and a level or two fits in a coffee break.</p>
+        <div class="hero-actions">
+          <!-- PRE-SUBMISSION SWAP — prepared, not applied: the App Store ID is not assigned yet.
+               When the listing is live:
+                 1. add the apple-itunes-app meta tag in <head> (see the comment above);
+                 2. replace this <span class="btn btn--soon"> with:
+                    <a class="btn" href="https://apps.apple.com/app/idYOUR_APP_STORE_ID">Download on the App Store</a>
+                 3. replace the "Coming soon" status pill in the masthead with:
+                    <a class="store-link" href="https://apps.apple.com/app/idYOUR_APP_STORE_ID">App Store</a>
+                 4. replace the matching <span class="btn btn--soon"> in the closing ticket with the same App Store link.
+               Do all of this only when all three hold:
+                 1. the app is approved, so the apps.apple.com link resolves;
+                 2. the price on the listing still reads US$1.99, matching this page;
+                 3. the screenshots on that listing show the build described here.
+               Also update the "App Store listing" note in support.html.
+          -->
+          <span class="btn btn--soon">Coming soon to the App Store</span>
+          <a class="quiet-link" href="#how">See how a level goes</a>
+        </div>
+        <p class="fine hero-fine">Free download &middot; 50 levels free, then US$1.99 once for the other four gardens &middot; iPhone, portrait, iOS 17+ &middot; no ads, no lives, no account</p>
+      </div>
+
+      <figure class="device">
+        <div class="device-halo" aria-hidden="true"></div>
+        <div class="device-body">
+          <div class="device-screen">
+            <img src="assets/hero-device.jpg" width="900" height="1955" fetchpriority="high" decoding="async"
+                 alt="Bloomdew on an iPhone in Lotus Pond: a pale mint board reading 31 petals left, with a yellow bee at the top of the loop, rows of yellow, blue, purple, pink and green flowers, a lilac tile sealed with an X, gate arrows beneath the loop, four honey pads and a red bee of 9 pollen in the right tray beside two parked red bees.">
+          </div>
+        </div>
+      </figure>
+    </div>
   </section>
 
-  <footer>
-    <p>&copy; 2026 Benjamin Mogensen. Bloomdew is an independent puzzle game.</p>
-  </footer>
+  <section class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="sr-only">Bloomdew at a glance</h2>
+    <dl class="spec-list shell">
+      <div class="spec-item">
+        <dt>Levels</dt>
+        <dd>250<span>five gardens, 50 each</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Free first garden</dt>
+        <dd>50<span>all of Daisy Meadow</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Daily Bloom</dt>
+        <dd>365<span>offline puzzles, one a local day</span></dd>
+      </div>
+      <div class="spec-item">
+        <dt>Full unlock</dt>
+        <dd>US$1.99<span>once, the other four gardens</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="plates" aria-labelledby="plates-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The plate</p>
+          <h2 id="plates-title">Six screens from the garden</h2>
+        </div>
+        <p class="lede">Six screens from the game: the title screen, a first garden and a fifth, the
+        Gardens screen, a Daily Bloom and Patterns mode.</p>
+      </div>
+
+      <div class="plate">
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-01.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Bloomdew title screen: the rainbow wordmark and the line Bloom every petal above a smiling bee flying over a heart-shaped garden bed of pink, yellow, lilac and blue flowers, with Play, Daily Bloom, How to Play and Gardens buttons below and a settings gear in the top right.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">01</span>
+            The title screen: a heart-shaped bed in full bloom, and four doors &mdash; Play, Daily Bloom, How to Play and Gardens.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-02.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="Daisy Meadow with 6 petals left: six closed pink flowers in two columns on a warm cream board, a pink bee of 4 pollen waiting in each tray with the left tray outlined in amber, five empty honey pads and gate arrows ringed in green beneath the loop.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">02</span>
+            Daisy Meadow with six petals left: two pink bees of four pollen, and a choice of which way round the loop.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-03.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="Moon Garden on a dark indigo board with 52 petals left: rows of blue, green, orange, magenta, yellow, purple and red flowers, a white bud on a green stem among the orange flowers, three filled honey pads, and blue and red bees carrying 9 and 3 pollen in the trays.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">03</span>
+            Moon Garden, the fifth garden: seven colours on a dark board, a white bud to work around, and 52 petals still closed.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-04.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="The Gardens screen: a Daisy Meadow postcard with its rainbow title, a flower mosaic on a meadow path, a daisy medallion, a 24/50 progress count and an orange bookmark ribbon, above the start of the lavender-coloured Lavender Ridge card, with 48 buds and a settings gear in the top bar.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">04</span>
+            Gardens: five illustrated postcards of fifty levels each &mdash; Daisy Meadow at 24 of 50, with 48 buds in the top bar.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-05.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="Daily Bloom for Dec 18 with 28 petals left: a warm cream board of yellow, purple, green, blue, pale blue and red flowers, a blue bee leaving the loop at lower left, five filled honey pads, and trays holding a yellow bee of 9 pollen and a blue bee of 2 pollen with two parked green bees.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">05</span>
+            Daily Bloom for 18 December: one free offline puzzle a day &mdash; here 28 petals left, with a blue bee just launched.</figcaption>
+        </figure>
+
+        <figure class="plate-item">
+          <div class="plate-mat">
+            <img src="assets/shot-06.jpg" width="900" height="1955" loading="lazy" decoding="async"
+                 alt="Moon Garden with Patterns turned on and 51 petals left: every closed flower shows a distinct white glyph, with squares on green, hearts on orange, diamonds on purple, triangles on blue, dots on red, stars on yellow and plus signs on magenta, above three filled honey pads and green and purple bees of 9 and 5 pollen.">
+          </div>
+          <figcaption><span class="plate-no" aria-hidden="true">06</span>
+            Patterns mode: each flower carries a white glyph &mdash; squares, hearts, diamonds, triangles, dots, stars and plus signs &mdash; so the board never relies on colour alone.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">The loop</p>
+          <h2 id="how-title">How a level goes</h2>
+        </div>
+        <p class="lede">One loop around a flower mosaic, a handful of round bees, and two choices
+        every time you launch: which bee, and which way round.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">I</span>
+          <h3>Read the mosaic</h3>
+          <p>Each level is a small flower mosaic planted inside a garden loop. Every bee carries one
+          colour and a pollen count &mdash; the number on its back is how many matching petals it can
+          bloom. A bee only reaches the first petal on its lane from the loop, so outer petals must
+          open before the ones behind them.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">II</span>
+          <h3>Pick a bee, then a way round</h3>
+          <p>Throw a waiting bee left (clockwise) or right (counter-clockwise), or tap it and tap one
+          of the two gate arrows at the bottom of the loop. Up to three bees can fly at once, and
+          direction sets the sweep order, so it decides where an exhausting bee spends its last hit.
+          A bee still carrying pollen after a full lap parks in a honeycomb pad for later; if every
+          pad is full, its leftover pollen is lost.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">III</span>
+          <h3>Bloom every petal</h3>
+          <p>At zero pollen a bee flies off happy. Bloom every petal to finish the level: there is no
+          fail screen, only a calm panel offering free, unlimited Rewind or Restart. Hint shows the
+          next bee and its direction, and finishing with no assists earns 3 buds, 1&ndash;2 assists
+          earns 2 buds and 3 or more earns 1 bud &mdash; any Rewind caps the bloom at 1 bud.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="detail" aria-labelledby="detail-title">
+    <div class="shell">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">In detail</p>
+          <h2 id="detail-title">What grows in the garden</h2>
+        </div>
+        <p class="lede">Seven fixed flower colours, six gentle ideas introduced one at a time, and a
+        board that never punishes a wrong guess.</p>
+      </div>
+
+      <div class="ledger">
+        <div>
+          <h3>Five gardens, 250 levels</h3>
+          <p>Daisy Meadow, Lavender Ridge, Lotus Pond, Sunflower Field and Moon Garden &mdash; fifty
+          levels each, 250 in all. Boards grow from 7&times;9 to 11&times;13 and the palette from four
+          colours to seven, and every level is checked by a solver so a solution always exists.</p>
+        </div>
+        <div>
+          <h3>Daily Bloom</h3>
+          <p>One free offline level for each local day, drawn from a bundled year of 365 puzzles and
+          unlocked once you clear the first level. A local streak and today's buds &mdash; no archive,
+          no make-up days, no reminders, no network.</p>
+        </div>
+        <div>
+          <h3>Every launch is a choice</h3>
+          <p>Pick which bee goes next and which way round the loop it flies: throw it left
+          (clockwise) or right (counter-clockwise), or tap it and choose an arrow. Direction sets the
+          sweep order, so it decides where an exhausting bee spends its last hit. Up to three bees
+          can be in flight at once, and a bee with pollen left after a full lap waits in a honeycomb
+          pad until you send it out again.</p>
+        </div>
+        <div>
+          <h3>Six gentle surprises</h3>
+          <p>Double petals, dew drops, mystery buds, sealed chrysalises, hedges and pollen blooms
+          arrive one at a time through the gardens. Each comes with a short teaching level and a
+          one-line note, never a tutorial wall.</p>
+        </div>
+        <div>
+          <h3>Accessible by design</h3>
+          <p>Patterns mode draws seven distinct glyphs on closed petals and bee badges, so the board
+          never relies on colour alone, and switches on automatically with iOS Differentiate Without
+          Colour. Dynamic Type, Reduce Motion, separate Music, Sound, Haptics and Faster bees
+          controls, and VoiceOver for menus and controls with launch actions for every bee and gate
+          arrow &mdash; though the board itself is not explored tile by tile.</p>
+        </div>
+        <div>
+          <h3>Quiet by design</h3>
+          <p>No ads, no lives, no timers, no boosters, no subscription and no account to create. The
+          whole first garden &mdash; Daisy Meadow, all 50 levels &mdash; and Daily Bloom are free; one
+          US$1.99 purchase unlocks the other four gardens and their 200 levels. Every level, the
+          Daily Bloom pack, art, music and sound are bundled, so the game works fully offline: the
+          only connection is Apple's StoreKit, for the purchase and Restore Purchases. No analytics,
+          no tracking, no third-party SDKs, and progress and settings stay on your device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="shell">
+      <div class="ticket">
+        <img class="icon" src="assets/apple-touch-icon.png" width="180" height="180" loading="lazy" decoding="async"
+             alt="The Bloomdew app icon: a smiling round bee beside a pink pixel flower on a honey-orange field inside a cream loop.">
+        <p class="eyebrow">Daisy Meadow to Moon Garden</p>
+        <h2 id="closing-title">Start in Daisy Meadow.</h2>
+        <p>The whole first garden &mdash; fifty levels &mdash; and a fresh Daily Bloom are free. One
+        US$1.99 unlock opens Lavender Ridge, Lotus Pond, Sunflower Field and Moon Garden: two hundred
+        more levels, with no ads, no lives and no timers.</p>
+        <!-- PRE-SUBMISSION SWAP: replace this span with the App Store link — see the note in the hero. -->
+        <span class="btn btn--soon">Coming soon to the App Store</span>
+        <p class="fine">Free download &middot; US$1.99 once unlocks the other four gardens &middot; iPhone, portrait, iOS 17+ &middot; 4+</p>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Bloomdew
+      </a>
+      <p class="fine">A calm one-tap flower puzzle for iPhone &mdash; portrait only, iOS 17 or
+      later. Send the bees around the loop and bloom every petal.</p>
+    </div>
+    <div class="foot-aside">
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="foot-status">Coming soon</span>
+        <a href="mailto:support@rydergamestudio.com">Email</a>
+      </nav>
+      <div class="foot-meta">
+        <p class="fine">Made by Benjamin Mogensen.</p>
+        <p class="fine">&copy; 2026 Benjamin Mogensen.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <!-- rgs:return:start -->
 <style>
 .rgs-return{display:flex;justify-content:center;margin:0;padding:1.5rem 1rem 1.75rem;font:600 .68rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center}
