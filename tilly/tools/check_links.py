@@ -7,6 +7,8 @@ Run from the repository root:
 Checks, across the seven generated Tilly pages:
   * local href/src/srcset targets exist and stay inside tilly/ (no root-relative,
     no file://, no parent-directory escapes, no links to the main studio site),
+    and index pages are linked by their clean directory URL (never .../index.html),
+  * tilly/sitemap.xml lists the seven canonical URLs with hreflang alternates,
   * in-page and cross-page #fragments resolve to a real id, and ids are unique,
   * every <img> has an alt and width/height; the hero image is not lazy,
   * canonical, og:url, og:image, twitter:image and the hreflang alternates use
@@ -179,11 +181,11 @@ def page_paths(books):
 
 
 def rel_page(lang, target_lang, books):
-    """Link from the page in `lang` to the page in `target_lang` (relative, inside tilly/)."""
+    """Link from the page in `lang` to the page in `target_lang` (clean directory URL)."""
     if target_lang == lang:
-        return "index.html"
+        return "./"
     up = "" if lang == "en" else "../"
-    return f"{up}{books['languages'][target_lang]['path']}index.html"
+    return f"{up}{books['languages'][target_lang]['path']}"
 
 
 def check_page(lang, path, books, problems, ext_urls):
@@ -261,6 +263,9 @@ def check_page(lang, path, books, problems, ext_urls):
             continue
         target, _, frag = ref.partition("#")
         target = urllib.parse.unquote(strip_query(target))
+        if target.endswith("index.html"):
+            fail(f"links index.html directly ({ref}); use the clean directory URL")
+            continue
         here = os.path.dirname(path)
         resolved = os.path.join(here, target) if target else path
         if not inside_tilly(resolved):
@@ -269,15 +274,17 @@ def check_page(lang, path, books, problems, ext_urls):
         if not local_exists(resolved):
             fail(f"broken local reference: {ref}")
             continue
-        if frag and os.path.isfile(resolved) and resolved.lower().endswith(".html"):
-            tlang = next((k for k, v in page_paths(books).items() if os.path.normpath(v) == os.path.normpath(resolved)), None)
-            if tlang is not None:
-                tr = open(resolved, encoding="utf-8").read()
-                tp = PageParser()
-                tp.feed(tr)
-                tp.close()
-                if frag not in set(tp.ids):
-                    fail(f"anchor #{frag} not found in {os.path.relpath(resolved, REPO_ROOT)}")
+        if frag:
+            anchor_path = os.path.join(resolved, "index.html") if os.path.isdir(resolved) else resolved
+            if os.path.isfile(anchor_path) and anchor_path.lower().endswith(".html"):
+                tlang = next((k for k, v in page_paths(books).items() if os.path.normpath(v) == os.path.normpath(anchor_path)), None)
+                if tlang is not None:
+                    tr = open(anchor_path, encoding="utf-8").read()
+                    tp = PageParser()
+                    tp.feed(tr)
+                    tp.close()
+                    if frag not in set(tp.ids):
+                        fail(f"anchor #{frag} not found in {os.path.relpath(anchor_path, REPO_ROOT)}")
 
     # Metadata: canonical, OG, Twitter, hreflang matrix
     page_url = BASE + "/" + meta["path"]
@@ -421,7 +428,7 @@ def check_page(lang, path, books, problems, ext_urls):
                 fail(f"Vietnamese page has store link: {url}")
         if "kindle.png" in raw or "apple-books-badge.png" in raw:
             fail("Vietnamese page shows a store badge")
-        english_links = [a for a in p.anchors if a["href"] == "../index.html" and a["lang"] == "en"]
+        english_links = [a for a in p.anchors if a["href"] == "../" and a["lang"] == "en"]
         if len(english_links) < 3:
             fail(f"Vietnamese page should point to the English books in at least 3 places, found {len(english_links)}")
     else:
@@ -549,6 +556,39 @@ def check_main_site_isolation(problems):
             problems.append((name, "main sitemap/robots must not include tilly"))
 
 
+def check_sitemap(problems, books):
+    """tilly/sitemap.xml must list the seven canonical URLs with hreflang alternates."""
+    where = "tilly/sitemap.xml"
+    path = os.path.join(TILLY_DIR, "sitemap.xml")
+    if not os.path.isfile(path):
+        problems.append((where, "missing"))
+        return
+    xml = open(path, encoding="utf-8").read()
+    if not xml.lstrip().startswith("<?xml"):
+        problems.append((where, "missing XML declaration"))
+    try:
+        import xml.etree.ElementTree as ET
+        ET.fromstring(xml)
+    except Exception as exc:
+        problems.append((where, f"XML does not parse: {exc}"))
+    locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+    expected = {BASE + "/" + books["languages"][code]["path"] for code in LANGS}
+    if set(locs) != expected:
+        problems.append((where, "URLs mismatch: missing %s, extra %s" % (
+            sorted(expected - set(locs)), sorted(set(locs) - expected))))
+    if len(locs) != len(expected):
+        problems.append((where, "duplicate or missing <url> entries (%d, expected %d)" % (len(locs), len(expected))))
+    if "index.html" in xml:
+        problems.append((where, "contains an index.html URL"))
+    for code in LANGS:
+        lm = books["languages"][code]
+        want = f'<xhtml:link rel="alternate" hreflang="{lm["hreflang"]}" href="{BASE}/{lm["path"]}"/>'
+        if xml.count(want) != len(LANGS):
+            problems.append((where, f"hreflang {code} alternate should appear on every URL"))
+    if f'hreflang="x-default" href="{BASE}/"' not in xml:
+        problems.append((where, "missing x-default alternate"))
+
+
 def check_sources(problems, books):
     """Guard against stale asset references in books.json."""
     for book in books["books"]:
@@ -584,6 +624,7 @@ def main():
     check_css(problems)
     check_badges(problems)
     check_sources(problems, books)
+    check_sitemap(problems, books)
     check_main_site_isolation(problems)
 
     print("tilly pages checked: %d   external URLs: %d" % (len(LANGS), len(ext_urls)))

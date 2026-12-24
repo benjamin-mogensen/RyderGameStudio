@@ -4,14 +4,15 @@
 Run from the repository root:
     python3 tilly/tools/build_site.py
 
-Writes tilly/index.html (English) and tilly/<lang>/index.html for French,
-Spanish, Danish, Simplified Chinese, Japanese and Vietnamese. The generated
-HTML is committed, so the published site has no build step at serve time.
-Every local href and src is relative, and the pages never link to the main
-Ryder Game Studio site.
+Writes tilly/index.html (English), tilly/<lang>/index.html for French,
+Spanish, Danish, Simplified Chinese, Japanese and Vietnamese, and
+tilly/sitemap.xml. The generated HTML and sitemap are committed, so the
+published site has no build step at serve time. Every local href and src is
+relative, and the pages never link to the main Ryder Game Studio site.
 """
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import sys
@@ -101,19 +102,47 @@ def picture(
 
 
 def rel_home(lang: str) -> str:
-    return "index.html" if lang == "en" else "../index.html"
+    """Relative link to this edition's canonical page (clean directory URL)."""
+    return "./" if lang == "en" else "../"
 
 
 def rel_page(lang: str, target_lang: str, meta: dict) -> str:
     """Relative link from the page in `lang` to the page in `target_lang`."""
     if target_lang == lang:
-        return "index.html"
+        return "./"
     up = "" if lang == "en" else "../"
-    return f"{up}{meta['path']}index.html"
+    return f"{up}{meta['path']}"
 
 
 def page_url(lang: str, meta: dict) -> str:
     return f"{BASE_URL}/{meta['path']}"
+
+
+def sitemap_xml(books: dict) -> str:
+    """Sitemap of the seven canonical language URLs with hreflang alternates."""
+    today = datetime.date.today().isoformat()
+    urls = [(code, page_url(code, books["languages"][code])) for code in LANGS]
+    alternates = [
+        f'    <xhtml:link rel="alternate" hreflang="{books["languages"][code]["hreflang"]}" href="{url}"/>'
+        for code, url in urls
+    ]
+    alternates.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE_URL}/"/>')
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+    for code, url in urls:
+        lines += [
+            '  <url>',
+            f'    <loc>{url}</loc>',
+            f'    <lastmod>{today}</lastmod>',
+            f'    <priority>{"1.0" if code == "en" else "0.8"}</priority>',
+        ]
+        lines += alternates
+        lines.append('  </url>')
+    lines.append('</urlset>')
+    return '\n'.join(lines) + '\n'
 
 
 def lang_name(lang: str, books: dict) -> str:
@@ -253,7 +282,7 @@ def stores_html(lang: str, ui: dict, books: dict, meta: dict, prefix: str) -> st
         body = f"""<div class="stores__notice">
         {icon('info', 'stores__notice-icon')}
         <p>{esc(ui['stores_note_vi'])}</p>
-        <a class="stores__link" href="../index.html" hreflang="en" lang="en">{esc(ui['vi_english_books'])}{icon('arrow-right')}</a>
+        <a class="stores__link" href="../" hreflang="en" lang="en">{esc(ui['vi_english_books'])}{icon('arrow-right')}</a>
       </div>"""
     else:
         apple_note = ui["stores_note"].format(series=lang_name(lang, books))
@@ -314,7 +343,7 @@ def spotlight_html(lang: str, ui: dict, books: dict, meta: dict, prefix: str) ->
     elif lang == "vi":
         status = f'<p class="status">{icon("info")}<span>{esc(ui["spotlight_vi_note"])}</span></p>'
         apple_btn = (
-            f'<a class="btn btn--primary" href="../index.html" hreflang="en" lang="en">{esc(ui["vi_english_books"])}{icon("arrow-right")}</a>'
+            f'<a class="btn btn--primary" href="../" hreflang="en" lang="en">{esc(ui["vi_english_books"])}{icon("arrow-right")}</a>'
         )
         watch_btn = (
             f'<a class="btn btn--ghost" href="{stores["youtube_shorts"][book["video_ids"][0]]}" target="_blank" rel="noopener noreferrer">'
@@ -674,7 +703,7 @@ def footer_html(lang: str, ui: dict, books: dict, meta: dict, prefix: str) -> st
         lang_links.append(f'<li><a href="{href}" hreflang="{lm["hreflang"]}" lang="{lm["html_lang"]}"{current}>{esc(lm["native"])}</a></li>')
     find_links = []
     if lang == "vi":
-        find_links.append('<li><a href="../index.html" hreflang="en" lang="en">' + esc(ui["vi_english_books"]) + "</a></li>")
+        find_links.append('<li><a href="../" hreflang="en" lang="en">' + esc(ui["vi_english_books"]) + "</a></li>")
     else:
         find_links.append(
             f'<li><a href="{stores["apple_author"][lang]}" target="_blank" rel="noopener noreferrer">{esc(ui["btn_apple"])}{icon("external")}</a></li>'
@@ -816,7 +845,9 @@ def main() -> None:
         html = "\n".join(line.rstrip() for line in build_page(lang, ui[lang], books).splitlines()) + "\n"
         out_path.write_text(html, encoding="utf-8")
         written.append(out_path.relative_to(TILLY_DIR.parent).as_posix())
-    print(f"built {len(written)} pages:")
+    sitemap_path = TILLY_DIR / "sitemap.xml"
+    sitemap_path.write_text(sitemap_xml(books), encoding="utf-8")
+    print(f"built {len(written)} pages and tilly/sitemap.xml:")
     for path in written:
         print("  " + path)
 

@@ -69,10 +69,11 @@ older per-game repositories are being decommissioned once App Store Connect meta
   `sitemap.xml` and `robots.txt`. Change `base_url` there and run it: the canonical/OG URLs in the
   studio pages (tracked by `<meta name="rgs:base">`), `404.html`, `sitemap.xml` and `robots.txt`
   all follow.
-- **Tilly sub-site stays isolated.** `tilly/` has its own stylesheet, assets, fonts, generator and
-  QA script. It is deliberately skipped by `tools/check_links.py` and `tools/sync_sites.py`, is not
-  in the main `sitemap.xml` or `robots.txt`, and no studio page links to it (nor does it link back).
-  It deploys from the same GitHub Pages root at `/tilly/` and its localized editions.
+- **Tilly sub-site stays isolated.** `tilly/` has its own stylesheet, assets, fonts, generator,
+  sitemap (`tilly/sitemap.xml`) and QA script. It is deliberately skipped by `tools/check_links.py`
+  and `tools/sync_sites.py`, is not in the main `sitemap.xml` or `robots.txt`, and no studio page
+  links to it (nor does it link back). It deploys from the same GitHub Pages root at `/tilly/` and
+  its localized editions; submit its sitemap separately in Search Console.
 - **Excluded on purpose:** `tilly-the-tiger-uploads` (a private YouTube upload tool, not a game and
   not part of the `tilly/` sub-site) and `koka` (a fan page, not a studio product).
 

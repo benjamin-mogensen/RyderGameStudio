@@ -8,8 +8,8 @@ a peek inside, the other nine books, read-aloud videos, friends, grown-ups' valu
 language band and a closing call to action.
 
 The sub-site is deliberately isolated from the main Ryder Game Studio site: neither side links to
-the other, it has its own stylesheet, assets, fonts and QA script, and it is not listed in the main
-`tools/sites.json`, `sitemap.xml` or `robots.txt`.
+the other, it has its own stylesheet, assets, fonts, QA script and sitemap (`tilly/sitemap.xml`),
+and it is not listed in the main `tools/sites.json`, `sitemap.xml` or `robots.txt`.
 
 ## Pages and languages
 
@@ -33,7 +33,7 @@ Store availability rules enforced by `tools/check_links.py`:
 - **French, Spanish, Danish, Chinese and Japanese** editions are Apple Books only, with one
   localized Apple author page and one Apple product link per book.
 - **Vietnamese** is not for sale anywhere yet. Its page shows an honest notice, has no Apple or
-  Amazon links, and links to the English books at `../index.html` instead. The English read-aloud
+  Amazon links, and links to the English books at `../` instead. The English read-aloud
   videos are linked from every edition with an "in English" note where the UI copy calls for it.
 - **Read-aloud videos** are English-only YouTube Shorts on
   `https://www.youtube.com/channel/UCrpXON7AGRAgQdbL1FaUGhg`. All ten books have a short; book 10
@@ -47,6 +47,7 @@ Store availability rules enforced by `tools/check_links.py`:
 | Path | Purpose |
 |---|---|
 | `index.html`, `<lang>/index.html` | Committed generated HTML for the seven editions |
+| `sitemap.xml` | Generated sitemap of the seven clean canonical URLs with hreflang alternates (submit at `https://rydergamestudio.com/tilly/sitemap.xml` in Search Console) |
 | `assets/css/site.css` | The one sub-site stylesheet, with all colours/fonts/spacing as `:root` tokens and the Hallmark stamp on line 1 |
 | `assets/covers/` | Localized 16:10 covers (`<slug>-<lang>.jpg` + `.webp`, 960×600), ten books × seven languages |
 | `assets/hero/` | Berry-picking hero art: wide banners (`berries-1500`, `berries-800`) for the side-by-side layout and a 5:4 illustration-only crop (`berries-art`, `berries-art-720`) for the stacked layout, all jpg + webp |
@@ -55,7 +56,7 @@ Store availability rules enforced by `tools/check_links.py`:
 | `assets/fonts/` | Self-hosted Fraunces and Nunito variable WOFF2 files with their OFL licences (see `assets/fonts/README.md`) |
 | `tools/books.json` | Generated source of truth for books, editions, store links, video IDs, languages and the three localized peek-inside page texts (do not hand-edit) |
 | `tools/ui.json` | Hand-edited UI copy and translations for all seven editions |
-| `tools/build_site.py` | Standard-library generator that turns `books.json` + `ui.json` into the seven HTML pages |
+| `tools/build_site.py` | Standard-library generator that turns `books.json` + `ui.json` into the seven HTML pages and `sitemap.xml` |
 | `tools/update_from_source.py` | Rebuilds `books.json` and web assets from `../children-books` |
 | `tools/check_links.py` | Standard-library QA for links, anchors, alt text, store matrix, isolation and badge hashes |
 
@@ -107,8 +108,12 @@ python3 tilly/tools/check_links.py
   teal and ochre accents, Fraunces display type and Nunito body type. All colors, fonts, spacing,
   shadows and textures are tokens in `:root`; no literals are used in selectors.
 - **No JavaScript:** the language switcher and the grown-ups FAQ use native `<details>`/`<summary>`.
-  All internal links are relative so the pages work from `file://` and from the `/tilly/` sub-path;
-  canonical, OG and hreflang URLs use the clean `https://rydergamestudio.com/tilly/...` addresses.
+  All internal links are relative clean directory URLs (`./`, `../`, `fr/`, …) so the pages work
+  from `python3 -m http.server` and from the `/tilly/` sub-path; canonical, OG and hreflang URLs
+  use the same clean `https://rydergamestudio.com/tilly/...` addresses, and `sitemap.xml` lists
+  them with the full hreflang matrix. Never link `.../index.html` directly: both forms are served
+  on GitHub Pages, and the `index.html` form is reported by Search Console as "Alternative page
+  with proper canonical tag".
 - **Accessibility:** semantic landmarks and headings, skip link, localized `lang`/`hreflang`
   attributes, descriptive alt text on cover/preview art (decorative avatars and thumbnails use
   `alt=""` inside text-labelled links), visible focus rings (teal on light, gold on dark), 44–52 px
@@ -128,7 +133,8 @@ python3 tilly/tools/check_links.py
 python3 tilly/tools/check_links.py
 ```
 
-This checks all seven pages for local link/anchor/asset resolution inside `tilly/`, unique ids, alt
+This checks all seven pages for local link/anchor/asset resolution inside `tilly/` (clean
+directory URLs, never direct `index.html` links), `tilly/sitemap.xml`, unique ids, alt
 text and image dimensions, canonical/OG/Twitter/hreflang metadata, no scripts or inline handlers, the
 full store/YouTube link matrix from `books.json`, Vietnamese no-sale behavior, English 01 coming-soon
 behavior, localized titles and covers, the language switcher matrix, CSS `url()` targets, the Hallmark
