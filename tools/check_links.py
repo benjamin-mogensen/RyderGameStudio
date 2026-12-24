@@ -5,6 +5,8 @@ Run:  python3 tools/check_links.py [--external]
 
 Checks, across every HTML file on the site:
   * local href/src/srcset targets exist (files, and index.html for directory links),
+  * index pages are linked by their clean directory URL (never .../index.html),
+  * every page except 404.html has a self-referencing canonical URL,
   * in-page and cross-page #fragments resolve to a real id,
   * no root-relative ("/...") or file:// links, since the site must work at any base path,
   * no insecure http:// links, and no stale benjamin-mogensen.github.io URLs outside base_url,
@@ -80,6 +82,15 @@ def rel(path):
     return os.path.relpath(path, ROOT).replace(os.sep, '/')
 
 
+def page_url(base, name):
+    """Canonical URL for a repo-relative page. Index pages use the clean directory URL."""
+    if name == 'index.html':
+        return base + '/'
+    if name.endswith('/index.html'):
+        return base + '/' + name[:-len('index.html')]
+    return base + '/' + name
+
+
 def strip_query(ref):
     return ref.split('#', 1)[0].split('?', 1)[0]
 
@@ -132,7 +143,7 @@ def main():
     for g in games:
         slug = g['slug']
         for label, text in (('index.html', home), ('games/index.html', catalogue)):
-            need = '%s/%s/index.html' % (sites_dir, slug) if label == 'index.html' else '%s/index.html' % slug
+            need = 'href="%s/%s/"' % (sites_dir, slug) if label == 'index.html' else 'href="%s/"' % slug
             if need not in text:
                 problems.append((label, 'does not link %s' % need))
             if label == 'index.html' and ('%s/%s/privacy.html' % (sites_dir, slug)) not in open(
@@ -181,6 +192,9 @@ def main():
             if ref.lower().startswith('file:'):
                 problems.append((name, 'file:// reference %s' % ref))
                 continue
+            ref_url = urllib.parse.urlsplit(ref)
+            if ref_url.path.endswith('index.html') and (not ref_url.scheme or ref.startswith(base)):
+                problems.append((name, 'links index.html directly (%s); use the clean directory URL' % ref))
             if re.match(r'^[a-z][a-z0-9+.-]*:', ref, re.I):
                 url = ref.split('#', 1)[0]
                 scheme = url.split(':', 1)[0].lower()
@@ -204,10 +218,12 @@ def main():
             if not check_local(resolved, ROOT):
                 problems.append((name, 'broken local reference: %s' % ref))
                 continue
-            if frag and os.path.isfile(resolved) and resolved.lower().endswith('.html'):
-                tname = rel(resolved)
-                if tname in pages and frag not in pages[tname][0].ids:
-                    problems.append((name, 'anchor %s not found in %s' % ('#' + frag, tname)))
+            if frag:
+                anchor_path = os.path.join(resolved, 'index.html') if os.path.isdir(resolved) else resolved
+                if os.path.isfile(anchor_path) and anchor_path.lower().endswith('.html'):
+                    tname = rel(anchor_path)
+                    if tname in pages and frag not in pages[tname][0].ids:
+                        problems.append((name, 'anchor %s not found in %s' % ('#' + frag, tname)))
 
         for src, has_alt in p.imgs:
             if not has_alt:
@@ -220,9 +236,12 @@ def main():
                     problems.append((name, '%s uses %s (expected %s)' % (key, content, base)))
             if key == 'description' and len(content) < 50:
                 warnings.append((name, 'meta description is short (%d chars)' % len(content)))
-        for rel_, href in p.links:
-            if 'canonical' in rel_ and not href.startswith(base):
-                problems.append((name, 'canonical uses %s (expected %s)' % (href, base)))
+        canonicals = [href for rel_, href in p.links if rel_.strip().lower() == 'canonical']
+        if name != '404.html':
+            expected = page_url(base, name)
+            if canonicals != [expected]:
+                problems.append((name, 'canonical is %s (expected %s)' % (
+                    ', '.join(canonicals) or 'missing', expected)))
 
         # game pages: return link present and resolving to the site root index.html
         if is_game_page:
@@ -235,8 +254,8 @@ def main():
                     problems.append((name, 'return link block has no href'))
                 else:
                     resolved = os.path.normpath(os.path.join(here, hm.group(1)))
-                    if resolved != os.path.normpath(os.path.join(ROOT, 'index.html')):
-                        problems.append((name, 'return link points at %s, not the site root index.html' % hm.group(1)))
+                    if resolved not in (os.path.normpath(ROOT), os.path.normpath(os.path.join(ROOT, 'index.html'))):
+                        problems.append((name, 'return link points at %s, not the site root' % hm.group(1)))
 
     # 3. the return block must not leak into pages outside games/
     for name, (_p, html, _path) in pages.items():
@@ -276,7 +295,7 @@ def main():
         for name in pages:
             if name == '404.html':
                 continue
-            loc = base + '/' + ('' if name == 'index.html' else name)
+            loc = page_url(base, name)
             if loc not in locs:
                 warnings.append(('sitemap.xml', 'page not listed: %s' % name))
     robots = os.path.join(ROOT, 'robots.txt')

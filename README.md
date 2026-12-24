@@ -53,10 +53,16 @@ older per-game repositories are being decommissioned once App Store Connect meta
 - **No build step.** Every page is hand-editable static HTML. Only relative links are used inside the
   studio pages, so the site works at a user-site root (`https://<user>.github.io/`) or a project
   sub-path (`https://<user>.github.io/RyderGameStudio/`).
+- **Clean canonical URLs.** Index pages are linked, sitemapped and canonicalised at their directory
+  URL (`/`, `/games/`, `/games/<slug>/`); other pages keep `.html`. Never link `.../index.html`
+  directly: both forms are served by GitHub Pages, and linking the `index.html` form makes search
+  engines report the page as "Alternative page with proper canonical tag". Every page except
+  `404.html` carries a self-referencing `<link rel="canonical">`; `tools/sync_sites.py` writes the
+  same clean URLs into `sitemap.xml` and `tools/check_links.py` enforces both.
 - **Every game mini-site lives here.** The pages under `games/<slug>/` are owned and edited
   directly in this repo; no sibling repository is read, copied or overwritten. Each game page
   carries a small theme-agnostic **"Ryder Game Studio"** return link before `</body>`
-  (`<!-- rgs:return:start --> … <!-- rgs:return:end -->`, next to the home link `../../index.html`).
+  (`<!-- rgs:return:start --> … <!-- rgs:return:end -->`, next to the home link `../../`).
 - **One manifest.** `tools/sites.json` lists every game (slug, status, App Store link, pages) and
   the single `base_url`. `tools/sync_sites.py` never touches game pages; it refreshes the game
   counters on the studio pages (`<!--rgs:stat:games-->`, `<!--rgs:stat:live-->`) and regenerates

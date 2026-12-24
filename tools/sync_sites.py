@@ -80,6 +80,15 @@ def update_base_urls(manifest):
     return changed
 
 
+def page_url(base, page):
+    """Canonical URL for a repo-relative page. Index pages use the clean directory URL."""
+    if page == 'index.html':
+        return base + '/'
+    if page.endswith('/index.html'):
+        return base + '/' + page[:-len('index.html')]
+    return base + '/' + page
+
+
 def write_sitemap_and_robots(manifest):
     base = manifest['base_url'].rstrip('/')
     sites_dir = manifest['sites_dir']
@@ -88,11 +97,11 @@ def write_sitemap_and_robots(manifest):
     for page in ['index.html', 'games/index.html', 'press.html', 'support.html', 'privacy.html']:
         path = os.path.join(ROOT, page)
         if os.path.isfile(path):
-            loc = base + '/' + ('' if page == 'index.html' else page)
+            loc = page_url(base, page)
             urls.append((loc, '1.0' if page == 'index.html' else '0.6'))
     for game in manifest['games']:
         for page in game['pages']:
-            loc = '%s/%s/%s/%s' % (base, sites_dir, game['slug'], page)
+            loc = page_url(base, '%s/%s/%s' % (sites_dir, game['slug'], page))
             prio = '0.8' if page == 'index.html' else '0.4'
             urls.append((loc, prio))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
